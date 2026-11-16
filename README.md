@@ -1,98 +1,93 @@
-# AIAA3102 Final Project — General Algorithm SuperAgent
+# General Algorithm SuperAgent（AIAA3102 期末项目）
 
-这是一个**开发阶段 MVP**：同一套接口接收分类任务配置、执行表格实验、评估并保存包含预处理的模型。默认使用固定 Mock Planner；显式启用开发模式后，已通过学校 API 验证 Qwen、DeepSeek 单次调用及 DeepSeek 反馈驱动的表格多轮实验。历史官方价格和 Token 上限尚未核验，正式模式仍关闭；开发结果不能作为课程正式评估结果。
+一个通用分类 Agent：给定一个**未知**的表格、文本或图像二/多分类任务，它自己分析数据、选算法、跑实验、根据验证结果决定下一步，最后交付一个可加载的模型和测试集预测。课程要求见 [docs/assignment_requirements.md](docs/assignment_requirements.md)（原文为根目录 PDF）。
 
-## 课程要求摘要
-
-以 `AIAA3102 - Final Project - Full Assignment Requirements.pdf` 为准；Preview 只作参考。课程要求一个 Agent 处理未知的 tabular、text、image 二/多分类任务，按每个任务公布的格式、划分和指标报告结果。不得使用数据集名称触发手工准备的特解。报告中的结果必须由冻结版本完整自主运行产生；运行期间不得人工改代码、指定下一实验或选择最终模型。指定 test 只能用于最终评估。
-
-Agent 仅可使用截至 **2026-10-21** 正式发布的 Qwen/DeepSeek 模型；每个任务按当日**官方标准**输入/输出 Token 价格、实际用量计费，人民币 **20 元**封顶，不计缓存或优惠。所有模型调用、Token、成本、候选实验、结果和关键决定都必须留痕。最终提交还需源码与统一入口、依赖与说明、可运行预测方案及结果、报告 PDF、执行日志、AI 工具使用声明和 Presentation。未见任务必须使用冻结版本自主执行。
-
-## 架构
-
-```mermaid
-flowchart TD
-  CLI[main.py CLI] --> Runner[runtime.runner]
-  Runner --> Controller[agent.controller]
-  Controller --> Planner[agent.planner / Mock 或 LLM]
-  Controller --> Reflection[agent.reflection / Mock]
-  Runner --> Analyzer[tools.data_analyzer]
-  Runner --> Trainer[tools.training]
-  Trainer --> Preprocess[tools.preprocessing]
-  Trainer --> Model[models.tabular]
-  Trainer --> Evaluation[tools.evaluation]
-  Runner --> Budget[runtime.budget]
-  Runner --> Logger[runtime.logger JSONL]
-  Controller -. shared dataclasses .-> Schemas[runtime.schemas]
-  Trainer -. shared dataclasses .-> Schemas
+```text
+任务 YAML ──► 读 train/val ──► 数据画像 ──► ┌──────────── 实验循环 ─────────────┐
+                                          │ Agent(LLM) 选算法和参数 → 训练 → 验证 │
+                                          │      ▲                         │      │
+                                          │      └──── 结果、耗时、错误 ◄───┘      │
+                                          └──────────────────────────────────────┘
+          ──► 按验证分数选最优 ──► 在 train+val 上重训 ──► 只评估一次 test ──► 报告与日志
 ```
 
-`runtime.schemas` 定义单向共享契约：`TaskSpec`（模态、路径、显式目标列、指标、划分）、`ExperimentConfig`（算法、参数、种子、资源上限）、`ExperimentResult`（状态、验证指标、模型、耗时、错误）、`AgentDecision`（动作、理由、配置、停止条件）、`UsageRecord`（模型、Token、价格、成本）。Agent Core 与 ML Engine 不互相导入。
-
-最小接口示例：
-
-```python
-from pathlib import Path
-from runtime.schemas import TaskSpec, ExperimentConfig, AgentDecision
-
-task = TaskSpec("tabular", Path("train.csv"), "label", "accuracy", "binary", validation_path=Path("val.csv"))
-experiment = ExperimentConfig("logistic_regression", {"C": 1.0}, random_seed=42)
-decision = AgentDecision("experiment", "开发基线", experiment)
-```
-
-## 环境
-
-Python 3.11+。当前工作机使用已有的 Conda `coursework` 环境，依赖已齐全；缺包时在**该环境**安装：
+## 快速开始
 
 ```powershell
-conda activate coursework
-python -m pip install -r requirements.txt
+conda activate coursework                # Python 3.11
+pip install -r requirements.txt
+python -m pytest -q                      # 43 个离线测试，约 20 秒
+python main.py smoke                     # 合成数据跑一遍完整流程
 ```
 
-若 PowerShell 尚未启用 `conda activate`，可用 `conda run -n coursework python main.py ...`。不需建立项目虚拟环境。API Key 从环境变量读取，参考 `.env.example`；默认 Mock 不调用模型，显式选择 `--planner llm`、`--planner llm-dev` 或 `llm-test` 才会请求已配置的供应商并可能产生费用。
+## 运行任务
 
-## 配置与运行
+| 命令 | 作用 |
+| --- | --- |
+| `python main.py run --task configs/tasks/coupon.yaml` | 开发运行：规则规划器（不调用 LLM），不读 test |
+| `python main.py run --task configs/tasks/coupon.yaml --planner llm` | 开发运行：LLM 决定每一步，计费 |
+| `python main.py run --task configs/tasks/coupon.yaml --mode formal` | **正式运行**：LLM 规划 + 选模后评估 test，用于课程结果（默认最多 7 个实验、240 分钟；每个实验前 LLM 做 2 份研究复盘再决策，可编写特征工程代码，可让经典模型在实验内用 Optuna 在训练集交叉验证上调参；LLM 花费软上限 18 元、硬上限 20 元） |
+| `python main.py predict --model outputs/<run>/final_model.joblib --data <文件> --output pred.csv` | 用保存的模型预测（CSV/TSV/NPY/图片目录） |
+| `python main.py llm-test` | 发一次真实 LLM 请求，检查连接和计费 |
 
-`configs/default.yaml` 配置模式、实验上限、20 元预算、输出目录及价格表。`configs/model_prices.yaml` **故意留空**，待人工核验 2026-10-21 的官方标准价与官方来源；不得把测试夹具价当官方价。学校提供的 API 地址已记录在 `.env.example`；模型名称、后端版本、发布证据和使用限制见 `A_WORK.md`。正式模式价格配置缺失即拒绝，即使配置了价格，真实平台兼容性、计费、其余模态和正式评估尚未验证时仍拒绝运行。客户端用配置的输入 Token 上界及最大输出量进行预检，按返回的实际 Token 记账；缺失用量会阻断后续调用。输入上界必须包含供应商附加开销并经独立核验；当前代码无法验证这一假设。
-
-任务 YAML 中路径相对其自身文件解析。`configs/coupon_development.yaml` 是已有表格任务的**数据配置**，代码不按数据集名称分支。`configs/headlines_development.yaml` 记录了文本任务，当前运行会明确报 TODO。`TaskSpec.test_path` 和 `test_labels_path` 只记录最终评估路径，开发 Runner 从不加载。
+LLM 相关运行需要先在环境变量中设置密钥（项目不读取 `.env` 文件）：
 
 ```powershell
-conda activate coursework
-python main.py smoke
-python main.py run --task configs/coupon_development.yaml
-python -m pytest -q
+$env:SUPERAGENT_API_KEY = "<你的 key>"
+$env:SUPERAGENT_MODEL = "DeepSeek-V4-Pro"     # 可选，默认见 configs/settings.yaml
 ```
 
-每次运行产生 `outputs/<run-id>/events.jsonl`、`result.json`、`model.joblib`。使用保存的完整 pipeline 对同结构特征生成预测：
+常用参数：`--max-experiments N`、`--max-minutes M`、`--evaluate-test`（开发运行也评估 test）、`--no-refit`（不在 train+val 上重训）。
 
-```powershell
-python main.py predict --model outputs/<run-id>/model.joblib --data in_vehicle_coupon_recommendation/C_val.npy --output outputs/validation_predictions.csv
+### 新任务
+
+复制 [configs/tasks/TEMPLATE.yaml](configs/tasks/TEMPLATE.yaml)，按任务公告填写模态、类别类型、指标、标签列和各划分路径。支持：
+
+- CSV/TSV（标签列在文件里）
+- 特征 NPY + 标签 NPY（`feature_names` 给列名）
+- 图片目录 `root/<类别>/<图片>`，或列出图片路径的 CSV
+
+Agent 不会看到任务名、文件路径或 `description`，只看到数据统计和实验结果。
+
+## 每次运行的产物 `outputs/<run id>/`
+
+| 文件 | 内容 |
+| --- | --- |
+| `events.jsonl` | 审计日志：每个决策及理由、每次实验的配置/结果、每次 LLM 调用的 Token、单价和费用 |
+| `experiments/NN-<算法>/` | 每个候选的模型和验证集概率 |
+| `final_model.joblib` | 交付模型（含预处理），`main.py predict` 可直接加载 |
+| `test_predictions.csv` | test 预测（按输入行序，含各类概率） |
+| `summary.json`、`report.md` | 本次运行的汇总（实验表、选中模型、test 指标、LLM 费用），可直接用于报告 |
+
+## 候选算法
+
+| 模态 | 算法 |
+| --- | --- |
+| 表格 | `logistic_regression`、`random_forest`、`extra_trees`、`hist_gradient_boosting`（原生类别特征）、`mlp` |
+| 文本 | `tfidf_logistic_regression`、`tfidf_linear_svm`、`tfidf_pair_difference`（两段文本比较，反对称）、`transformer_finetune`（distilroberta / roberta / 多语 BERT） |
+| 图像 | `simple_cnn`、`pretrained_resnet`（ResNet-18/50 微调） |
+| 任意 | `soft_voting_ensemble`（对已有实验的概率取平均） |
+
+每个算法的参数范围在 [tools/algorithm_catalog.py](tools/algorithm_catalog.py)，Agent 的输出超出范围会被拒绝并带着错误信息重试。经典模型（表格和 TF-IDF）还可以带一个搜索空间，由 Optuna 在训练集交叉验证上调参（[tools/tuning.py](tools/tuning.py)）。
+
+## 代码结构
+
+```text
+main.py            命令行入口
+agent/             Agent：LLM 客户端、提示词、规划器（研究复盘 → 代码检查 → 决策）、实验回顾、控制循环（不导入 tools/models）
+tools/             ML 工具：数据读取、数据画像、预处理、算法目录、训练/验证/保存/预测、Optuna 调参、指标、实验诊断、特征代码检查
+models/            分类器实现：表格、TF-IDF 文本、Transformer、图像 CNN、集成
+runtime/           共享契约 schemas、特征代码安全检查、配置、预算、日志、Runner（唯一把 agent 和 tools 组合起来的地方）、报告
+configs/           settings.yaml、model_prices.yaml、tasks/*.yaml
+tests/             pytest，全部用合成数据，不联网
+docs/              设计说明、开发记录、背景知识、课程要求
 ```
 
-`predict` 仅重新加载模型和预处理，不训练、不选模型。正式任务的 test 预测必须等候自主版本冻结并按任务要求执行；当前 Mock 模型输出不可当最终提交。`--mode formal` 会失败关闭。
+设计细节见 [docs/design.md](docs/design.md)，当前进度见 [STATUS.md](STATUS.md)。
 
-真实 API 开发测试须在进程环境中设置 `SUPERAGENT_API_KEY`、`SUPERAGENT_BASE_URL` 和 `SUPERAGENT_MODEL`，然后显式执行以下命令。`llm-dev` 不按课程官方价格计费，仅记录真实 Token、调用次数和未知费用；它不构成正式预算保护。请根据需要设置调用次数上限。
+## 规则与约束（课程要求在代码中的落实）
 
-```powershell
-python main.py llm-test --model Qwen3.8-27B
-python main.py run --task configs/coupon_development.yaml --planner llm-dev --max-llm-calls 3 --max-experiments 2
-```
-
-## 已有数据集检查
-
-| 目录 | 格式与字段 | 划分和标签 | 评价 |
-|---|---|---|---|
-| `headlines_ctr_clean/` | `train.csv`、`val.csv`、`test.csv`；`headline_A`、`headline_B`、`label_pairwise` | 8,301 / 940 / 3,232 行；`1` 表示 A 的观测 CTR 较高，`0` 表示 B 较高；train/val 无缺失 | 最终 **test accuracy**；文本任务，训练 TODO |
-| `in_vehicle_coupon_recommendation/` | `C_{train,val,test}.npy` 是 21 列 `object` 特征；`y_{train,val,test}.npy` 是同序整数标签；列名见任务配置 | 8,117 / 2,030 / 2,537 行；`1` 接受优惠券，`0` 拒绝；train/val 类别均存在 | 最终 **test accuracy**；通用配对 NPY 表格基线已可运行 |
-
-两份数据集 README 已明确标签、划分和评价指标。未公布的新任务必须在任务配置中显式提供这些信息；无法确认时标记待确认并停止，不能猜。检查仅触及 test 的结构/形状，未用 test 标签值训练、调参或选择模型。NPY 的 `object` 数组按数据说明使用 `allow_pickle=True`，只应加载可信任务文件。
-
-## 当前能力与限制
-
-- **已实现**：CSV / 配对 NPY 表格检查；缺失统计与标签计数；训练与独立验证；数值缺失填补、类别填补与 one-hot；逻辑回归分类；accuracy / macro F1；完整 pipeline 保存/加载预测；JSONL 决策与实验日志；预算计算与超额拦截；Mock 状态机；pytest。
-- **新增开发能力**：OpenAI 兼容客户端、逐次用量日志、多轮结构化 JSON 决策与参数校验、验证指标选模；已用模拟供应商和真实课程平台验证。支持的实验目前仅为逻辑回归及其参数。
-- **未实现或待验证**：官方历史价格与可靠输入 Token 上界、正式预算和跨进程未知用量恢复、文本/图像训练、资源超时强制执行、正式最终评估与提交产物。因此正式模式禁止启动。
-- 开发日志中的 `llm_calls=0` 仅表示 Mock 没有发起模型调用；这是事实记录，不能代表正式自主 Agent 成本。
-
-初始化过程见 `AI_WORK.md`，A 任务实现和接入说明见 `A_WORK.md`，知识与论文见 `KNOWLEDGE.md`；详细模块分工见 `TEAM.md`，任务见 `TASKS.md`，当前进度见 `STATUS.md`。
+- **test 隔离**：只有 `runtime/runner.py` 的最终评估步骤调用 `load_test_split`，且在选定模型之后；开发运行默认不读 test。`TaskSpec` 拒绝 test 文件与 train/val 文件相同。测试用例验证了开发运行从不读取 test。
+- **无任务特解**：Agent 只收到模态、类别数、指标、数据统计、算法目录和实验历史；不收到任务名、目录名或描述。
+- **LLM 限制**：只允许 2026-10-21 前发布的 Qwen / DeepSeek；每次调用前按“输入字节数上界 + 最大输出 Token”预留最坏费用，超出剩余预算就不发送；调用后按服务端返回的真实 Token 记账；用量缺失时该客户端停止使用、记为 unresolved，绝不按 0 计费。每任务预算上限 20 元。
+- **价格**：[configs/model_prices.yaml](configs/model_prices.yaml) 为官方标准价（美元，按 2026-10-21 人民银行中间价 1 美元 = 6.7192 元折算；DeepSeek 取高峰价、Qwen 取新加坡价，保证记录的费用不低于实际标准费用），团队已于 2026-11-16 核对（`verified: true`）。每百万 Token：DeepSeek-V4-Pro $1.32 / $3.96，DeepSeek-V4.1-Flash $0.30 / $1.20，Qwen3.8-27B $0.50 / $3.00（输入 / 输出）。

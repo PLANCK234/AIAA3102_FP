@@ -1,0 +1,93 @@
+[I 2026-11-16 09:15:53,116] A new study created in memory with name: no-name-382ddfe3-5b92-4c0d-989d-36babfb3dc5d
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:00,611] Trial 0 finished with value: 0.743871199256439 and parameters: {'learning_rate': 0.033607378097786605, 'num_leaves': 69, 'min_child_samples': 22, 'reg_lambda': 15.74566182406696, 'reg_alpha': 0.014957589952461055, 'colsample_bytree': 0.6540409357745657, 'cat_smooth': 34.92987035724448}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:03,076] Trial 1 finished with value: 0.7401752068268456 and parameters: {'learning_rate': 0.05355015864712735, 'num_leaves': 73, 'min_child_samples': 63, 'reg_lambda': 7.652228091025692, 'reg_alpha': 0.2478341076899603, 'colsample_bytree': 0.8997285002791396, 'cat_smooth': 14.013998401828255}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:06,420] Trial 2 finished with value: 0.7402985720329394 and parameters: {'learning_rate': 0.0801557940866838, 'num_leaves': 53, 'min_child_samples': 27, 'reg_lambda': 16.174198021244383, 'reg_alpha': 0.153504353469422, 'colsample_bytree': 0.8363101664035906, 'cat_smooth': 25.316289835759306}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:11,724] Trial 3 finished with value: 0.7418999516830995 and parameters: {'learning_rate': 0.016049349497886643, 'num_leaves': 54, 'min_child_samples': 20, 'reg_lambda': 0.08779152420960681, 'reg_alpha': 1.7517061834245362, 'colsample_bytree': 0.8753654270558995, 'cat_smooth': 10.500958896373366}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:24,665] Trial 4 finished with value: 0.7358633446862112 and parameters: {'learning_rate': 0.02082822781302118, 'num_leaves': 93, 'min_child_samples': 24, 'reg_lambda': 0.08523821328030752, 'reg_alpha': 0.08553814593856832, 'colsample_bytree': 0.958218395537434, 'cat_smooth': 20.892187539168106}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:25,868] Trial 5 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:27,051] Trial 6 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:28,310] Trial 7 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:29,859] Trial 8 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:30,732] Trial 9 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:36,700] Trial 10 finished with value: 0.7401748880537032 and parameters: {'learning_rate': 0.027189778559612326, 'num_leaves': 65, 'min_child_samples': 13, 'reg_lambda': 7.976280070659667, 'reg_alpha': 0.017933966772869413, 'colsample_bytree': 0.8289927138643736, 'cat_smooth': 37.00804258570125}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:37,246] Trial 11 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:42,636] Trial 12 finished with value: 0.74337851259541 and parameters: {'learning_rate': 0.01749904919441554, 'num_leaves': 70, 'min_child_samples': 25, 'reg_lambda': 0.5600462445558433, 'reg_alpha': 1.5767624785135776, 'colsample_bytree': 0.7212775310704822, 'cat_smooth': 29.03016121931461}. Best is trial 0 with value: 0.743871199256439.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:44,360] Trial 13 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:47,034] Trial 14 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:49,130] Trial 15 finished with value: 0.7458425834468393 and parameters: {'learning_rate': 0.05428310188798198, 'num_leaves': 68, 'min_child_samples': 19, 'reg_lambda': 9.454467630092763, 'reg_alpha': 2.0617067713623363, 'colsample_bytree': 0.6534532073910694, 'cat_smooth': 36.18052445142512}. Best is trial 15 with value: 0.7458425834468393.
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:49,892] Trial 16 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:50,616] Trial 17 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:51,137] Trial 18 pruned. 
+D:\Desktop\Course\pywithai\AIAA3102_FP\final_project_tasks\codex_solutions\vendor\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[I 2026-11-16 09:16:51,682] Trial 19 pruned. 

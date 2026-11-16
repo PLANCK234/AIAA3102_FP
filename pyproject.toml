@@ -1,0 +1,17 @@
+[project]
+name = "general-algorithm-superagent"
+version = "1.0.0"
+description = "Autonomous classification agent for tabular, text and image tasks (AIAA3102 final project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]

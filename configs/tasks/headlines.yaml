@@ -1,0 +1,10 @@
+# Released task: text pair classification from CSV files.
+description: Which of two headlines had the higher click-through rate (1 = headline_A). Report test accuracy.
+modality: text
+task_type: binary
+metric: accuracy
+target_column: label_pairwise
+train_path: ../../headlines_ctr_clean/train.csv
+validation_path: ../../headlines_ctr_clean/val.csv
+test_path: ../../headlines_ctr_clean/test.csv
+input_columns: [headline_A, headline_B]

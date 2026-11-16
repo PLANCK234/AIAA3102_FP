@@ -1,0 +1,9 @@
+{
+  "selected": "blend_2_0.25",
+  "validation_accuracy": 0.7502463054187192,
+  "test_accuracy": 0.7812376823019315,
+  "correct": 1982,
+  "test_rows": 2537,
+  "test_evaluations": 1,
+  "refit": "train+validation"
+}

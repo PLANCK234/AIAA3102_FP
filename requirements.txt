@@ -1,7 +1,14 @@
-numpy>=1.26,<3
-pandas>=2.1,<3
-scikit-learn>=1.4,<2
-joblib>=1.3,<2
-PyYAML>=6,<7
-requests>=2.31,<3
-pytest>=8,<10
+# Python 3.11+. GPU optional (CUDA build of torch recommended for text/image models).
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.5
+joblib>=1.3
+optuna>=3.6
+PyYAML>=6
+requests>=2.31
+Pillow>=10
+torch>=2.3
+torchvision>=0.18
+transformers>=4.44
+pytest>=8

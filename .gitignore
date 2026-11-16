@@ -8,3 +8,12 @@ outputs/*
 *.joblib
 *.pkl
 .DS_Store
+
+# Local notes with secrets (API keys)
+API_KEYS.local.md
+
+# Large or third-party artifacts (never commit model weights or vendored packages)
+*.safetensors
+**/checkpoint/
+codex_solutions/vendor/
+codex_solutions/cache/

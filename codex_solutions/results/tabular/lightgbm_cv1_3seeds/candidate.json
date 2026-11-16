@@ -1,0 +1,33 @@
+{
+  "name": "lightgbm_cv1_3seeds",
+  "configuration": {
+    "family": "lightgbm",
+    "parameters": {
+      "n_estimators": 590,
+      "learning_rate": 0.05428310188798198,
+      "num_leaves": 68,
+      "min_child_samples": 19,
+      "reg_lambda": 9.454467630092763,
+      "reg_alpha": 2.0617067713623363,
+      "colsample_bytree": 0.6534532073910694,
+      "cat_smooth": 36.18052445142512
+    },
+    "seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  "validation_metrics": {
+    "accuracy": 0.7492610837438424,
+    "balanced_accuracy": 0.7384875319515998,
+    "f1_macro": 0.7408840991304457,
+    "log_loss": 0.5012458292784828
+  },
+  "cv_accuracy": 0.7458425834468393,
+  "cv_fold_scores": [
+    0.7498152254249815,
+    0.7376201034737621,
+    0.7500924214417745
+  ]
+}

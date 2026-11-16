@@ -1,0 +1,7 @@
+# Install the project's existing requirements first, using the coursework environment.
+# These extra packages can be isolated with pip install --target codex_solutions/vendor --no-deps.
+catboost==1.2.10
+lightgbm==4.7.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+graphviz==0.21

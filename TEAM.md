@@ -1,31 +1,24 @@
-# 团队分工与集成约定
+# 团队分工与协作约定
 
-| 成员 | 比例 | 主责任与目录所有权 | 验收标准 |
-|---|---:|---|---|
-| Member A — Agent Core | 35% | `agent/`：LLM Client、Tool Calling、Controller、Planner、Reflection、实验选择/停止 | 根据任务元数据和**真实**实验反馈自主决定下一轮实验，能调用 ML 工具；记录理由、Token 和费用；Mock 不算正式验收 |
-| Member B — ML Engine | 35% | `tools/`、`models/`：数据/模态识别，Tabular/Text/Image 训练、预处理、验证、持久化、预测 | 不依赖 LLM，通过共享接口完成各模态训练、验证、保存、重载与预测；test 不参与选择 |
-| Member C — Runtime & Integration | 30% | `runtime/`、`tests/`、`main.py`、`configs/`、`requirements.txt`：CLI、Runner、预算、日志、异常恢复、复现和交付协调 | 统一入口可完整运行；正式价缺失/用量缺失/超预算时失败关闭；自动测试和日志可复现 |
+| 角色 | 负责目录 | 职责 | 验收标准 |
+| --- | --- | --- | --- |
+| Agent 核心 | `agent/` | LLM 客户端、提示词、规划器、实验回顾、控制循环 | 根据数据画像和真实实验反馈自主决定下一步；非法输出被拒绝并重试；每次调用的 Token 和费用可审计 |
+| ML 引擎 | `tools/`、`models/` | 数据读取与画像、预处理、算法目录、训练/验证/保存/预测、指标 | 不依赖 LLM；每个算法可训练、保存、重载、预测；预处理只在训练数据上拟合；不读 test |
+| 运行与集成 | `runtime/`、`main.py`、`configs/`、`tests/` | 共享契约、Runner、预算、日志、报告、CLI、测试、交付 | 统一入口完整运行；预算和用量异常时失败关闭；测试和日志可复现 |
 
 ## 模块边界
 
-`runtime/schemas.py` 是唯一的跨包契约。A 输出 `AgentDecision`/`ExperimentConfig`，B 接收 `TaskSpec` 与 `ExperimentConfig` 并返回 `ExperimentResult`，C 串接、记录并执行资源策略。A/B 不互相导入，避免循环依赖。改动契约时由 C 提交兼容性检查，A/B 同步评审。
+- `runtime/schemas.py` 是唯一的跨模块契约。改动契约时同步更新 `tests/test_schemas.py` 和相关模块。
+- `agent/` 与 `tools/`、`models/` 互不导入；只有 `runtime/runner.py` 把两边组合起来。
+- 新增算法：在 `tools/algorithm_catalog.py` 登记参数范围，在 `models/` 实现 `fit` / `predict_proba` / `classes_`，在 `tools/training.py::build_estimator` 接上，并加测试。Agent 端无需改代码。
 
-## 并行开发规则
+## 协作规则
 
-1. 各成员优先修改自己目录；跨目录变更先在 `TASKS.md` 写清接口及依赖，避免同时改同一文件。
-2. 每个功能附最小可运行测试和失败路径；未完成部分显式 TODO 或 `NotImplementedError`，不返回假结果。
-3. 原始数据和课程 PDF 不移动、不修改、不删除。任何任务逻辑只能依赖声明的模态、字段、统计和反馈，不根据任务名或目录名分支。
-4. A 的 LLM 调用必须经 C 的预算预检与使用量日志；B 的训练不得读取 test；C 在集成测试中检查二者。
-5. Member C 负责合并、复现、交付清单与冻结版本核对；A/B 分别提供 Agent 设计、模型实验与局限材料。
+1. 优先修改自己负责的目录；跨目录改动在 `TASKS.md` 写清接口和依赖。
+2. 每个功能附最小可运行测试和失败路径；未完成的功能明确抛出 `NotImplementedError`，不返回假结果。
+3. 不修改、移动或删除原始数据目录和课程 PDF；任务逻辑只能依赖声明的模态、字段、统计和实验反馈。
+4. 课程正式结果只能来自同一冻结版本的 `--mode formal` 完整自主运行。
 
-## 文档与展示
+## 报告与展示
 
-报告和 Presentation 由三人共同撰写、审核和讲解。A 负责自主决策与资源约束说明，B 负责方法/实验/指标，C 负责日志、复现、提交一致性和排期组织。AI 工具使用声明共同审核。课程正式结果只能来自同一冻结版本的完整自主运行。
-
-## 集成验收
-
-- 单一入口接受未知任务配置，并在无法确定目标/划分/指标时停止。
-- Tabular、Text、Image 都走相同 Agent 契约；没有数据集身份分支。
-- 指定 test 仅最终评估一次；候选实验只看训练/验证。
-- 每次真实 LLM 调用有模型、Token、官方标准价和费用；按任务累计不超人民币 20 元。
-- 训练、预处理、模型加载、预测和结果文件可复现；日志能解释每轮选择、失败和终止。
+三人共同撰写 report.pdf、展示材料和 AI 工具使用声明。Agent 核心负责自主决策与资源约束部分，ML 引擎负责方法、实验与指标，运行与集成负责日志、复现、提交一致性和排期。
