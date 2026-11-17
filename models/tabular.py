@@ -1,64 +1,49 @@
-"""Persisted sklearn tabular baseline and prediction."""
+"""Tabular classifiers. Each builder returns an unfitted sklearn pipeline that
+takes the raw feature DataFrame and supports predict_proba."""
 
-from pathlib import Path
+from __future__ import annotations
 
-import joblib
-import numpy as np
 import pandas as pd
+from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 
-from tools.preprocessing import make_preprocessor
+from tools.preprocessing import one_hot_preprocessor, ordinal_preprocessor
 
 
-def fit_baseline(features: pd.DataFrame, labels: pd.Series, seed: int, parameters: dict) -> Pipeline:
-    allowed = {"C", "max_iter"}
-    unknown = set(parameters) - allowed
-    if unknown:
-        raise ValueError(f"Unsupported logistic regression parameters: {sorted(unknown)}")
-    classifier = LogisticRegression(random_state=seed, max_iter=parameters.get("max_iter", 500), C=parameters.get("C", 1.0))
-    pipeline = Pipeline([("preprocess", make_preprocessor(features)), ("classifier", classifier)])
-    pipeline.fit(features, labels)
-    return pipeline
+def _class_weight(value: str):
+    return None if value == "none" else value
 
 
-def save_model(pipeline: Pipeline, feature_columns: list[str], target_column: str, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(
-        {"pipeline": pipeline, "feature_columns": feature_columns, "target_column": target_column}, path
-    )
+def build_tabular_model(algorithm: str, params: dict, seed: int, features: pd.DataFrame) -> Pipeline:
+    if algorithm == "logistic_regression":
+        model = LogisticRegression(C=params["C"], class_weight=_class_weight(params["class_weight"]),
+                                   max_iter=3000, random_state=seed)
+        return Pipeline([("preprocess", one_hot_preprocessor(features, scale_numeric=True)), ("model", model)])
 
+    if algorithm in ("random_forest", "extra_trees"):
+        forest = RandomForestClassifier if algorithm == "random_forest" else ExtraTreesClassifier
+        model = forest(n_estimators=params["n_estimators"], max_depth=params["max_depth"] or None,
+                       min_samples_leaf=params["min_samples_leaf"], max_features=params["max_features"],
+                       class_weight=_class_weight(params["class_weight"]), n_jobs=-1, random_state=seed)
+        return Pipeline([("preprocess", one_hot_preprocessor(features, scale_numeric=False)), ("model", model)])
 
-def predict_frame(model_path: Path, frame: pd.DataFrame):
-    # joblib uses pickle: load only trusted model artifacts from this project.
-    bundle = joblib.load(model_path)
-    columns = bundle["feature_columns"]
-    missing = set(columns) - set(frame.columns)
-    if missing:
-        raise ValueError(f"Prediction data is missing features: {sorted(missing)}")
-    return bundle["pipeline"].predict(frame[columns])
+    if algorithm == "hist_gradient_boosting":
+        preprocess, categorical_mask = ordinal_preprocessor(features)
+        model = HistGradientBoostingClassifier(
+            learning_rate=params["learning_rate"], max_iter=params["max_iter"],
+            max_leaf_nodes=params["max_leaf_nodes"], min_samples_leaf=params["min_samples_leaf"],
+            l2_regularization=params["l2_regularization"], early_stopping=params["early_stopping"],
+            categorical_features=categorical_mask, class_weight=_class_weight(params["class_weight"]),
+            random_state=seed)
+        return Pipeline([("preprocess", preprocess), ("model", model)])
 
+    if algorithm == "mlp":
+        layers = (params["hidden_units"],) * params["hidden_layers"]
+        model = MLPClassifier(hidden_layer_sizes=layers, alpha=params["alpha"],
+                              learning_rate_init=params["learning_rate"], max_iter=params["max_epochs"],
+                              early_stopping=True, n_iter_no_change=10, random_state=seed)
+        return Pipeline([("preprocess", one_hot_preprocessor(features, scale_numeric=True)), ("model", model)])
 
-def predict_csv(model_path: Path, data_path: Path, output_path: Path) -> Path:
-    frame = pd.read_csv(data_path)
-    predictions = predict_frame(model_path, frame)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame({"prediction": predictions}).to_csv(output_path, index=False)
-    return output_path
-
-
-def predict_npy(model_path: Path, data_path: Path, output_path: Path) -> Path:
-    bundle = joblib.load(model_path)
-    columns = bundle["feature_columns"]
-    features = np.load(data_path, allow_pickle=True)
-    if features.ndim != 2 or features.shape[1] != len(columns):
-        raise ValueError("Prediction array columns do not match saved model features")
-    frame = pd.DataFrame(features, columns=columns)
-    for name in columns:
-        converted = pd.to_numeric(frame[name], errors="coerce")
-        if converted.notna().sum() == frame[name].notna().sum():
-            frame[name] = converted
-    predictions = bundle["pipeline"].predict(frame[columns])
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame({"prediction": predictions}).to_csv(output_path, index=False)
-    return output_path
+    raise ValueError(f"Unknown tabular algorithm {algorithm!r}")

@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  11%|#1        | 23/201 [00:00<00:00, 226.67it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 1050.62it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.42it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.41it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  4.06it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  4.04it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.05it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.05it/s]
+C:\ProgramData\anaconda3\envs\coursework\Lib\site-packages\sklearn\metrics\_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(

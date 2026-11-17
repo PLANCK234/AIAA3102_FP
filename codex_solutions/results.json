@@ -1,0 +1,27 @@
+{
+  "coupon": {
+    "selected": "blend_2_0.25",
+    "validation_accuracy": 0.7502463054187192,
+    "test_accuracy": 0.7812376823019315,
+    "correct": 1982,
+    "test_rows": 2537,
+    "test_evaluations": 1,
+    "refit": "train+validation"
+  },
+  "headlines": {
+    "selected": "transformer_average",
+    "validation_accuracy": 0.7712765957446809,
+    "test_accuracy": 0.7518564356435643,
+    "correct": 2430,
+    "test_rows": 3232,
+    "test_evaluations": 1,
+    "refit": "best validation epoch retained",
+    "prior_baseline_test_evaluations": 1,
+    "selection_basis": "validation accuracy, then validation log loss"
+  },
+  "notes": [
+    "Models selected by validation accuracy and validation log loss.",
+    "Headline baseline was evaluated once, followed by one final evaluation of the validation-selected improved solution. Both results are retained.",
+    "No public comparison establishing a SOTA ranking was performed."
+  ]
+}

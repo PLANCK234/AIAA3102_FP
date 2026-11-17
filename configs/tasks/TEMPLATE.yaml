@@ -1,0 +1,12 @@
+# Copy this file for a new task. Fill in what the task announcement states; do not guess.
+description: free text for humans only (never shown to the agent)
+modality: tabular            # tabular | text | image
+task_type: binary            # binary | multiclass
+metric: accuracy             # accuracy | f1_macro | balanced_accuracy
+target_column: label         # label column in CSV/TSV; any name for NPY labels or image folders
+train_path: ../../data/train.csv          # CSV, TSV, features .npy, or image folder root/<class>/<img>
+validation_path: ../../data/val.csv       # or leave out and set validation_fraction: 0.2
+test_path: ../../data/test.csv            # read only once, after the model is chosen
+# train_labels_path / validation_labels_path / test_labels_path: for NPY label arrays
+# feature_names: [..]        column names for NPY feature arrays
+# input_columns: [..]        restrict which columns are model inputs (e.g. the text or image-path column)

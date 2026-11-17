@@ -1,1 +1,1 @@
-"""Classification model implementations."""
+"""Classifier implementations (tabular, text, image, ensemble)."""

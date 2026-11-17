@@ -1,0 +1,11 @@
+{
+  "selected": "transformer_average",
+  "validation_accuracy": 0.7712765957446809,
+  "test_accuracy": 0.7518564356435643,
+  "correct": 2430,
+  "test_rows": 3232,
+  "test_evaluations": 1,
+  "refit": "best validation epoch retained",
+  "prior_baseline_test_evaluations": 1,
+  "selection_basis": "validation accuracy, then validation log loss"
+}
