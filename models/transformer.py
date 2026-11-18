@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from models.torch_helpers import EpochTracker, bytes_to_state, pick_device, seed_everything, state_to_bytes
+from models.torch_helpers import EpochTracker, bytes_to_state, seed_everything, state_to_bytes
 
 EARLY_STOP_PATIENCE = 3  # epochs without a new best validation score before training stops
 
@@ -22,7 +22,8 @@ def _accuracy(labels, probabilities, classes):
 
 class TransformerClassifier:
     def __init__(self, model_name="distilroberta-base", epochs=3, learning_rate=3e-5, batch_size=32,
-                 max_length=128, pair_swap_augmentation=True, random_state=42, max_seconds=None):
+                 max_length=128, pair_swap_augmentation=False, random_state=42, max_seconds=None,
+                 device="cpu", encoder_lr_scale=1.0, freeze_encoder_epochs=0):
         self.model_name = model_name
         self.epochs = epochs
         self.learning_rate = learning_rate
@@ -31,6 +32,15 @@ class TransformerClassifier:
         self.pair_swap_augmentation = pair_swap_augmentation
         self.random_state = random_state
         self.max_seconds = max_seconds
+        if device not in ("cpu", "cuda"):
+            raise ValueError("device must be cpu or cuda")
+        if not 0 < encoder_lr_scale <= 1:
+            raise ValueError("encoder_lr_scale must be in (0, 1]")
+        if not isinstance(freeze_encoder_epochs, int) or not 0 <= freeze_encoder_epochs < epochs:
+            raise ValueError("freeze_encoder_epochs must be nonnegative and less than epochs")
+        self.device = device
+        self.encoder_lr_scale = encoder_lr_scale
+        self.freeze_encoder_epochs = freeze_encoder_epochs
 
     # ------------------------------------------------------------------ #
     def _texts(self, X: pd.DataFrame) -> tuple[list[str], list[str] | None]:
@@ -52,7 +62,7 @@ class TransformerClassifier:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
         seed_everything(self.random_state)
-        device = pick_device()
+        device = torch.device(getattr(self, "device", "cpu"))
         self.classes_ = np.unique(y)
         targets = np.searchsorted(self.classes_, y)
         first, second = self._texts(X)
@@ -65,7 +75,13 @@ class TransformerClassifier:
         model = AutoModelForSequenceClassification.from_pretrained(self.model_name, num_labels=len(self.classes_))
         self.config_ = model.config
         model.to(device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=self.learning_rate, weight_decay=0.01)
+        encoder = model.base_model
+        encoder_ids = {id(parameter) for parameter in encoder.parameters()}
+        head = [parameter for parameter in model.parameters() if id(parameter) not in encoder_ids]
+        optimizer = torch.optim.AdamW([
+            {"params": list(encoder.parameters()), "lr": self.learning_rate * self.encoder_lr_scale},
+            {"params": head, "lr": self.learning_rate},
+        ], weight_decay=0.01)
         steps_per_epoch = (len(first) + self.batch_size - 1) // self.batch_size
         total_steps = steps_per_epoch * self.epochs
         scheduler = get_linear_schedule_with_warmup(optimizer, int(0.06 * total_steps), total_steps)
@@ -79,9 +95,15 @@ class TransformerClassifier:
             chance = scorer(validation[1], constant, self.classes_)
         tracker = EpochTracker(self.max_seconds, patience=EARLY_STOP_PATIENCE, chance_score=chance)
         rng = np.random.RandomState(self.random_state)
+        epoch_diagnostics = []
 
         for epoch in range(1, self.epochs + 1):
             model.train()
+            encoder_frozen = epoch <= self.freeze_encoder_epochs
+            encoder.requires_grad_(not encoder_frozen)
+            if encoder_frozen:
+                encoder.eval()
+            total_loss, examples_seen, gradient_norms = 0.0, 0, []
             order = rng.permutation(len(first))
             for start in range(0, len(order), self.batch_size):
                 batch = order[start:start + self.batch_size]
@@ -90,19 +112,38 @@ class TransformerClassifier:
                 with torch.autocast(device.type, dtype=torch.float16, enabled=use_amp):
                     logits = model(**encoded).logits
                 loss = torch.nn.functional.cross_entropy(logits.float(), torch.as_tensor(targets[batch], device=device))
+                if not torch.isfinite(loss):
+                    raise FloatingPointError(f"Non-finite Transformer loss at epoch {epoch}")
                 optimizer.zero_grad(set_to_none=True)
                 scaler.scale(loss).backward()
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0, error_if_nonfinite=True)
+                gradient_norms.append(float(norm))
                 scaler.step(optimizer)
                 scaler.update()
                 scheduler.step()
+                total_loss += float(loss.detach()) * len(batch)
+                examples_seen += len(batch)
                 if tracker.out_of_time():
                     break
             self.model_ = model
             score = None
+            diagnostic = {
+                "epoch": epoch, "training_loss": total_loss / max(1, examples_seen),
+                "mean_gradient_norm_before_clip": float(np.mean(gradient_norms)),
+                "encoder_frozen": encoder_frozen,
+                "learning_rates": [group["lr"] for group in optimizer.param_groups],
+            }
             if validation is not None:
-                score = scorer(validation[1], self.predict_proba(validation[0]), self.classes_)
+                probabilities = self.predict_proba(validation[0])
+                score = scorer(validation[1], probabilities, self.classes_)
+                predicted = self.classes_[probabilities.argmax(axis=1)]
+                diagnostic["validation_prediction_counts"] = {
+                    str(label): int(np.count_nonzero(predicted == label)) for label in self.classes_
+                }
+                diagnostic["validation_mean_confidence"] = float(probabilities.max(axis=1).mean())
+                diagnostic["validation_score"] = float(score)
+            epoch_diagnostics.append(diagnostic)
             tracker.end_epoch(epoch, model, score)
             if tracker.finished:
                 break
@@ -110,13 +151,18 @@ class TransformerClassifier:
         tracker.restore_best(model)
         self.model_ = model.to("cpu").eval()
         self.training_summary_ = tracker.summary()
+        self.training_summary_.update(
+            device=str(device), encoder_lr_scale=self.encoder_lr_scale,
+            freeze_encoder_epochs=self.freeze_encoder_epochs, epoch_diagnostics=epoch_diagnostics,
+            pair_swap_augmentation=self._uses_swap(),
+        )
         if use_amp:
             torch.cuda.empty_cache()
         return self
 
     @torch.inference_mode()
     def _probabilities(self, first, second) -> np.ndarray:
-        device = pick_device()
+        device = torch.device(getattr(self, "device", "cpu"))
         model = self.model_.to(device).eval()
         outputs = []
         for start in range(0, len(first), 128):
@@ -124,7 +170,10 @@ class TransformerClassifier:
                                    None if second is None else second[start:start + 128]).to(device)
             with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
                 outputs.append(model(**encoded).logits.float().softmax(dim=-1).cpu().numpy())
-        return np.concatenate(outputs) if outputs else np.zeros((0, len(self.classes_)))
+        probabilities = np.concatenate(outputs) if outputs else np.zeros((0, len(self.classes_)))
+        if not np.isfinite(probabilities).all():
+            raise FloatingPointError("Non-finite Transformer prediction probabilities")
+        return probabilities
 
     def predict_proba(self, X) -> np.ndarray:
         first, second = self._texts(X)
@@ -158,4 +207,5 @@ class TransformerClassifier:
 def build_transformer_model(params: dict, seed: int, max_seconds: float | None) -> TransformerClassifier:
     return TransformerClassifier(params["model_name"], params["epochs"], params["learning_rate"],
                                  params["batch_size"], params["max_length"], params["pair_swap_augmentation"],
-                                 seed, max_seconds)
+                                 seed, max_seconds, params["device"], params["encoder_lr_scale"],
+                                 params["freeze_encoder_epochs"])

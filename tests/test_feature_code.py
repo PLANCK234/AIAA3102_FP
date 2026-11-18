@@ -86,3 +86,27 @@ def test_text_feature_code_must_return_strings(text_pair_task, tmp_path):
     result = run_experiment(text_pair_task, ExperimentConfig("tfidf_logistic_regression", {"min_df": 1},
                                                              feature_code=lower), data, tmp_path / "t", 1)
     assert "confident_mistakes" in result.diagnostics
+
+
+def test_unique_string_ids_do_not_look_predictive():
+    import numpy as np
+    from tools.feature_engineering import _column_statistics
+
+    rng = np.random.default_rng(42)
+    frame = pd.DataFrame({"id": [f"row_{i}" for i in range(200)],
+                          "signal": ["a", "b"] * 100})
+    report = _column_statistics(frame, rng.integers(0, 2, 200), list(frame), "tabular")
+    rows = {row["name"]: row for row in report}
+    assert rows["id"]["mutual_information"] is None
+    assert rows["id"]["sample_singleton_fraction"] == 1.0
+    assert "random labels" in rows["id"]["mutual_information_note"]
+    assert rows["signal"]["mutual_information"] is not None
+
+
+def test_raw_text_mutual_information_is_not_reported():
+    import numpy as np
+    from tools.feature_engineering import _column_statistics
+
+    frame = pd.DataFrame({"text": ["short text", "another text"] * 20})
+    report = _column_statistics(frame, np.array([0, 1] * 20), ["text"], "text")
+    assert report[0]["mutual_information"] is None

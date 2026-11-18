@@ -106,10 +106,17 @@ ALGORITHMS: dict[str, dict] = {
         "parameters": {"model_name": _choice(TRANSFORMER_MODELS, "distilroberta-base"),
                        "epochs": _int(1, 8, 3), "learning_rate": _float(5e-6, 1e-4, 2e-5),
                        "batch_size": _int(8, 64, 32), "max_length": _int(16, 512, 128),
-                       "pair_swap_augmentation": _bool(True)},
+                       "pair_swap_augmentation": _bool(False),
+                       "device": _choice(["cpu", "cuda"], "cpu"),
+                       "encoder_lr_scale": _float(0.01, 1.0, 1.0),
+                       "freeze_encoder_epochs": _int(0, 7, 0)},
         "notes": "Results vary with random_seed; re-running a good configuration with another seed is a "
                  "reasonable experiment. pair_swap_augmentation applies only to binary two-column tasks: "
                  "adds swapped pairs with flipped labels and averages both orders at prediction time. "
+                 "Enable swap only when exchanging texts reverses the label, as stated in the task. "
+                 "Two text columns alone do not imply this. CPU is the default device. "
+                 "encoder_lr_scale multiplies the encoder learning rate; the head uses learning_rate. "
+                 "freeze_encoder_epochs must be less than epochs. "
                  "bert-base-multilingual-cased suits non-English text.",
     },
     # ------------------------------ image ------------------------------ #
