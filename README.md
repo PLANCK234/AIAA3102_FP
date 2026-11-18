@@ -91,3 +91,19 @@ docs/              设计说明、开发记录、背景知识、课程要求
 - **无任务特解**：Agent 只收到模态、类别数、指标、数据统计、算法目录和实验历史；不收到任务名、目录名或描述。
 - **LLM 限制**：只允许 2026-10-21 前发布的 Qwen / DeepSeek；每次调用前按“输入字节数上界 + 最大输出 Token”预留最坏费用，超出剩余预算就不发送；调用后按服务端返回的真实 Token 记账；用量缺失时该客户端停止使用、记为 unresolved，绝不按 0 计费。每任务预算上限 20 元。
 - **价格**：[configs/model_prices.yaml](configs/model_prices.yaml) 为官方标准价（美元，按 2026-10-21 人民银行中间价 1 美元 = 6.7192 元折算；DeepSeek 取高峰价、Qwen 取新加坡价，保证记录的费用不低于实际标准费用），团队已于 2026-11-16 核对（`verified: true`）。每百万 Token：DeepSeek-V4-Pro $1.32 / $3.96，DeepSeek-V4.1-Flash $0.30 / $1.20，Qwen3.8-27B $0.50 / $3.00（输入 / 输出）。
+
+### Transformer 与特征诊断的 B 模块更新
+
+Transformer 默认使用 CPU。Agent 可以在算法目录范围内选择
+`encoder_lr_scale`（编码器学习率相对分类头的比例）与
+`freeze_encoder_epochs`（先只训练分类头的 epoch 数，须小于总 epoch 数）。
+例如 `learning_rate=2e-5, encoder_lr_scale=0.1, freeze_encoder_epochs=1, epochs=3`
+表示先训练分类头，再用更低的学习率更新编码器。效果需由 train/val 实验决定。
+
+`pair_swap_augmentation` 默认 false。仅当任务明确规定交换两个输入会翻转标签时启用。
+每个 epoch 的损失、梯度、学习率和验证预测分布通过实验诊断返回 Agent，
+保存的模型也保留这些记录。
+
+特征检查对原始文本和高基数字符串返回空的互信息值与原因，
+以避免唯一 ID 被误认为可泛化特征。其他互信息值仅表示训练关联，
+新特征的效果应通过训练内部交叉验证和指定验证集确认。

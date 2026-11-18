@@ -68,7 +68,10 @@ def check_feature_code(feature_code: str, data: DevelopmentData, modality: str) 
     if modality == "tabular":
         kept = [c for c in train_out.columns if c in original]
         strongest = _column_statistics(train_out, data.train.labels, kept, modality)
-        report["strongest_original_columns"] = sorted(strongest, key=lambda r: -(r.get("mutual_information") or 0))[:5]
+        report["strongest_original_columns"] = sorted(
+            [row for row in strongest if row["mutual_information"] is not None],
+            key=lambda row: -row["mutual_information"],
+        )[:5]
     return report
 
 
@@ -77,25 +80,42 @@ def _column_statistics(frame: pd.DataFrame, labels: np.ndarray, columns: list[st
         return []
     rows = np.random.default_rng(0).permutation(len(frame))[:STATISTICS_ROWS]
     sample, target = frame.iloc[rows][columns], np.asarray(labels)[rows]
-    encoded, discrete = [], []
+    encoded, discrete, scored_columns = [], [], []
+    statistics = []
     for name in columns:
         series = sample[name]
-        if pd.api.types.is_numeric_dtype(series):
-            values = series.astype(float)
-            encoded.append(values.fillna(values.median() if values.notna().any() else 0).to_numpy())
-            discrete.append(bool(series.nunique() <= 20))
+        numeric = pd.api.types.is_numeric_dtype(series)
+        counts = series.value_counts(dropna=False)
+        unique_fraction = len(counts) / len(series)
+        singleton_fraction = float(counts.eq(1).sum() / len(series))
+        row = {"name": name, "dtype": "number" if numeric else "string",
+               "unique_values": int(frame[name].nunique(dropna=True)),
+               "missing_fraction": round(float(frame[name].isna().mean()), 4),
+               "mutual_information": None,
+               "mutual_information_scope": "training association; does not measure held-out gain"}
+        if not numeric:
+            row["examples"] = [str(v)[:80] for v in frame[name].dropna().astype(str).unique()[:3]]
+            row["sample_unique_fraction"] = round(unique_fraction, 4)
+            row["sample_singleton_fraction"] = round(singleton_fraction, 4)
+        if not numeric and (modality == "text" or (len(counts) > 20 and unique_fraction > 0.2)):
+            row["mutual_information_note"] = (
+                "Not estimated for raw text or high-cardinality strings: training mutual information "
+                "can be large for unique IDs even with random labels. Judge feature utility using "
+                "cross-validation on training rows, then the task validation split."
+            )
         else:
-            encoded.append(pd.factorize(series.astype(str))[0].astype(float))
-            discrete.append(True)
-    information = mutual_info_classif(np.column_stack(encoded), target, discrete_features=discrete, random_state=0)
-    statistics = []
-    for name, value in zip(columns, information, strict=True):
-        series = frame[name]
-        row = {"name": name, "dtype": "number" if pd.api.types.is_numeric_dtype(series) else "string",
-               "unique_values": int(series.nunique(dropna=True)),
-               "missing_fraction": round(float(series.isna().mean()), 4),
-               "mutual_information": round(float(value), 5)}
-        if modality == "text" or not pd.api.types.is_numeric_dtype(series):
-            row["examples"] = [str(v)[:80] for v in series.dropna().astype(str).unique()[:3]]
+            if numeric:
+                values = series.astype(float).replace([np.inf, -np.inf], np.nan)
+                encoded.append(values.fillna(values.median() if values.notna().any() else 0).to_numpy())
+                discrete.append(bool(series.nunique() <= 20))
+            else:
+                encoded.append(pd.factorize(series.astype(str))[0].astype(float))
+                discrete.append(True)
+            scored_columns.append(len(statistics))
         statistics.append(row)
+    if encoded:
+        information = mutual_info_classif(np.column_stack(encoded), target,
+                                         discrete_features=discrete, random_state=0)
+        for index, value in zip(scored_columns, information, strict=True):
+            statistics[index]["mutual_information"] = round(float(value), 5)
     return statistics

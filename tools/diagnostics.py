@@ -32,6 +32,14 @@ def diagnose(classifier, data: DevelopmentData, validation_probabilities: np.nda
     predictions = predicted_labels(validation_probabilities, classes)
     validation_score = classification_metrics(labels, validation_probabilities, classes)[metric]
     report: dict = {}
+    summary = classifier.training_summary
+    if summary.get("epoch_diagnostics"):
+        report["optimization"] = {
+            key: summary[key] for key in (
+                "device", "epoch_diagnostics", "encoder_lr_scale", "freeze_encoder_epochs",
+                "pair_swap_augmentation", "collapsed", "stopped_without_improvement",
+            ) if key in summary
+        }
 
     train_rows = _sample_rows(len(data.train), SAMPLE_ROWS)
     train_features = data.train.features.iloc[train_rows]
