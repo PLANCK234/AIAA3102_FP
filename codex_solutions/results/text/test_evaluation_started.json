@@ -1,1 +1,0 @@
-{"selected": "tfidf_train_cv", "validation": {"accuracy": 0.6872340425531915, "balanced_accuracy": 0.6869629810806281, "f1_macro": 0.6869945771096946, "log_loss": 0.5874550839762291}}

@@ -1,23 +1,0 @@
-Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  12%|#1        | 23/197 [00:00<00:00, 196.06it/s]Loading weights:  24%|##3       | 47/197 [00:00<00:00, 207.39it/s]Loading weights:  35%|###4      | 68/197 [00:00<00:00, 193.11it/s]Loading weights: 100%|##########| 197/197 [00:00<00:00, 544.23it/s]
-[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
-Key                        | Status     | 
----------------------------+------------+-
-lm_head.layer_norm.bias    | UNEXPECTED | 
-lm_head.dense.bias         | UNEXPECTED | 
-lm_head.dense.weight       | UNEXPECTED | 
-lm_head.layer_norm.weight  | UNEXPECTED | 
-lm_head.bias               | UNEXPECTED | 
-classifier.dense.bias      | MISSING    | 
-classifier.out_proj.weight | MISSING    | 
-classifier.out_proj.bias   | MISSING    | 
-classifier.dense.weight    | MISSING    | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.23it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.23it/s]
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.62it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.61it/s]
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  2.89it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  2.88it/s]
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.29it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  3.29it/s]
-C:\ProgramData\anaconda3\envs\coursework\Lib\site-packages\sklearn\metrics\_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
-  warnings.warn(

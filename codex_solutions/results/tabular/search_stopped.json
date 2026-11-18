@@ -1,4 +1,0 @@
-{
-  "reason": "User requested two direct ML solutions and removal of extra framework. Retain completed CV trials and finish best configurations.",
-  "incomplete_trials": "Active CatBoost and forest CV interrupted before completion. Only completed results are used."
-}
