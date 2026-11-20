@@ -81,7 +81,7 @@ def default_planner_factory(settings: RunSettings, transport=None) -> PlannerFac
                                       timeout_seconds=settings.llm.timeout_seconds,
                                       max_calls=settings.llm.max_calls, transport=transport)
         return LLMPlanner(client, max_output_tokens=settings.llm.max_output_tokens, log=logger.log,
-                          review_samples=settings.llm.review_samples)
+                          review_samples=settings.llm.review_samples, retry_wait_seconds=30)
     return factory
 
 

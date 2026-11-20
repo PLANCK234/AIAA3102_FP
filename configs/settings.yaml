@@ -3,7 +3,7 @@
 
 mode: development        # development | formal (formal = LLM planner + test evaluation, for course results)
 planner: rules           # rules (offline portfolio, no LLM) | llm (Qwen/DeepSeek decides every step)
-max_experiments: 7       # hard cap on experiments per task (ensembles count); classic models tune inside one experiment with Optuna
+max_experiments: 5       # hard cap on experiments per task (ensembles count); classic models tune inside one experiment with Optuna
 max_run_minutes: 240     # wall-clock cap; the planner sees the remaining time
 budget_rmb: 20           # per-task LLM budget (hard limit); the course limit is 20 RMB
 soft_budget_rmb: 18      # above this spend the planner is told to wrap up (one final ensemble, then stop)

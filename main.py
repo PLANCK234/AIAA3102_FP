@@ -6,6 +6,7 @@
     python main.py predict --model outputs/<run>/final_model.joblib --data new.csv --output predictions.csv
     python main.py smoke                                                  # 1-minute self-check on synthetic data
     python main.py llm-test                                               # one real, billed LLM call
+    python main.py replay outputs/<run> [...] --flagged-only              # re-ask recorded decisions (billed)
 """
 
 from __future__ import annotations
@@ -42,6 +43,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     smoke = commands.add_parser("smoke", help="Quick offline self-check on synthetic data")
     smoke.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "outputs" / "smoke")
+
+    replay = commands.add_parser("replay", help="Re-ask recorded planner decisions with the current prompts")
+    replay.add_argument("runs", type=Path, nargs="+", help="Run folders containing events.jsonl")
+    replay.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
+    replay.add_argument("--flagged-only", action="store_true",
+                        help="Only states whose recorded decision made a known mistake (seed re-run, ...)")
+    replay.add_argument("--steps", help="Comma-separated decision numbers, e.g. 3,5")
+    replay.add_argument("--budget", type=float, default=3.0, help="LLM budget for the whole replay in RMB")
+    replay.add_argument("--max-experiments", type=int, help="Show states under this cap instead of the run's own")
 
     probe = commands.add_parser("llm-test", help="Send one billed request to check the LLM connection")
     probe.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
@@ -113,6 +123,31 @@ def command_smoke(args) -> int:
     return 0
 
 
+def command_replay(args) -> int:
+    from decimal import Decimal
+
+    from runtime.config import load_settings
+    from runtime.replay import run_replay
+
+    settings = load_settings(args.settings, planner="llm")
+    steps = {int(x) for x in args.steps.split(",")} if args.steps else None
+    out, rows = run_replay(args.runs, settings, budget_rmb=Decimal(str(args.budget)), flagged=args.flagged_only,
+                           steps=steps, max_experiments=args.max_experiments)
+    for row in rows:
+        old, new = row["recorded"], row["replayed"] or {}
+        print(f"{row['run'][:30]:30} step {row['step']:>2}: recorded {_short(old)} -> replayed "
+              f"{_short(new) if new else 'FAILED ' + str(row['error'])}")
+    print(f"\nreplay folder: {out}")
+    return 0
+
+
+def _short(item: dict) -> str:
+    if item.get("action") != "experiment":
+        return f"stop({item.get('stop_condition')})"
+    flags = ",".join(item.get("flags") or []) or "ok"
+    return f"{item['algorithm']}[{item['change_type']}] {flags}"
+
+
 def command_llm_test(args) -> int:
     from agent.llm_client import ChatCompletionClient
     from runtime.budget import BudgetManager
@@ -136,7 +171,8 @@ def main(argv: list[str] | None = None) -> int:
     warnings.filterwarnings("ignore", category=UserWarning)
     warnings.filterwarnings("ignore", category=FutureWarning)
     args = build_parser().parse_args(argv)
-    handlers = {"run": command_run, "predict": command_predict, "smoke": command_smoke, "llm-test": command_llm_test}
+    handlers = {"run": command_run, "predict": command_predict, "smoke": command_smoke, "llm-test": command_llm_test,
+                "replay": command_replay}
     return handlers[args.command](args)
 
 

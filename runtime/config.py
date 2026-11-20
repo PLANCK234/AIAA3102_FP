@@ -30,7 +30,7 @@ class LLMSettings:
 class RunSettings:
     mode: str = "development"  # development | formal
     planner: str = "rules"  # rules | llm
-    max_experiments: int = 7
+    max_experiments: int = 5
     max_run_minutes: float = 240
     budget_rmb: Decimal = Decimal("20")
     soft_budget_rmb: Decimal = Decimal("18")
