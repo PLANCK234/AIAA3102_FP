@@ -183,7 +183,8 @@ def _describe(config: ExperimentConfig | None, decision: dict, earlier: list, co
     return {"action": "experiment", "algorithm": config.algorithm, "parameters": config.parameters,
             "random_seed": config.random_seed, "search": bool(config.search),
             "feature_code": bool(config.feature_code),
-            "change_type": change_type(config, earlier), "flags": decision_flags(config, context),
+            "change_type": change_type(config, earlier, context.algorithm_catalog),
+            "flags": decision_flags(config, context),
             "reason": (decision.get("reason") or "")[:400]}
 
 

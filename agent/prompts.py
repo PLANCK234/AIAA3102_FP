@@ -68,8 +68,10 @@ Statistical discipline (state.noise gives the validation standard error):
 - A validation difference below about one standard error is noise. Do not call it an
   improvement and do not build the next step on it.
 - The highest of many validation scores is optimistic. Re-running the same configuration with
-  new seeds to chase a lucky score wastes experiments; a seed re-run is worth it only to gather
-  members for an ensemble or after a training run collapsed.
+  new seeds to chase a lucky score wastes experiments, and so does collecting seed copies as
+  ensemble members: they agree with each other, so averaging them lifts the validation score more
+  than the hidden test score. Ensemble members should differ in model or representation. A
+  seed re-run is worth it only after a training run collapsed.
 - If a deep model collapsed to chance level (epoch scores stuck near the majority fraction),
   do not repeat the same learning rate unchanged: lower it or change the model.
 - The runner delivers the best experiment by validation score, except that a single model
@@ -202,7 +204,8 @@ def build_state(context: PlanningContext, notes: list[dict] | None = None) -> di
             "status": result.status,
             "validation_metrics": {k: round(v, 5) for k, v in result.validation_metrics.items()},
             "runtime_seconds": round(result.runtime_seconds, 1),
-            "change_type": change_type(config, [c for c, _ in redacted[:len(history)]]),
+            "change_type": change_type(config, [c for c, _ in redacted[:len(history)]],
+                                       context.algorithm_catalog),
         }
         for key, value in (("search", config.search), ("feature_code", config.feature_code),
                            ("notes", result.notes),
@@ -238,8 +241,11 @@ REPRESENTATION_PARAMETERS = {"pair_swap_augmentation", "max_length", "analyzer",
 MODEL_PARAMETERS = {"model_name", "depth", "hidden_layers", "hidden_units"}
 
 
-def change_type(config, earlier: list) -> str:
-    """What an experiment changed compared with the latest earlier run of the same algorithm."""
+def change_type(config, earlier: list, catalog: dict | None = None) -> str:
+    """What an experiment changed compared with the latest earlier run of the same algorithm.
+    Omitted parameters count as their catalog default, so {"epochs": 3} equals {} when 3 is the default."""
+    if catalog:
+        config, earlier = _with_defaults(config, catalog), [_with_defaults(c, catalog) for c in earlier]
     if config.algorithm == "soft_voting_ensemble":
         return "ensemble"
     same = [c for c in earlier if c.algorithm == config.algorithm]
@@ -263,6 +269,12 @@ def change_type(config, earlier: list) -> str:
     if changed or config.search != previous.search:
         return "training"
     return "seed" if config.random_seed != previous.random_seed else "repeat"
+
+
+def _with_defaults(config, catalog: dict):
+    specs = (catalog.get(config.algorithm) or {}).get("parameters") or {}
+    defaults = {name: spec["default"] for name, spec in specs.items() if isinstance(spec, dict) and "default" in spec}
+    return replace(config, parameters={**defaults, **config.parameters}) if defaults else config
 
 
 def _noise(context: PlanningContext) -> dict | None:
@@ -323,7 +335,7 @@ def decision_flags(config, context: PlanningContext) -> list[str]:
     Used by the offline replay (runtime/replay.py) to compare prompt versions."""
     earlier = [c for c, _ in context.history]
     flags = []
-    kind = change_type(config, earlier)
+    kind = change_type(config, earlier, context.algorithm_catalog)
     if kind in ("seed", "repeat"):
         flags.append(f"{kind}_rerun")
     history = build_state(context)["experiment_history"]

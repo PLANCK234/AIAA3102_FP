@@ -90,3 +90,13 @@ def test_lessons_are_general():
     assert "Lessons from earlier runs" in SYSTEM_PROMPT
     for name in ("coupon", "headline", "ctr"):
         assert name not in LESSONS.lower()
+
+
+def test_omitted_parameters_count_as_their_defaults():
+    from agent.prompts import change_type
+
+    catalog = {"m": {"parameters": {"lr": {"type": "float", "default": 0.1}, "device": {"default": "auto"}}}}
+    old = ExperimentConfig("m", {"lr": 0.2})  # logged before "device" existed
+    assert change_type(ExperimentConfig("m", {"lr": 0.2, "device": "auto"}, random_seed=7), [old], catalog) == "seed"
+    assert change_type(ExperimentConfig("m", {"lr": 0.2, "device": "auto"}, random_seed=7), [old]) == "training"
+
