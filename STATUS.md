@@ -55,3 +55,10 @@
 - 本轮使用 CPU、合成数据和本地随机初始化的小型 BERT 做验证，不读取课程 test，不调用 LLM。准确率提升与真实 RoBERTa 的稳定性收益仍需正式运行前通过 train/val 实验确认。
 - 本地已提供的 Full Assignment Requirements 没有 CPU-only 条款；若课程另发补充要求，以该要求为准。本轮 CPU 默认是执行环境选择。
 - 验证结果：本机 Python 3.11 的 aiaa3102 环境，设置离线模式并使用 CPU，完整 pytest 为 **90 passed（26.21 秒）**。coursework 环境在本机不存在，因此使用已有的 Python 3.11 环境；测试依赖安装到临时目录。
+
+## Transformer 混合精度修复（2026-11-19）
+
+- PR #3 给梯度裁剪加了 `error_if_nonfinite=True`。GPU fp16 训练时，GradScaler 寻找放大倍数会产生 inf 梯度，这本应跳过该步，结果却整个实验报错。正式运行 `20261118-171005-headlines-f55398` 中 3 个 Transformer 实验因此失败，headlines test 降到 0.6999。CPU 不使用 fp16，所以 CPU 测试发现不了。
+- 修复：溢出步交给 GradScaler 跳过，并在每个 epoch 的诊断中记为 `skipped_overflow_steps`；只有一个 epoch 的所有步都溢出才报错。设备默认值改为 `auto`（有 GPU 用 GPU，否则 CPU）。删除目录说明中“换种子重跑是合理实验”的提示。
+- 验证：同一个崩溃配置（distilroberta，6 epoch）在 RTX 5060 上跑完，跳过 2 个溢出步，验证 accuracy 0.7372（只用 train/val）。pytest 93 passed。
+- 未改动：`pair_swap_augmentation` 默认仍为 false，需与 B 模块负责人商定。

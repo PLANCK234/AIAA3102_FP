@@ -90,6 +90,7 @@ def test_text_feature_code_must_return_strings(text_pair_task, tmp_path):
 
 def test_unique_string_ids_do_not_look_predictive():
     import numpy as np
+
     from tools.feature_engineering import _column_statistics
 
     rng = np.random.default_rng(42)
@@ -105,6 +106,7 @@ def test_unique_string_ids_do_not_look_predictive():
 
 def test_raw_text_mutual_information_is_not_reported():
     import numpy as np
+
     from tools.feature_engineering import _column_statistics
 
     frame = pd.DataFrame({"text": ["short text", "another text"] * 20})
