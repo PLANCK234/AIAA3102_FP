@@ -23,7 +23,7 @@ def _accuracy(labels, probabilities, classes):
 class TransformerClassifier:
     def __init__(self, model_name="distilroberta-base", epochs=3, learning_rate=3e-5, batch_size=32,
                  max_length=128, pair_swap_augmentation=False, random_state=42, max_seconds=None,
-                 device="cpu", encoder_lr_scale=1.0, freeze_encoder_epochs=0):
+                 device="auto", encoder_lr_scale=1.0, freeze_encoder_epochs=0):
         self.model_name = model_name
         self.epochs = epochs
         self.learning_rate = learning_rate
@@ -32,8 +32,8 @@ class TransformerClassifier:
         self.pair_swap_augmentation = pair_swap_augmentation
         self.random_state = random_state
         self.max_seconds = max_seconds
-        if device not in ("cpu", "cuda"):
-            raise ValueError("device must be cpu or cuda")
+        if device not in ("auto", "cpu", "cuda"):
+            raise ValueError("device must be auto, cpu or cuda")
         if not 0 < encoder_lr_scale <= 1:
             raise ValueError("encoder_lr_scale must be in (0, 1]")
         if not isinstance(freeze_encoder_epochs, int) or not 0 <= freeze_encoder_epochs < epochs:
@@ -62,7 +62,8 @@ class TransformerClassifier:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
         seed_everything(self.random_state)
-        device = torch.device(getattr(self, "device", "cpu"))
+        device = self._runtime_device()
+        self.device_ = device.type  # the device actually used; prediction runs there when it is available
         self.classes_ = np.unique(y)
         targets = np.searchsorted(self.classes_, y)
         first, second = self._texts(X)
@@ -103,7 +104,7 @@ class TransformerClassifier:
             encoder.requires_grad_(not encoder_frozen)
             if encoder_frozen:
                 encoder.eval()
-            total_loss, examples_seen, gradient_norms = 0.0, 0, []
+            total_loss, examples_seen, gradient_norms, overflow_steps, steps = 0.0, 0, [], 0, 0
             order = rng.permutation(len(first))
             for start in range(0, len(order), self.batch_size):
                 batch = order[start:start + self.batch_size]
@@ -117,8 +118,15 @@ class TransformerClassifier:
                 optimizer.zero_grad(set_to_none=True)
                 scaler.scale(loss).backward()
                 scaler.unscale_(optimizer)
-                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0, error_if_nonfinite=True)
-                gradient_norms.append(float(norm))
+                # With fp16 mixed precision an inf/NaN gradient norm is expected while GradScaler searches
+                # for its loss scale: scaler.step() then skips the update and scaler.update() lowers the
+                # scale. Raising here (error_if_nonfinite=True) would kill healthy GPU runs.
+                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                steps += 1
+                if torch.isfinite(norm):
+                    gradient_norms.append(float(norm))
+                else:
+                    overflow_steps += 1
                 scaler.step(optimizer)
                 scaler.update()
                 scheduler.step()
@@ -126,11 +134,14 @@ class TransformerClassifier:
                 examples_seen += len(batch)
                 if tracker.out_of_time():
                     break
+            if steps and overflow_steps == steps:
+                raise FloatingPointError(f"Every gradient step of epoch {epoch} overflowed; no update was made")
             self.model_ = model
             score = None
             diagnostic = {
                 "epoch": epoch, "training_loss": total_loss / max(1, examples_seen),
-                "mean_gradient_norm_before_clip": float(np.mean(gradient_norms)),
+                "mean_gradient_norm_before_clip": float(np.mean(gradient_norms)) if gradient_norms else None,
+                "skipped_overflow_steps": overflow_steps,
                 "encoder_frozen": encoder_frozen,
                 "learning_rates": [group["lr"] for group in optimizer.param_groups],
             }
@@ -160,9 +171,16 @@ class TransformerClassifier:
             torch.cuda.empty_cache()
         return self
 
+    def _runtime_device(self) -> torch.device:
+        """auto -> GPU when available; a model trained on GPU still predicts on a CPU-only machine."""
+        wanted = getattr(self, "device_", None) or getattr(self, "device", "auto")
+        if wanted in ("auto", "cuda"):
+            return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        return torch.device("cpu")
+
     @torch.inference_mode()
     def _probabilities(self, first, second) -> np.ndarray:
-        device = torch.device(getattr(self, "device", "cpu"))
+        device = self._runtime_device()
         model = self.model_.to(device).eval()
         outputs = []
         for start in range(0, len(first), 128):
