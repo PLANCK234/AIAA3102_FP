@@ -309,17 +309,20 @@ def exploration_focuses(reviews: int, seed: int, step: int) -> list[list[str]]:
     return focuses
 
 
-_EXPERIMENT_REFERENCE = re.compile(r"\b(?:experiments?|exp\.?|#)\s*#?\s*(\d+)", re.IGNORECASE)
+# Singular only: "experiments 5" is usually a count ("5 experiments remain"), not an id.
+_EXPERIMENT_REFERENCE = re.compile(r"\b(?:experiment|exp\.?|#)\s*#?\s*(\d+)", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w.])(\d+\.\d+|\d+)(%?)")
 
 
 def verify_facts(facts: list[dict], context: PlanningContext) -> list[dict]:
     """Check each fact against the state: cited experiments must exist and every decimal number
-    in the evidence must appear (to the quoted precision) in a cited experiment, the data profile
-    or the noise estimate. Facts are kept either way, with "verified" and a reason."""
+    in the evidence must appear (to the quoted precision, sign ignored) in a cited experiment or
+    in the parts of the state that belong to no single experiment (profile, noise, observations,
+    remaining budget). Facts are kept either way, with "verified" and a reason."""
     state = build_state(context)
     experiments = {item["experiment_id"]: item for item in state["experiment_history"]}
-    profile_numbers = _numbers_in(json.dumps({"profile": state["data_profile"], "noise": state.get("noise")}))
+    shared = {key: value for key, value in state.items() if key != "experiment_history"}
+    profile_numbers = _numbers_in(json.dumps(shared, default=str))
     checked = []
     for fact in facts:
         evidence = fact["evidence"]
@@ -345,7 +348,8 @@ def verify_facts(facts: list[dict], context: PlanningContext) -> list[dict]:
 
 
 def _numbers_in(text: str) -> set[float]:
-    return {float(n) for n in re.findall(r"-?\d+\.\d+", text)}
+    """Unsigned decimals: evidence often quotes a gap of -0.15 as "gap -0.15" or "0.15 below"."""
+    return {abs(float(n)) for n in re.findall(r"\d+\.\d+", text)}
 
 
 # --------------------------------------------------------------------------- #
