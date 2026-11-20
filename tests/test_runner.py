@@ -73,6 +73,7 @@ def test_deliberative_llm_run_reviews_checks_and_repairs_feature_code(tabular_ta
     hgb = {"algorithm": "hist_gradient_boosting", "parameters": {"early_stopping": False}}
     review = json.dumps({"analysis": "No experiments yet; the label may depend on an interaction.",
                          "bottleneck": "representation",
+                         "fact_check": [{"claim": "nothing has run", "evidence": "data profile"}],
                          "candidates": [{"idea": "centered x", "experiment": {**hgb, "feature_code": ROW_DEPENDENT}},
                                         {"idea": "sign x color", "experiment": {**hgb, "feature_code": GOOD}}]})
     replies = [
@@ -81,7 +82,9 @@ def test_deliberative_llm_run_reviews_checks_and_repairs_feature_code(tabular_ta
                     "experiment": {**hgb, "feature_code": ROW_DEPENDENT}}),  # failed the check -> repaired
         json.dumps({"action": "experiment", "reason": "candidate 2 passed the check",
                     "experiment": {"algorithm": "logistic_regression", "feature_code": GOOD}}),
-        json.dumps({"analysis": "Feature code solved it.", "bottleneck": "none", "candidates": [{"idea": "stop"}]}),
+        json.dumps({"analysis": "Feature code solved it.", "bottleneck": "none",
+                    "fact_check": [{"claim": "it worked", "evidence": "experiment 1"}],
+                    "candidates": [{"idea": "stop"}]}),
         json.dumps({"action": "stop", "reason": "validation accuracy is near perfect", "stop_condition": "solved"}),
     ]
     transport = fake_provider(replies)

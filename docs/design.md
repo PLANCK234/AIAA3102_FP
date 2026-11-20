@@ -49,6 +49,11 @@
 3. **决策**（`SYSTEM_PROMPT`）：LLM 看到状态、各份复盘和代码检查结果，批判地比较候选、修正错误，最后只选定一个实验。如果它选的代码没通过检查，错误信息会退回给它修复（每轮最多 4 次尝试）。
 4. **研究笔记**：每一步的复盘要点和决策理由都存入 `planner.notes`，并作为 `earlier_research_notes` 写进后续提示词（保留最近 3 条），同时进入 `report.md` 的“Agent research notes”一节。
 
+借鉴 ML-Agent（arXiv 2505.23723）中不需要训练模型的两个做法：
+
+- **按类别探索**（对应论文的 exploration-enriched 思路播种）：探索类别分为数据表示（data）、模型（model）、训练方法（training）。每份复盘随机分到 1–3 个类别，顺序打乱；同一次决策的几份复盘拿到的类别组合互不相同（`planner.exploration_focuses`，可复现）。运行器给历史中的每个实验标注 `change_type`（baseline / data / model / training / seed / ensemble），判断依据是它和之前同算法实验的差别。提示词规定：最近 3 个实验属于同一类别、分数又没有超过一个标准误差的提升时，下一个实验必须换类别。用一次旧运行回放检验：标题任务 14 个实验里，5 次换种子重跑都被标成了 `seed`。
+- **事实核对**（对应论文的 Reflection / Fact Check 结构）：每份复盘必须给出 `fact_check` 列表（结论 + 证据）。`planner.verify_facts` 检查证据中引用的实验 id 是否存在，以及小数和百分数是否按所引精度出现在该实验、数据画像或噪声估计中。核对不通过的结论标为 `"verified": false` 并附原因；决策提示词要求不得依据这些结论。
+
 每个实验之后，`tools/diagnostics.py` 生成**诊断**并反馈给 LLM：
 
 - 训练集抽样分数与验证分数的差距（判断过拟合还是欠拟合）；

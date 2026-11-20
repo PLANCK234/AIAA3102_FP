@@ -13,10 +13,18 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 
 from agent.llm_client import LLMClient, LLMTransientError
-from agent.prompts import REVIEW_SYSTEM_PROMPT, SYSTEM_PROMPT, build_planning_prompt, build_review_prompt
+from agent.prompts import (
+    EXPLORATION_CATEGORIES,
+    REVIEW_SYSTEM_PROMPT,
+    SYSTEM_PROMPT,
+    build_planning_prompt,
+    build_review_prompt,
+    build_state,
+)
 from runtime.feature_code import FeatureCodeError, validate_source
 from runtime.schemas import (
     ENSEMBLE_ALGORITHM,
@@ -158,11 +166,12 @@ class LLMPlanner:
     name = "llm"
 
     def __init__(self, client: LLMClient, max_output_tokens: int = 4096, max_retries: int = 3, log=None,
-                 review_samples: int = 2):
+                 review_samples: int = 2, exploration_seed: int = 0):
         self.client = client
         self.max_output_tokens = max_output_tokens
         self.max_retries = max_retries
         self.review_samples = review_samples
+        self.exploration_seed = exploration_seed
         self.log = log or (lambda event, **fields: None)
         self.code_checker = None
         self.notes: list[dict] = []
@@ -174,7 +183,8 @@ class LLMPlanner:
         checks = self._check_candidates(reviews)
         decision = self._decide(build_planning_prompt(context, self.notes, reviews, checks), context)
         note = {"before_experiment": len(context.history) + 1,
-                "reviews": [{k: r.get(k) for k in ("analysis", "bottleneck")} for r in reviews],
+                "reviews": [{k: r.get(k) for k in ("focus", "analysis", "bottleneck", "fact_check")}
+                            for r in reviews],
                 "decision": decision.reason}
         self.notes.append(note)
         self.log("research_note", **note)
@@ -182,15 +192,16 @@ class LLMPlanner:
 
     # ------------------------------------------------------------------ #
     def _reviews(self, context: PlanningContext) -> list[dict]:
-        prompt = build_review_prompt(context, self.notes)
         reviews = []
-        for number in range(1, self.review_samples + 1):
-            review = self._one_review(prompt, number)
+        focuses = exploration_focuses(self.review_samples, self.exploration_seed, len(context.history))
+        for number, focus in enumerate(focuses, 1):
+            prompt = build_review_prompt(context, self.notes, focus)
+            review = self._one_review(prompt, number, context)
             if review is not None:
-                reviews.append(review)
+                reviews.append({"focus": focus, **review})
         return reviews
 
-    def _one_review(self, prompt: str, number: int) -> dict | None:
+    def _one_review(self, prompt: str, number: int, context: PlanningContext) -> dict | None:
         """A review that stays invalid is skipped: the decision call still sees the full state."""
         feedback = ""
         for attempt in range(1, 3):
@@ -202,6 +213,7 @@ class LLMPlanner:
                 continue
             try:
                 review = parse_review(response.text)
+                review["fact_check"] = verify_facts(review["fact_check"], context)
             except DecisionError as error:
                 self.log("review_rejected", review=number, attempt=attempt, error=str(error),
                          finish_reason=response.finish_reason)
@@ -268,10 +280,72 @@ def parse_review(text: str) -> dict:
         raise DecisionError("A review needs a non-empty analysis")
     if not isinstance(candidates, list) or not any(isinstance(c, dict) for c in candidates):
         raise DecisionError("A review needs a non-empty list of candidate objects")
+    facts = data.get("fact_check")
+    if not isinstance(facts, list):
+        raise DecisionError("A review needs a fact_check list of {claim, evidence} objects")
+    facts = [{"claim": str(f["claim"])[:300], "evidence": str(f["evidence"])[:300]} for f in facts
+             if isinstance(f, dict) and isinstance(f.get("claim"), str) and isinstance(f.get("evidence"), str)]
+    if not facts:
+        raise DecisionError("fact_check must contain at least one {claim, evidence} object")
     bottleneck = data.get("bottleneck")
     return {"analysis": analysis.strip()[:4000],
             "bottleneck": bottleneck.strip()[:1000] if isinstance(bottleneck, str) else None,
+            "fact_check": facts[:6],
             "candidates": [c for c in candidates if isinstance(c, dict)][:4]}
+
+
+def exploration_focuses(reviews: int, seed: int, step: int) -> list[list[str]]:
+    """Exploration-enriched reviewing (after ML-Agent's diverse idea seeding): each review gets a
+    random, shuffled subset of 1-3 categories, and the reviews of one decision get different
+    subsets, so they do not all propose the same kind of change."""
+    rng = random.Random(f"{seed}:{step}")
+    focuses: list[list[str]] = []
+    for _ in range(reviews):
+        for _attempt in range(20):
+            focus = rng.sample(EXPLORATION_CATEGORIES, rng.randint(1, len(EXPLORATION_CATEGORIES)))
+            if sorted(focus) not in [sorted(f) for f in focuses]:
+                break
+        focuses.append(focus)
+    return focuses
+
+
+_EXPERIMENT_REFERENCE = re.compile(r"\b(?:experiments?|exp\.?|#)\s*#?\s*(\d+)", re.IGNORECASE)
+_NUMBER = re.compile(r"(?<![\w.])(\d+\.\d+|\d+)(%?)")
+
+
+def verify_facts(facts: list[dict], context: PlanningContext) -> list[dict]:
+    """Check each fact against the state: cited experiments must exist and every decimal number
+    in the evidence must appear (to the quoted precision) in a cited experiment, the data profile
+    or the noise estimate. Facts are kept either way, with "verified" and a reason."""
+    state = build_state(context)
+    experiments = {item["experiment_id"]: item for item in state["experiment_history"]}
+    profile_numbers = _numbers_in(json.dumps({"profile": state["data_profile"], "noise": state.get("noise")}))
+    checked = []
+    for fact in facts:
+        evidence = fact["evidence"]
+        cited = [int(i) for i in _EXPERIMENT_REFERENCE.findall(evidence)]
+        missing = [i for i in cited if i not in experiments]
+        problem = None
+        if missing:
+            problem = f"cites experiment {missing[0]}, which does not exist"
+        else:
+            pool = set(profile_numbers)
+            for i in cited:
+                pool |= _numbers_in(json.dumps(experiments[i]))
+            for text, percent in _NUMBER.findall(evidence):
+                if "." not in text or (not percent and not cited and float(text) > 1):
+                    continue  # ids, counts and other integers are not checked
+                value = float(text) / (100 if percent else 1)
+                decimals = len(text.split(".")[1]) + (2 if percent else 0)
+                if not any(abs(round(v, decimals) - round(value, decimals)) < 10 ** -decimals / 2 for v in pool):
+                    problem = f"number {text}{percent} is not in the cited source"
+                    break
+        checked.append({**fact, "verified": problem is None, **({"problem": problem} if problem else {})})
+    return checked
+
+
+def _numbers_in(text: str) -> set[float]:
+    return {float(n) for n in re.findall(r"-?\d+\.\d+", text)}
 
 
 # --------------------------------------------------------------------------- #
