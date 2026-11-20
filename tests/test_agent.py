@@ -169,6 +169,7 @@ def test_feature_code_in_a_decision_is_validated():
 
 def test_planner_reviews_then_decides_and_keeps_notes():
     review = json.dumps({"analysis": "linear baseline first", "bottleneck": "unknown",
+                         "fact_check": [{"claim": "no experiment has run yet", "evidence": "data profile"}],
                          "candidates": [{"idea": "baseline", "experiment": {"algorithm": "logistic_regression"}}]})
     client = ScriptedClient([review, "not json", review, experiment(C=2.0)])
     events = []
@@ -177,6 +178,9 @@ def test_planner_reviews_then_decides_and_keeps_notes():
     assert decision.experiment.parameters["C"] == 2.0
     assert events.count("research_review") == 2 and "review_rejected" in events
     assert planner.notes[0]["reviews"][0]["analysis"] == "linear baseline first"
+    focuses = [r["focus"] for r in planner.notes[0]["reviews"]]
+    assert len(focuses) == 2 and sorted(focuses[0]) != sorted(focuses[1])
+    assert planner.notes[0]["reviews"][0]["fact_check"][0]["verified"] is True
     assert "Independent research reviews" in client.prompts[-1]
 
 
@@ -188,3 +192,49 @@ def test_planner_skips_reviews_when_wrapping_up():
     planner = LLMPlanner(client, review_samples=2)
     planner.plan(replace(context(), budget_before_wrap_up_rmb=Decimal("-1")))
     assert len(client.prompts) == 1
+
+
+def test_reviews_without_a_fact_check_are_rejected():
+    from agent.planner import parse_review
+
+    with pytest.raises(DecisionError, match="fact_check"):
+        parse_review(json.dumps({"analysis": "a", "candidates": [{"idea": "x"}]}))
+
+
+def test_fact_check_flags_invented_experiments_and_numbers():
+    from agent.planner import verify_facts
+
+    history = [success(1, 0.7734, C=1.0)]
+    facts = verify_facts([
+        {"claim": "baseline", "evidence": "experiment 1: validation accuracy 0.7734"},
+        {"claim": "rounded", "evidence": "Experiment #1 reached 77.3%"},
+        {"claim": "invented number", "evidence": "experiment 1: validation accuracy 0.8120"},
+        {"claim": "invented run", "evidence": "experiment 4 overfitted"},
+    ], context(history))
+    assert [f["verified"] for f in facts] == [True, True, False, False]
+    assert "0.8120" in facts[2]["problem"] and "experiment 4" in facts[3]["problem"]
+
+
+def test_change_types_describe_what_each_experiment_changed():
+    from agent.prompts import build_state
+
+    configs = [ExperimentConfig("logistic_regression", {"C": 1.0}),
+               ExperimentConfig("logistic_regression", {"C": 2.0}),
+               ExperimentConfig("logistic_regression", {"C": 2.0}, random_seed=7),
+               ExperimentConfig("random_forest", {}),
+               ExperimentConfig("logistic_regression", {"C": 2.0}, feature_code="def transform(df):\n    return df"),
+               ExperimentConfig("soft_voting_ensemble", {"members": [1, 4]})]
+    history = [(c, ExperimentResult("success", {"accuracy": 0.7}, Path(f"m{i}.joblib"), 1.0, experiment_id=i))
+               for i, c in enumerate(configs, 1)]
+    types = [item["change_type"] for item in build_state(context(history))["experiment_history"]]
+    assert types == ["baseline", "training", "seed", "model", "data", "ensemble"]
+
+
+def test_exploration_focuses_are_reproducible_and_distinct():
+    from agent.planner import exploration_focuses
+
+    first = exploration_focuses(2, seed=0, step=3)
+    assert first == exploration_focuses(2, seed=0, step=3)
+    assert sorted(first[0]) != sorted(first[1])
+    assert all(1 <= len(f) <= 3 and set(f) <= {"data", "model", "training"} for f in first)
+

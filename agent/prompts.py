@@ -75,7 +75,18 @@ Statistical discipline (state.noise gives the validation standard error):
 - The runner delivers the best experiment by validation score, except that a single model
   within one standard error of a better ensemble is delivered instead of that ensemble. Run an
   ensemble only when versus_best predicts a gain clearly above one standard error.
+
+Exploration (each experiment in the history carries change_type, computed by the runner):
+- data: how the inputs are represented (feature code, augmentation, sequence length, n-grams).
+- model: a different algorithm family, pretrained model or capacity.
+- training: optimisation and regularisation of a model already tried (learning rate, epochs,
+  regularisation, class weights, hyperparameter search).
+- seed: the same configuration with another random seed.
+If the last three experiments share one change_type and the best score has not improved by more
+than one standard error, the next experiment must come from another category.
 """
+
+EXPLORATION_CATEGORIES = ("data", "model", "training")
 
 REVIEW_SYSTEM_PROMPT = f"""\
 You are the research lead of an autonomous machine-learning agent that builds a classifier.
@@ -96,14 +107,22 @@ Think like an experienced data scientist:
 
 {SEARCH_RULES}
 {FEATURE_CODE_RULES}
+Fact check: list the 2-5 facts your proposal rests on. Each evidence string names its source
+("experiment <id>", "data profile" or "noise") and quotes the numbers exactly as they appear in
+the state. The runner verifies the experiment ids and the numbers; a claim it cannot verify is
+marked unverified and the planner will not trust it. A parameter that cannot matter for this
+data (e.g. a sequence length longer than every input) is not a hypothesis: check the profile.
+
 Keep the reply compact so it is not cut off: analysis under 250 words, at most 3 candidates, and
 feature code only where new features are the point of the candidate (reuse earlier code by copying
 it only when you change it).
 Reply with one JSON object only:
 {{"analysis": "<evidence-based analysis>",
   "bottleneck": "<the main limitation>",
+  "fact_check": [{{"claim": "<fact>", "evidence": "experiment 3: validation accuracy 0.7734"}}],
   "candidates": [
-    {{"idea": "<hypothesis being tested>", "expected_effect": "<...>", "risk": "<...>",
+    {{"category": "data|model|training", "idea": "<hypothesis being tested>",
+      "expected_effect": "<...>", "risk": "<...>",
       "experiment": {{"algorithm": "<catalog name>", "parameters": {{...}}, "random_seed": 42,
                      "search": {{optional search space}}, "feature_code": "<optional Python source>"}}}}
   ]}}
@@ -121,6 +140,10 @@ feature code (whether it runs, which columns it creates and their mutual informa
 label on training rows). Treat the reviews critically: compare the candidates on expected gain,
 risk and evidence, fix their mistakes, and then commit to one experiment (a candidate, an
 improved version of one, or something better).
+Each review was asked to explore given categories and carries a fact_check list that the runner
+verified against the state. A fact marked "verified": false is wrong or unsupported: never base
+the decision on it, and distrust a candidate that rests on it. Cite experiment ids and numbers
+in your reason.
 
 Rules:
 - Choose algorithms only from the catalog and keep every parameter inside its stated range.
@@ -156,6 +179,7 @@ def build_state(context: PlanningContext, notes: list[dict] | None = None) -> di
             "status": result.status,
             "validation_metrics": {k: round(v, 5) for k, v in result.validation_metrics.items()},
             "runtime_seconds": round(result.runtime_seconds, 1),
+            "change_type": change_type(config, [c for c, _ in redacted[:len(history)]]),
         }
         for key, value in (("search", config.search), ("feature_code", config.feature_code),
                            ("notes", result.notes),
@@ -185,6 +209,39 @@ def build_state(context: PlanningContext, notes: list[dict] | None = None) -> di
     return state
 
 
+# Parameters that change how inputs are represented rather than how a model is trained.
+REPRESENTATION_PARAMETERS = {"pair_swap_augmentation", "max_length", "analyzer", "max_ngram", "min_df",
+                             "max_features", "image_size", "augmentation"}
+MODEL_PARAMETERS = {"model_name", "depth", "hidden_layers", "hidden_units"}
+
+
+def change_type(config, earlier: list) -> str:
+    """What an experiment changed compared with the latest earlier run of the same algorithm."""
+    if config.algorithm == "soft_voting_ensemble":
+        return "ensemble"
+    same = [c for c in earlier if c.algorithm == config.algorithm]
+    if not earlier:
+        return "baseline"
+    if not same:
+        return "model"
+    for earlier_config in same:  # identical apart from the seed, wherever it ran before
+        if (earlier_config.parameters, earlier_config.feature_code or None, earlier_config.search) == (
+                config.parameters, config.feature_code or None, config.search):
+            return "seed" if earlier_config.random_seed != config.random_seed else "repeat"
+    previous = same[-1]
+    if (config.feature_code or None) != (previous.feature_code or None):
+        return "data"
+    changed = {k for k in set(config.parameters) | set(previous.parameters)
+               if config.parameters.get(k) != previous.parameters.get(k)}
+    if changed & MODEL_PARAMETERS:
+        return "model"
+    if changed & REPRESENTATION_PARAMETERS:
+        return "data"
+    if changed or config.search != previous.search:
+        return "training"
+    return "seed" if config.random_seed != previous.random_seed else "repeat"
+
+
 def _noise(context: PlanningContext) -> dict | None:
     """How large a validation difference must be before it means anything."""
     rows = context.data_profile.get("validation_rows")
@@ -202,9 +259,14 @@ def _dump(value) -> str:
     return json.dumps(to_jsonable(value), ensure_ascii=False, allow_nan=False)
 
 
-def build_review_prompt(context: PlanningContext, notes: list[dict] | None = None) -> str:
-    return ("Current state as JSON:\n" + _dump(build_state(context, notes))
-            + "\n\nWrite your research review. Reply with one JSON object only.")
+def build_review_prompt(context: PlanningContext, notes: list[dict] | None = None,
+                        focus: list[str] | None = None) -> str:
+    prompt = "Current state as JSON:\n" + _dump(build_state(context, notes))
+    if focus:
+        prompt += ("\n\nExploration focus for this review: " + ", ".join(focus) + ". Propose your candidates "
+                   "in these categories, one category per candidate where possible; other reviewers cover "
+                   "other categories. Stay evidence-based: say so if the evidence argues against a category.")
+    return prompt + "\n\nWrite your research review. Reply with one JSON object only."
 
 
 def build_planning_prompt(context: PlanningContext, notes: list[dict] | None = None,
