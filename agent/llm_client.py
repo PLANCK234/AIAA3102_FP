@@ -17,6 +17,7 @@ import json
 import os
 from dataclasses import dataclass
 from io import BytesIO
+from time import monotonic
 from typing import Protocol
 from urllib.parse import urlsplit
 from urllib.request import Request
@@ -26,6 +27,7 @@ from runtime.budget import BudgetError, BudgetManager
 from runtime.logger import ExperimentLogger
 
 DEFAULT_BASE_URL = "https://aigc-api.hkust-gz.edu.cn/api/v2"
+STREAM_IDLE_SECONDS = 180  # a streamed reply that sends nothing for this long counts as failed
 CHAT_TEMPLATE_OVERHEAD_TOKENS = 64
 MAX_UNRESOLVED_CALLS = 3
 
@@ -105,7 +107,9 @@ class ChatCompletionClient:
         body = json.dumps({
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-            "max_tokens": max_output_tokens, "temperature": 0.3, "stream": False,
+            "max_tokens": max_output_tokens, "temperature": 0.3,
+            # Streamed so a long reasoning reply keeps the connection alive; usage arrives in the last chunk.
+            "stream": True, "stream_options": {"include_usage": True},
         }).encode("utf-8")
         request = Request(self.url, data=body, method="POST",
                           headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
@@ -190,15 +194,52 @@ def _finish(payload) -> str | None:
         return None
 
 
+def assemble_stream(lines, deadline: float | None = None) -> dict:
+    """Turn server-sent-event lines of a streamed chat completion into the payload of a
+    non-streamed one (model, usage, choices[0].message and finish_reason).
+    Raises TimeoutError past the deadline and ValueError if the stream ends without [DONE]."""
+    content, reasoning, payload = [], [], {"choices": [{"message": {}, "finish_reason": None}]}
+    choice = payload["choices"][0]
+    for raw in lines:
+        if deadline is not None and monotonic() > deadline:
+            raise TimeoutError("Streamed reply exceeded the total time limit")
+        line = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+        if not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if data == "[DONE]":
+            choice["message"]["content"] = "".join(content)
+            if reasoning:
+                choice["message"]["reasoning_content"] = "".join(reasoning)
+            return payload
+        chunk = json.loads(data)
+        if chunk.get("model"):
+            payload["model"] = chunk["model"]
+        if chunk.get("usage"):
+            payload["usage"] = chunk["usage"]
+        for part in chunk.get("choices") or ():
+            delta = part.get("delta") or {}
+            content.append(delta.get("content") or "")
+            reasoning.append(delta.get("reasoning_content") or delta.get("reasoning") or "")
+            if part.get("finish_reason"):
+                choice["finish_reason"] = part["finish_reason"]
+    raise ValueError("Stream ended before [DONE]")
+
+
 def _direct_transport(request: Request, timeout: int):
-    """POST without inheriting proxy settings (the campus endpoint must be reached directly)."""
+    """POST without inheriting proxy settings (the campus endpoint must be reached directly).
+    The reply is streamed: STREAM_IDLE_SECONDS bounds the silence between chunks and
+    `timeout` the whole reply."""
     import requests
 
+    deadline = monotonic() + timeout
     with requests.Session() as session:
         session.trust_env = False
         response = session.post(request.full_url, data=request.data, headers=dict(request.header_items()),
-                                timeout=timeout, allow_redirects=False)
-        response.raise_for_status()
-        if response.status_code >= 300:
-            raise requests.HTTPError("Unexpected redirect")
-        return BytesIO(response.content)
+                                timeout=(30, STREAM_IDLE_SECONDS), allow_redirects=False, stream=True)
+        with response:
+            response.raise_for_status()
+            if response.status_code >= 300:
+                raise requests.HTTPError("Unexpected redirect")
+            payload = assemble_stream(response.iter_lines(), deadline)
+        return BytesIO(json.dumps(payload).encode("utf-8"))

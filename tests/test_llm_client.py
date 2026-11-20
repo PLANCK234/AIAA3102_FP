@@ -108,3 +108,32 @@ def test_call_limit_and_empty_reply(make_client):
 
 def test_input_bound_is_at_least_the_byte_count():
     assert input_token_upper_bound("abc", "数据") >= 3 + 6
+
+
+def test_streamed_reply_is_assembled_with_usage():
+    from agent.llm_client import assemble_stream
+
+    def event(**chunk):
+        return "data: " + json.dumps(chunk)
+    lines = [event(model="DeepSeek-V4-Pro", choices=[{"delta": {"role": "assistant", "reasoning_content": "think"}}]),
+             "", ": keep-alive",
+             event(choices=[{"delta": {"content": "hel"}}]),
+             event(choices=[{"delta": {"content": "lo"}, "finish_reason": "stop"}]),
+             event(choices=[], usage={"prompt_tokens": 9, "completion_tokens": 4}),
+             b"data: [DONE]"]
+    payload = assemble_stream(lines)
+    assert payload["model"] == "DeepSeek-V4-Pro" and payload["usage"]["completion_tokens"] == 4
+    assert payload["choices"][0] == {"message": {"content": "hello", "reasoning_content": "think"},
+                                     "finish_reason": "stop"}
+    with pytest.raises(ValueError, match="DONE"):
+        assemble_stream(lines[:-1])
+    with pytest.raises(TimeoutError):
+        assemble_stream(lines, deadline=0.0)
+
+
+def test_requests_ask_for_a_stream_with_usage(make_client):
+    make, budget, logger = make_client
+    transport = fake_provider(["ok"])
+    make(transport).complete("s", "p", max_output_tokens=10)
+    assert transport.sent[0]["stream"] is True and transport.sent[0]["stream_options"] == {"include_usage": True}
+
