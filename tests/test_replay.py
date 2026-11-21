@@ -100,3 +100,13 @@ def test_omitted_parameters_count_as_their_defaults():
     assert change_type(ExperimentConfig("m", {"lr": 0.2, "device": "auto"}, random_seed=7), [old], catalog) == "seed"
     assert change_type(ExperimentConfig("m", {"lr": 0.2, "device": "auto"}, random_seed=7), [old]) == "training"
 
+
+
+def test_retry_of_a_collapsed_model_is_compared_with_that_model():
+    from agent.prompts import change_type
+
+    def tf(name, lr):
+        return ExperimentConfig("transformer_finetune", {"model_name": name, "learning_rate": lr})
+    earlier = [tf("big", 2e-5), tf("small", 2e-5), tf("small", 1e-5)]  # "big" collapsed, then "small" ran
+    assert change_type(tf("big", 1e-5), earlier) == "training"
+    assert change_type(tf("other", 1e-5), earlier) == "model"

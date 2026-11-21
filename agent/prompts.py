@@ -107,6 +107,10 @@ LESSONS = """Lessons from earlier runs on other tasks (priors; evidence from the
   features moved tree models by at most about one standard error. After one tuned tree model,
   prefer a search on the best family or a diverse ensemble over more single-model variants.
 - Ensembles of near-identical runs raise the validation score more than the hidden test score.
+
+Think efficiently: weigh each option once, do not re-derive the same comparison or re-read the
+state repeatedly, and answer as soon as the evidence supports a choice. A reply that runs out of
+output tokens before the JSON is lost and still billed.
 """
 
 EXPLORATION_CATEGORIES = ("data", "model", "training")
@@ -242,7 +246,7 @@ MODEL_PARAMETERS = {"model_name", "depth", "hidden_layers", "hidden_units"}
 
 
 def change_type(config, earlier: list, catalog: dict | None = None) -> str:
-    """What an experiment changed compared with the latest earlier run of the same algorithm.
+    """What an experiment changed compared with the most similar earlier run of the same algorithm.
     Omitted parameters count as their catalog default, so {"epochs": 3} equals {} when 3 is the default."""
     if catalog:
         config, earlier = _with_defaults(config, catalog), [_with_defaults(c, catalog) for c in earlier]
@@ -257,11 +261,22 @@ def change_type(config, earlier: list, catalog: dict | None = None) -> str:
         if (earlier_config.parameters, earlier_config.feature_code or None, earlier_config.search) == (
                 config.parameters, config.feature_code or None, config.search):
             return "seed" if earlier_config.random_seed != config.random_seed else "repeat"
-    previous = same[-1]
+    def differences(other):
+        return {k for k in set(config.parameters) | set(other.parameters)
+                if config.parameters.get(k) != other.parameters.get(k)}
+
+    # The most similar earlier run: same model first, then fewest differences, latest on ties. A
+    # fixed re-try of a collapsed model is a training change of that model, not a model change
+    # against whatever ran last.
+    def distance(other):
+        changed = differences(other)
+        code = (other.feature_code or None) != (config.feature_code or None)
+        return len(changed & MODEL_PARAMETERS), len(changed) + code
+
+    previous = min(reversed(same), key=distance)
     if (config.feature_code or None) != (previous.feature_code or None):
         return "data"
-    changed = {k for k in set(config.parameters) | set(previous.parameters)
-               if config.parameters.get(k) != previous.parameters.get(k)}
+    changed = differences(previous)
     if changed & MODEL_PARAMETERS:
         return "model"
     if changed & REPRESENTATION_PARAMETERS:

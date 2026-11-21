@@ -14,7 +14,7 @@ price_file: model_prices.yaml
 llm:
   model: DeepSeek-V4-Pro                              # override with env SUPERAGENT_MODEL
   base_url: https://aigc-api.hkust-gz.edu.cn/api/v2   # override with env SUPERAGENT_BASE_URL
-  max_output_tokens: 32768   # DeepSeek-V4-Pro reasons before answering; 16384 truncated about 1 in 3 reviews
+  max_output_tokens: 24576   # reasoning counts as output; 231 of 243 replies at 32768 finished below 21k (max 25k), 12 looped to the cap
   max_calls: 200
-  timeout_seconds: 1800      # whole streamed reply; 32768 tokens at ~30 tokens/s take about 18 min
+  timeout_seconds: 1800      # whole streamed reply; 24576 tokens at ~30 tokens/s take about 14 min
   review_samples: 2          # independent research reviews (analysis + candidates) before each decision

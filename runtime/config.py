@@ -20,7 +20,7 @@ TASK_PATH_KEYS = ("train_path", "validation_path", "test_path",
 class LLMSettings:
     model: str = "DeepSeek-V4-Pro"
     base_url: str = "https://aigc-api.hkust-gz.edu.cn/api/v2"
-    max_output_tokens: int = 32768
+    max_output_tokens: int = 24576
     max_calls: int = 200
     timeout_seconds: int = 1800
     review_samples: int = 2  # independent research reviews before each decision (0 = decide directly)

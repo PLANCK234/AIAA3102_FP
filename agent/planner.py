@@ -327,7 +327,7 @@ def exploration_focuses(reviews: int, seed: int, step: int) -> list[list[str]]:
 
 
 # Singular only: "experiments 5" is usually a count ("5 experiments remain"), not an id.
-_EXPERIMENT_REFERENCE = re.compile(r"\b(?:experiment|exp\.?|#)\s*#?\s*(\d+)", re.IGNORECASE)
+_EXPERIMENT_REFERENCE = re.compile(r"(?:\b(?:experiment|exp\.?)\s*#?\s*|#\s*)(\d+)", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w.])(\d+\.\d+|\d+)(%?)")
 
 

@@ -211,8 +211,9 @@ def test_fact_check_flags_invented_experiments_and_numbers():
         {"claim": "invented number", "evidence": "experiment 1: validation accuracy 0.8120"},
         {"claim": "invented run", "evidence": "experiment 4 overfitted"},
         {"claim": "count, not an id", "evidence": "remaining: experiments 5, best 0.7734"},
+        {"claim": "bare id", "evidence": "#4 overfitted"},
     ], context(history))
-    assert [f["verified"] for f in facts] == [True, True, False, False, True]
+    assert [f["verified"] for f in facts] == [True, True, False, False, True, False]
     assert "0.8120" in facts[2]["problem"] and "experiment 4" in facts[3]["problem"]
     from agent.planner import _numbers_in
     assert _numbers_in('{"gap_to_overall": -0.1512}') == {0.1512}  # "gap 0.1512" quotes it unsigned
