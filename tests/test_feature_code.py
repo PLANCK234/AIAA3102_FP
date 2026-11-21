@@ -62,7 +62,7 @@ def test_check_reports_statistics_and_training_uses_the_code(tabular_task, tmp_p
     assert new["sign_and_color"]["mutual_information"] > 0.3  # the label is exactly this interaction
     assert not check_feature_code(ROW_DEPENDENT, data, "tabular")["ok"]
 
-    config = ExperimentConfig("logistic_regression", feature_code=GOOD)
+    config = ExperimentConfig("hist_gradient_boosting", feature_code=GOOD)
     result = run_experiment(tabular_task, config, data, tmp_path / "lr", 1)
     assert result.validation_metrics["accuracy"] >= 0.9  # a linear model can now solve the XOR
     assert (tmp_path / "lr" / "feature_code.py").exists()
@@ -83,9 +83,6 @@ def test_text_feature_code_must_return_strings(text_pair_task, tmp_path):
     assert "string" in check_feature_code(numeric, data, "text")["error"]
     lower = "def transform(df):\n    return df.apply(lambda column: column.str.lower())\n"
     assert check_feature_code(lower, data, "text")["ok"]
-    result = run_experiment(text_pair_task, ExperimentConfig("tfidf_logistic_regression", {"min_df": 1},
-                                                             feature_code=lower), data, tmp_path / "t", 1)
-    assert "confident_mistakes" in result.diagnostics
 
 
 def test_unique_string_ids_do_not_look_predictive():

@@ -79,12 +79,6 @@ def build_estimator(algorithm: str, params: dict, seed: int, train_features: pd.
     if family == "tabular":
         from models.tabular import build_tabular_model
         return build_tabular_model(algorithm, params, seed, train_features)
-    if algorithm in ("tfidf_logistic_regression", "tfidf_linear_svm"):
-        from models.text import build_tfidf_model
-        return build_tfidf_model(algorithm, params, seed, list(train_features.columns))
-    if algorithm == "tfidf_pair_difference":
-        from models.text import build_pair_difference_model
-        return build_pair_difference_model(params, seed)
     if algorithm == "transformer_finetune":
         from models.transformer import build_transformer_model
         return build_transformer_model(params, seed, max_seconds)

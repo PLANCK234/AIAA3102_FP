@@ -34,13 +34,14 @@ def test_search_spaces_are_validated_against_the_catalog(search, message):
 
 
 def test_defaults_are_filled_in():
-    cleaned = validate_search(parameter_specs("logistic_regression"), {"parameters": {"C": {"low": 0.01, "high": 10}}})
+    space = {"parameters": {"l2_regularization": {"low": 0.01, "high": 10}}}
+    cleaned = validate_search(parameter_specs("hist_gradient_boosting"), space)
     assert cleaned["trials"] == 30 and cleaned["folds"] == 3 and cleaned["max_minutes"] == 10
-    assert cleaned["parameters"]["C"] == {"low": 0.01, "high": 10.0, "log": False}
+    assert cleaned["parameters"]["l2_regularization"] == {"low": 0.01, "high": 10.0, "log": False}
 
 
 def test_only_classic_models_support_search():
-    assert supports_search("hist_gradient_boosting") and supports_search("tfidf_linear_svm")
+    assert supports_search("hist_gradient_boosting") and supports_search("random_forest")
     assert not supports_search("transformer_finetune") and not supports_search("soft_voting_ensemble")
     assert not supports_search("pretrained_resnet")
 
@@ -102,7 +103,7 @@ def test_search_never_reads_the_validation_split(tabular_task, tmp_path, monkeyp
         return original(build, features, labels, *args, **kwargs)
 
     monkeypatch.setattr(tuning, "search_parameters", spy)
-    config = ExperimentConfig("logistic_regression", {}, search={"parameters": {"C": {"low": 0.01, "high": 10.0,
-                                                                                      "log": True}}, "trials": 4})
+    space = {"parameters": {"l2_regularization": {"low": 0.01, "high": 10.0, "log": True}}, "trials": 4}
+    config = ExperimentConfig("hist_gradient_boosting", {"max_iter": 50}, search=space)
     run_experiment(tabular_task, config, data, tmp_path / "e2", 2)
     assert seen == [len(data.train)]
