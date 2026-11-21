@@ -64,12 +64,14 @@ Agent 不会看到任务名、文件路径或 `description`，只看到数据统
 
 | 模态 | 算法 |
 | --- | --- |
-| 表格 | `logistic_regression`、`random_forest`、`extra_trees`、`hist_gradient_boosting`（原生类别特征）、`mlp` |
-| 文本 | `tfidf_logistic_regression`、`tfidf_linear_svm`、`tfidf_pair_difference`（两段文本比较，反对称）、`transformer_finetune`（distilroberta / roberta / 多语 BERT） |
-| 图像 | `simple_cnn`、`pretrained_resnet`（ResNet-18/50 微调） |
+| 表格 | `random_forest`、`extra_trees`、`hist_gradient_boosting`（原生类别特征） |
+| 文本 | `transformer_finetune`（distilroberta / roberta / 多语 BERT） |
+| 图像 | `pretrained_resnet`（ResNet-18/50 微调） |
 | 任意 | `soft_voting_ensemble`（对已有实验的概率取平均） |
 
-每个算法的参数范围在 [tools/algorithm_catalog.py](tools/algorithm_catalog.py)，Agent 的输出超出范围会被拒绝并带着错误信息重试。经典模型（表格和 TF-IDF）还可以带一个搜索空间，由 Optuna 在训练集交叉验证上调参（[tools/tuning.py](tools/tuning.py)）。
+逻辑回归、线性 SVM、表格 MLP、TF-IDF 文本模型和从零训练的小 CNN 已于 2026-11-21 删除：这些模型族在各自适用的场景都已被上面的模型取代。
+
+每个算法的参数范围在 [tools/algorithm_catalog.py](tools/algorithm_catalog.py)，Agent 的输出超出范围会被拒绝并带着错误信息重试。表格模型还可以带一个搜索空间，由 Optuna 在训练集交叉验证上调参（[tools/tuning.py](tools/tuning.py)）。
 
 ## 代码结构
 
@@ -77,7 +79,7 @@ Agent 不会看到任务名、文件路径或 `description`，只看到数据统
 main.py            命令行入口
 agent/             Agent：LLM 客户端、提示词、规划器（研究复盘 → 代码检查 → 决策）、实验回顾、控制循环（不导入 tools/models）
 tools/             ML 工具：数据读取、数据画像、预处理、算法目录、训练/验证/保存/预测、Optuna 调参、指标、实验诊断、特征代码检查
-models/            分类器实现：表格、TF-IDF 文本、Transformer、图像 CNN、集成
+models/            分类器实现：表格树模型、Transformer、预训练 ResNet、集成
 runtime/           共享契约 schemas、特征代码安全检查、配置、预算、日志、Runner（唯一把 agent 和 tools 组合起来的地方）、报告
 configs/           settings.yaml、model_prices.yaml、tasks/*.yaml
 tests/             pytest，全部用合成数据，不联网

@@ -380,26 +380,21 @@ PORTFOLIOS = {
         ("hist_gradient_boosting", {}),
         ("random_forest", {}),
         ("extra_trees", {}),
-        ("logistic_regression", {}),
         ("hist_gradient_boosting", {"learning_rate": 0.03, "max_iter": 800, "max_leaf_nodes": 15,
                                     "l2_regularization": 1.0, "early_stopping": False}),
-        ("mlp", {}),
     ],
     "text": [
-        ("tfidf_logistic_regression", {}),
-        ("tfidf_pair_difference", {}),
-        ("tfidf_linear_svm", {}),
-        ("transformer_finetune", {"model_name": "roberta-base", "epochs": 3, "learning_rate": 2e-5}),
-        ("transformer_finetune", {"model_name": "roberta-base", "epochs": 4, "learning_rate": 1.5e-5,
-                                  "max_length": 96}),
+        ("transformer_finetune", {"model_name": "distilroberta-base", "epochs": 3, "learning_rate": 1e-5}),
+        ("transformer_finetune", {"model_name": "roberta-base", "epochs": 3, "learning_rate": 1e-5}),
+        ("transformer_finetune", {"model_name": "roberta-base", "epochs": 4, "learning_rate": 1e-5,
+                                  "max_length": 256}),
     ],
     "image": [
-        ("simple_cnn", {}),
         ("pretrained_resnet", {}),
         ("pretrained_resnet", {"freeze_backbone": True, "epochs": 4}),
     ],
 }
-GPU_ONLY = {"transformer_finetune", "pretrained_resnet"}
+DEEP_MODELS = {"transformer_finetune", "pretrained_resnet"}  # without a GPU only their first entry runs
 
 
 class RuleBasedPlanner:
@@ -412,8 +407,10 @@ class RuleBasedPlanner:
         catalog = context.algorithm_catalog
         gpu = bool(context.hardware.get("gpu"))
         for algorithm, overrides in PORTFOLIOS[context.task.modality]:
-            if algorithm not in catalog or (algorithm in GPU_ONLY and not gpu):
+            if algorithm not in catalog:
                 continue
+            if algorithm in DEEP_MODELS and not gpu and any(c.algorithm == algorithm for c, _ in context.history):
+                continue  # on CPU one (the smallest) deep model is slow enough
             parameters = validate_parameters(catalog[algorithm]["parameters"], overrides)
             if (algorithm, json.dumps(parameters, sort_keys=True)) in tried:
                 continue

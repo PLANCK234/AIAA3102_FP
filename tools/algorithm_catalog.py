@@ -1,5 +1,9 @@
 """The menu of candidate algorithms the agent may choose from.
 
+Only model families that are still competitive are offered: linear classifiers and plain
+MLPs on tabular data, bag-of-words text models and small CNNs trained from scratch were
+removed (2026-11-21) because stronger methods replace them everywhere they apply.
+
 Each entry says which modality it serves, what it does, when it applies, and
 the allowed range of every parameter. The runner sends the filtered catalog to
 the planner; both the planner and the trainers validate parameters with
@@ -33,12 +37,6 @@ TRANSFORMER_MODELS = ["distilroberta-base", "roberta-base", "bert-base-multiling
 
 ALGORITHMS: dict[str, dict] = {
     # ----------------------------- tabular ----------------------------- #
-    "logistic_regression": {
-        "modality": "tabular",
-        "summary": "Linear model on one-hot categoricals and standardized numerics. Fast, strong when "
-                   "effects are additive; a good first baseline.",
-        "parameters": {"C": _float(0.001, 100.0, 1.0), "class_weight": CLASS_WEIGHT},
-    },
     "random_forest": {
         "modality": "tabular",
         "summary": "Bagged decision trees on one-hot features. Robust, little tuning, captures interactions.",
@@ -64,40 +62,7 @@ ALGORITHMS: dict[str, dict] = {
                        "class_weight": CLASS_WEIGHT},
         "notes": "early_stopping holds out 10% of the training rows internally.",
     },
-    "mlp": {
-        "modality": "tabular",
-        "summary": "Small fully connected neural network on one-hot/standardized features.",
-        "parameters": {"hidden_units": _int(16, 512, 128), "hidden_layers": _int(1, 3, 2),
-                       "alpha": _float(1e-6, 1.0, 1e-4), "learning_rate": _float(1e-4, 1e-2, 1e-3),
-                       "max_epochs": _int(10, 300, 100)},
-    },
     # ------------------------------ text ------------------------------- #
-    "tfidf_logistic_regression": {
-        "modality": "text",
-        "summary": "TF-IDF n-grams of every text column (separate vocabularies) + logistic regression. "
-                   "Fast lexical baseline.",
-        "parameters": {"analyzer": _choice(["word", "char_wb", "word+char"], "word+char"),
-                       "max_ngram": _int(1, 5, 2), "min_df": _int(1, 10, 2),
-                       "max_features": _int(5000, 400000, 200000), "C": _float(0.01, 100.0, 4.0),
-                       "class_weight": CLASS_WEIGHT},
-        "notes": "For char_wb the n-gram range is 2..max(max_ngram,3)+2.",
-    },
-    "tfidf_linear_svm": {
-        "modality": "text",
-        "summary": "TF-IDF n-grams + linear SVM (probabilities via calibration). Often the best lexical model.",
-        "parameters": {"analyzer": _choice(["word", "char_wb", "word+char"], "word+char"),
-                       "max_ngram": _int(1, 5, 2), "min_df": _int(1, 10, 2),
-                       "max_features": _int(5000, 400000, 200000), "C": _float(0.01, 10.0, 0.5),
-                       "class_weight": CLASS_WEIGHT},
-    },
-    "tfidf_pair_difference": {
-        "modality": "text",
-        "requires": "binary task with exactly two text columns",
-        "summary": "For comparing two texts: shared TF-IDF, features = vec(text_1) - vec(text_2), "
-                   "trained on both orders with flipped labels so the model is antisymmetric.",
-        "parameters": {"analyzer": _choice(["word", "char_wb", "word+char"], "word"),
-                       "max_ngram": _int(1, 4, 2), "min_df": _int(1, 10, 2), "C": _float(0.01, 100.0, 0.5)},
-    },
     "transformer_finetune": {
         "modality": "text",
         "refit": False,  # seed-sensitive: the validated weights are delivered, never retrained blind
@@ -120,15 +85,6 @@ ALGORITHMS: dict[str, dict] = {
                  "bert-base-multilingual-cased suits non-English text.",
     },
     # ------------------------------ image ------------------------------ #
-    "simple_cnn": {
-        "modality": "image",
-        "refit": False,
-        "summary": "Small convolutional network with batch norm trained from scratch. Good for small or "
-                   "low-resolution images.",
-        "parameters": {"epochs": _int(1, 60, 15), "learning_rate": _float(1e-4, 1e-2, 1e-3),
-                       "batch_size": _int(8, 256, 64), "image_size": _int(16, 128, 64),
-                       "augmentation": AUGMENTATION},
-    },
     "pretrained_resnet": {
         "modality": "image",
         "refit": False,
@@ -151,17 +107,14 @@ ALGORITHMS: dict[str, dict] = {
 
 def catalog_for_task(modality: str, task_type: str, data_profile: dict, gpu_available: bool) -> dict:
     """Return the algorithms that apply to this task, with an availability note."""
-    text_columns = len(data_profile.get("text_columns", []))
     catalog = {}
     for name, entry in ALGORITHMS.items():
         if entry["modality"] not in (modality, "any"):
             continue
-        if name == "tfidf_pair_difference" and not (task_type == "binary" and text_columns == 2):
-            continue
         item = {k: v for k, v in entry.items() if k not in ("modality", "refit")}
         if supports_search(name):
             item["supports_search"] = True
-        if name in ("transformer_finetune", "pretrained_resnet", "simple_cnn") and not gpu_available:
+        if name in ("transformer_finetune", "pretrained_resnet") and not gpu_available:
             item["notes"] = (item.get("notes", "") + " No GPU detected: training runs on CPU and is slow.").strip()
         catalog[name] = item
     return catalog

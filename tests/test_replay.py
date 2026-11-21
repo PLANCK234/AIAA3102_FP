@@ -13,7 +13,7 @@ from runtime.replay import flagged_only, load_decision_states, run_replay
 from runtime.schemas import ExperimentConfig, ExperimentResult, PlanningContext, TaskSpec
 from tests.conftest import fake_provider
 
-LR = {"algorithm": "logistic_regression", "parameters": {"C": 1.0}}
+LR = {"algorithm": "hist_gradient_boosting", "parameters": {"l2_regularization": 1.0}}
 
 
 def decision(experiment, reason="r"):
@@ -41,7 +41,7 @@ def test_states_are_rebuilt_from_the_event_log(tabular_task, settings, monkeypat
     assert [s.step for s in states] == [1, 2, 3]
     assert [len(s.context.history) for s in states] == [0, 1, 2]
     assert states[1].context.remaining_experiments == 4 and states[1].recorded_result["status"] == "success"
-    assert states[1].context.history[0][0].parameters["C"] == 1.0
+    assert states[1].context.history[0][0].parameters["l2_regularization"] == 1.0
     assert [s.step for s in flagged_only(states)] == [2]  # the seed re-run
 
     # Runs from before research notes existed: the decision events mark the steps.
@@ -79,7 +79,7 @@ def test_flags_catch_category_streaks_and_useless_max_length():
               (tf(learning_rate=3e-6), 0.702)]
     context = text_context(streak)
     assert decision_flags(tf(learning_rate=4e-6), context) == ["fourth_same_category_without_gain"]
-    assert decision_flags(ExperimentConfig("tfidf_logistic_regression", {}), context) == []
+    assert decision_flags(ExperimentConfig("soft_voting_ensemble", {"members": [1, 2]}), context) == []
 
     lengths = text_context([(tf(max_length=256), 0.7)])
     assert decision_flags(tf(max_length=384), lengths) == ["max_length_beyond_inputs"]  # 256 tokens already fit

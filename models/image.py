@@ -49,17 +49,6 @@ def augment(batch: torch.Tensor, mode: str) -> torch.Tensor:
     return batch
 
 
-def small_cnn(n_classes: int) -> nn.Module:
-    layers, channels = [], 3
-    for width in (32, 64, 128):
-        layers += [nn.Conv2d(channels, width, 3, padding=1, bias=False), nn.BatchNorm2d(width), nn.ReLU(),
-                   nn.Conv2d(width, width, 3, padding=1, bias=False), nn.BatchNorm2d(width), nn.ReLU(),
-                   nn.MaxPool2d(2)]
-        channels = width
-    head = [nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(0.3), nn.Linear(channels, n_classes)]
-    return nn.Sequential(*layers, *head)
-
-
 def pretrained_resnet(n_classes: int, depth: int, freeze_backbone: bool) -> nn.Module:
     from torchvision import models
 
@@ -72,7 +61,7 @@ def pretrained_resnet(n_classes: int, depth: int, freeze_backbone: bool) -> nn.M
 
 
 class ImageClassifier:
-    def __init__(self, architecture="simple_cnn", epochs=15, learning_rate=1e-3, batch_size=64, image_size=64,
+    def __init__(self, architecture="pretrained_resnet", epochs=6, learning_rate=3e-4, batch_size=32, image_size=160,
                  augmentation="crop_flip", depth=18, freeze_backbone=False, random_state=42, max_seconds=None):
         self.architecture = architecture
         self.epochs = epochs
@@ -86,8 +75,6 @@ class ImageClassifier:
         self.max_seconds = max_seconds
 
     def _new_network(self, n_classes: int) -> nn.Module:
-        if self.architecture == "simple_cnn":
-            return small_cnn(n_classes)
         return pretrained_resnet(n_classes, self.depth, self.freeze_backbone)
 
     def _normalize(self, batch: torch.Tensor) -> torch.Tensor:
@@ -171,22 +158,15 @@ class ImageClassifier:
     def __setstate__(self, state):
         self.__dict__.update(state)
         if isinstance(state.get("model_"), bytes):
-            if self.architecture == "simple_cnn":
-                network = small_cnn(len(self.classes_))
-            else:
-                from torchvision import models
+            from torchvision import models
 
-                network = {18: models.resnet18, 50: models.resnet50}[self.depth](weights=None)
-                network.fc = nn.Linear(network.fc.in_features, len(self.classes_))
+            network = {18: models.resnet18, 50: models.resnet50}[self.depth](weights=None)
+            network.fc = nn.Linear(network.fc.in_features, len(self.classes_))
             network.load_state_dict(bytes_to_state(state["model_"]))
             self.model_ = network.eval()
 
 
 def build_image_model(algorithm: str, params: dict, seed: int, max_seconds: float | None) -> ImageClassifier:
-    if algorithm == "simple_cnn":
-        return ImageClassifier("simple_cnn", params["epochs"], params["learning_rate"], params["batch_size"],
-                               params["image_size"], params["augmentation"], random_state=seed,
-                               max_seconds=max_seconds)
     if algorithm == "pretrained_resnet":
         return ImageClassifier("pretrained_resnet", params["epochs"], params["learning_rate"], params["batch_size"],
                                params["image_size"], params["augmentation"], params["depth"],

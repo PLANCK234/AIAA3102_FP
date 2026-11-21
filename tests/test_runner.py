@@ -41,7 +41,7 @@ def test_llm_run_with_simulated_provider(tabular_task, settings, monkeypatch):
     monkeypatch.setenv("SUPERAGENT_API_KEY", "test-secret")
     replies = [
         json.dumps({"action": "experiment", "reason": "fast baseline",
-                    "experiment": {"algorithm": "logistic_regression", "parameters": {"C": 1.0}}}),
+                    "experiment": {"algorithm": "hist_gradient_boosting", "parameters": {"l2_regularization": 1.0}}}),
         "I think boosting is next",  # invalid: no JSON -> rejected and retried
         json.dumps({"action": "experiment", "reason": "trees capture the interaction",
                     "experiment": {"algorithm": "hist_gradient_boosting", "parameters": {"early_stopping": False}}}),
@@ -81,7 +81,7 @@ def test_deliberative_llm_run_reviews_checks_and_repairs_feature_code(tabular_ta
         json.dumps({"action": "experiment", "reason": "candidate 1",
                     "experiment": {**hgb, "feature_code": ROW_DEPENDENT}}),  # failed the check -> repaired
         json.dumps({"action": "experiment", "reason": "candidate 2 passed the check",
-                    "experiment": {"algorithm": "logistic_regression", "feature_code": GOOD}}),
+                    "experiment": {"algorithm": "hist_gradient_boosting", "feature_code": GOOD}}),
         json.dumps({"analysis": "Feature code solved it.", "bottleneck": "none",
                     "fact_check": [{"claim": "it worked", "evidence": "experiment 1"}],
                     "candidates": [{"idea": "stop"}]}),
