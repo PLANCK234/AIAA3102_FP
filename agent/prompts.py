@@ -68,8 +68,10 @@ Statistical discipline (state.noise gives the validation standard error):
 - A validation difference below about one standard error is noise. Do not call it an
   improvement and do not build the next step on it.
 - The highest of many validation scores is optimistic. Re-running the same configuration with
-  new seeds to chase a lucky score wastes experiments; a seed re-run is worth it only to gather
-  members for an ensemble or after a training run collapsed.
+  new seeds to chase a lucky score wastes experiments, and so does collecting seed copies as
+  ensemble members: they agree with each other, so averaging them lifts the validation score more
+  than the hidden test score. Ensemble members should differ in model or representation. A
+  seed re-run is worth it only after a training run collapsed.
 - If a deep model collapsed to chance level (epoch scores stuck near the majority fraction),
   do not repeat the same learning rate unchanged: lower it or change the model.
 - The runner delivers the best experiment by validation score, except that a single model
@@ -86,6 +88,31 @@ If the last three experiments share one change_type and the best score has not i
 than one standard error, the next experiment must come from another category.
 """
 
+# General lessons distilled from earlier formal runs (187 experiments, 14 runs on tabular and text
+# tasks; see docs/design.md 3.7). Course rule: general patterns only, never a dataset name.
+LESSONS = """Lessons from earlier runs on other tasks (priors; evidence from the current task overrides them):
+- Seed re-runs of a finished configuration: 0 of 19 beat the best by more than one standard error.
+- Once a model family works, tweaks of its training (learning rate, epochs, regularisation,
+  layer-wise learning rates) never beat the best by more than one standard error (0 of 34). The
+  clear gains came from changing the model, e.g. a larger pretrained text model, or the representation.
+- Text pairs whose label compares the two inputs: train with pair-swap augmentation (both input
+  orders, label flipped). Without it, fine-tuning stayed near chance or several points lower.
+- Fine-tuning a base-size pretrained transformer at learning rate 2e-5 or above collapsed to
+  chance in 4 of 5 runs; at 1e-5 in about 1 of 20. Start base-size models at 1e-5 and lower the
+  learning rate after a collapse instead of re-running it.
+- Bag-of-words text models stayed 5-8 points below a fine-tuned transformer on text that needs
+  meaning; they are fast baselines and ensemble members, not finalists.
+- On tabular data, gradient boosting, random forest and extra trees ended within about one
+  standard error of each other; linear models and MLPs were 3-10 points lower. Hand-written
+  features moved tree models by at most about one standard error. After one tuned tree model,
+  prefer a search on the best family or a diverse ensemble over more single-model variants.
+- Ensembles of near-identical runs raise the validation score more than the hidden test score.
+
+Think efficiently: weigh each option once, do not re-derive the same comparison or re-read the
+state repeatedly, and answer as soon as the evidence supports a choice. A reply that runs out of
+output tokens before the JSON is lost and still billed.
+"""
+
 EXPLORATION_CATEGORIES = ("data", "model", "training")
 
 REVIEW_SYSTEM_PROMPT = f"""\
@@ -94,6 +121,7 @@ Only a handful of experiments are allowed in total, so every experiment must be 
 Your job now is analysis, not the final choice.
 
 {_STATE_GUIDE}
+{LESSONS}
 Think like an experienced data scientist:
 - What does the evidence say? Over- or under-fitting, weak classes, weak data slices, which
   inputs matter, how far apart the model families are, whether averaging would help.
@@ -135,6 +163,7 @@ shows you the result and its diagnostics next turn. Your goal: the highest valid
 the task metric. Only a handful of experiments are allowed, so choose the single most valuable one.
 
 {_STATE_GUIDE}
+{LESSONS}
 You may also see research reviews with candidate experiments, and the runner's checks of their
 feature code (whether it runs, which columns it creates and their mutual information with the
 label on training rows). Treat the reviews critically: compare the candidates on expected gain,
@@ -179,7 +208,8 @@ def build_state(context: PlanningContext, notes: list[dict] | None = None) -> di
             "status": result.status,
             "validation_metrics": {k: round(v, 5) for k, v in result.validation_metrics.items()},
             "runtime_seconds": round(result.runtime_seconds, 1),
-            "change_type": change_type(config, [c for c, _ in redacted[:len(history)]]),
+            "change_type": change_type(config, [c for c, _ in redacted[:len(history)]],
+                                       context.algorithm_catalog),
         }
         for key, value in (("search", config.search), ("feature_code", config.feature_code),
                            ("notes", result.notes),
@@ -215,8 +245,11 @@ REPRESENTATION_PARAMETERS = {"pair_swap_augmentation", "max_length", "analyzer",
 MODEL_PARAMETERS = {"model_name", "depth", "hidden_layers", "hidden_units"}
 
 
-def change_type(config, earlier: list) -> str:
-    """What an experiment changed compared with the latest earlier run of the same algorithm."""
+def change_type(config, earlier: list, catalog: dict | None = None) -> str:
+    """What an experiment changed compared with the most similar earlier run of the same algorithm.
+    Omitted parameters count as their catalog default, so {"epochs": 3} equals {} when 3 is the default."""
+    if catalog:
+        config, earlier = _with_defaults(config, catalog), [_with_defaults(c, catalog) for c in earlier]
     if config.algorithm == "soft_voting_ensemble":
         return "ensemble"
     same = [c for c in earlier if c.algorithm == config.algorithm]
@@ -228,11 +261,22 @@ def change_type(config, earlier: list) -> str:
         if (earlier_config.parameters, earlier_config.feature_code or None, earlier_config.search) == (
                 config.parameters, config.feature_code or None, config.search):
             return "seed" if earlier_config.random_seed != config.random_seed else "repeat"
-    previous = same[-1]
+    def differences(other):
+        return {k for k in set(config.parameters) | set(other.parameters)
+                if config.parameters.get(k) != other.parameters.get(k)}
+
+    # The most similar earlier run: same model first, then fewest differences, latest on ties. A
+    # fixed re-try of a collapsed model is a training change of that model, not a model change
+    # against whatever ran last.
+    def distance(other):
+        changed = differences(other)
+        code = (other.feature_code or None) != (config.feature_code or None)
+        return len(changed & MODEL_PARAMETERS), len(changed) + code
+
+    previous = min(reversed(same), key=distance)
     if (config.feature_code or None) != (previous.feature_code or None):
         return "data"
-    changed = {k for k in set(config.parameters) | set(previous.parameters)
-               if config.parameters.get(k) != previous.parameters.get(k)}
+    changed = differences(previous)
     if changed & MODEL_PARAMETERS:
         return "model"
     if changed & REPRESENTATION_PARAMETERS:
@@ -240,6 +284,12 @@ def change_type(config, earlier: list) -> str:
     if changed or config.search != previous.search:
         return "training"
     return "seed" if config.random_seed != previous.random_seed else "repeat"
+
+
+def _with_defaults(config, catalog: dict):
+    specs = (catalog.get(config.algorithm) or {}).get("parameters") or {}
+    defaults = {name: spec["default"] for name, spec in specs.items() if isinstance(spec, dict) and "default" in spec}
+    return replace(config, parameters={**defaults, **config.parameters}) if defaults else config
 
 
 def _noise(context: PlanningContext) -> dict | None:
@@ -293,3 +343,44 @@ def _redact(error: str | None, task) -> str | None:
             if len(text) > 2:
                 error = error.replace(text, label)
     return error[:500]
+
+
+def decision_flags(config, context: PlanningContext) -> list[str]:
+    """Known mistakes in a proposed experiment, judged against the state it was proposed in.
+    Used by the offline replay (runtime/replay.py) to compare prompt versions."""
+    earlier = [c for c, _ in context.history]
+    flags = []
+    kind = change_type(config, earlier, context.algorithm_catalog)
+    if kind in ("seed", "repeat"):
+        flags.append(f"{kind}_rerun")
+    history = build_state(context)["experiment_history"]
+    recent = [item["change_type"] for item in history[-3:]]
+    noise = _noise(context)
+    streak = len(recent) == 3 and len(set(recent)) == 1 and recent[0] == kind and kind in EXPLORATION_CATEGORIES
+    if streak and noise and not _improved_recently(context, noise["validation_standard_error"]):
+        flags.append("fourth_same_category_without_gain")
+    if _max_length_cannot_matter(config, earlier, context.data_profile):
+        flags.append("max_length_beyond_inputs")
+    return flags
+
+
+def _improved_recently(context: PlanningContext, se: float) -> bool:
+    """Did any of the last three experiments beat everything before them by more than one SE?"""
+    scores = [r.score(context.task.metric) for _, r in context.history]
+    before = [s for s in scores[:-3] if s is not None]
+    recent = [s for s in scores[-3:] if s is not None]
+    return bool(recent) and (not before or max(recent) > max(before) + se)
+
+
+def _max_length_cannot_matter(config, earlier: list, profile: dict) -> bool:
+    """Raising max_length past the point where every input already fits changes nothing.
+    A token covers at least about two characters, so half the summed maximum character
+    count is a generous upper bound on the tokens an input needs."""
+    new = config.parameters.get("max_length")
+    columns = profile.get("text_columns") or []
+    if not isinstance(new, int) or not columns:
+        return False
+    needed = sum(c.get("max_characters", 0) for c in columns) / 2 + 4
+    same = [c for c in earlier if c.algorithm == config.algorithm and isinstance(c.parameters.get("max_length"), int)]
+    return bool(same) and new > same[-1].parameters["max_length"] >= needed
+

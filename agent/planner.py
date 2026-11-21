@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import random
 import re
+import time
 
 from agent.llm_client import LLMClient, LLMTransientError
 from agent.prompts import (
@@ -166,12 +167,15 @@ class LLMPlanner:
     name = "llm"
 
     def __init__(self, client: LLMClient, max_output_tokens: int = 4096, max_retries: int = 3, log=None,
-                 review_samples: int = 2, exploration_seed: int = 0):
+                 review_samples: int = 2, exploration_seed: int = 0, retry_wait_seconds: float = 0.0):
         self.client = client
         self.max_output_tokens = max_output_tokens
         self.max_retries = max_retries
         self.review_samples = review_samples
         self.exploration_seed = exploration_seed
+        # A failed call is retried after retry_wait_seconds * attempt, so a short network outage
+        # does not use up the client's few allowed unresolved calls within a second.
+        self.retry_wait_seconds = retry_wait_seconds
         self.log = log or (lambda event, **fields: None)
         self.code_checker = None
         self.notes: list[dict] = []
@@ -189,6 +193,17 @@ class LLMPlanner:
         self.notes.append(note)
         self.log("research_note", **note)
         return decision
+
+    def replay_decision(self, context: PlanningContext, notes: list[dict], reviews: list[dict],
+                        code_reports: dict[str, dict]) -> AgentDecision:
+        """Offline replay of one recorded step: the same state, earlier notes and reviews, but the
+        current prompts. Feature code is judged by the reports recorded in the original run."""
+        self.notes = list(notes)
+        self.code_checker = lambda code: code_reports.get(
+            code, {"ok": None, "note": "this feature code was not checked in the recorded run"})
+        self._checked = {}
+        return self._decide(build_planning_prompt(context, self.notes, reviews,
+                                                  self._check_candidates(reviews)), context)
 
     # ------------------------------------------------------------------ #
     def _reviews(self, context: PlanningContext) -> list[dict]:
@@ -210,6 +225,7 @@ class LLMPlanner:
                                                 max_output_tokens=self.max_output_tokens)
             except LLMTransientError as error:
                 self.log("planner_llm_retry", stage="review", attempt=attempt, error=str(error))
+                time.sleep(self.retry_wait_seconds * attempt)
                 continue
             try:
                 review = parse_review(response.text)
@@ -249,6 +265,7 @@ class LLMPlanner:
                                                 max_output_tokens=self.max_output_tokens)
             except LLMTransientError as error:
                 self.log("planner_llm_retry", stage="decision", attempt=attempt, error=str(error))
+                time.sleep(self.retry_wait_seconds * attempt)
                 continue
             try:
                 decision = parse_decision(response.text, context)
@@ -309,17 +326,20 @@ def exploration_focuses(reviews: int, seed: int, step: int) -> list[list[str]]:
     return focuses
 
 
-_EXPERIMENT_REFERENCE = re.compile(r"\b(?:experiments?|exp\.?|#)\s*#?\s*(\d+)", re.IGNORECASE)
+# Singular only: "experiments 5" is usually a count ("5 experiments remain"), not an id.
+_EXPERIMENT_REFERENCE = re.compile(r"(?:\b(?:experiment|exp\.?)\s*#?\s*|#\s*)(\d+)", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w.])(\d+\.\d+|\d+)(%?)")
 
 
 def verify_facts(facts: list[dict], context: PlanningContext) -> list[dict]:
     """Check each fact against the state: cited experiments must exist and every decimal number
-    in the evidence must appear (to the quoted precision) in a cited experiment, the data profile
-    or the noise estimate. Facts are kept either way, with "verified" and a reason."""
+    in the evidence must appear (to the quoted precision, sign ignored) in a cited experiment or
+    in the parts of the state that belong to no single experiment (profile, noise, observations,
+    remaining budget). Facts are kept either way, with "verified" and a reason."""
     state = build_state(context)
     experiments = {item["experiment_id"]: item for item in state["experiment_history"]}
-    profile_numbers = _numbers_in(json.dumps({"profile": state["data_profile"], "noise": state.get("noise")}))
+    shared = {key: value for key, value in state.items() if key != "experiment_history"}
+    profile_numbers = _numbers_in(json.dumps(shared, default=str))
     checked = []
     for fact in facts:
         evidence = fact["evidence"]
@@ -345,7 +365,8 @@ def verify_facts(facts: list[dict], context: PlanningContext) -> list[dict]:
 
 
 def _numbers_in(text: str) -> set[float]:
-    return {float(n) for n in re.findall(r"-?\d+\.\d+", text)}
+    """Unsigned decimals: evidence often quotes a gap of -0.15 as "gap -0.15" or "0.15 below"."""
+    return {abs(float(n)) for n in re.findall(r"\d+\.\d+", text)}
 
 
 # --------------------------------------------------------------------------- #
