@@ -181,7 +181,7 @@ def test_planner_reviews_then_decides_and_keeps_notes():
     focuses = [r["focus"] for r in planner.notes[0]["reviews"]]
     assert len(focuses) == 2 and sorted(focuses[0]) != sorted(focuses[1])
     assert planner.notes[0]["reviews"][0]["fact_check"][0]["verified"] is True
-    assert "Independent research reviews" in client.prompts[-1]
+    assert "Research reviews for this decision" in client.prompts[-1]
 
 
 def test_planner_skips_reviews_when_wrapping_up():
@@ -242,3 +242,19 @@ def test_exploration_focuses_are_reproducible_and_distinct():
     assert sorted(first[0]) != sorted(first[1])
     assert all(1 <= len(f) <= 3 and set(f) <= {"data", "model", "training"} for f in first)
 
+
+
+def test_a_single_review_covers_every_category():
+    from agent.planner import exploration_focuses
+    from agent.prompts import build_review_prompt
+
+    assert exploration_focuses(1, seed=0, step=3) == [["data", "model", "training"]]
+    prompt = build_review_prompt(context([]), focus=["data", "model", "training"])
+    assert "only reviewer" in prompt and "other reviewers" not in prompt
+
+
+def test_prompts_warn_against_outdated_model_families():
+    from agent.prompts import REVIEW_SYSTEM_PROMPT, SYSTEM_PROMPT
+
+    for prompt in (SYSTEM_PROMPT, REVIEW_SYSTEM_PROMPT):
+        assert "Outdated model families" in prompt and "Linear classifiers" in prompt

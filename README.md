@@ -26,7 +26,7 @@ python main.py smoke                     # 合成数据跑一遍完整流程
 | --- | --- |
 | `python main.py run --task configs/tasks/coupon.yaml` | 开发运行：规则规划器（不调用 LLM），不读 test |
 | `python main.py run --task configs/tasks/coupon.yaml --planner llm` | 开发运行：LLM 决定每一步，计费 |
-| `python main.py run --task configs/tasks/coupon.yaml --mode formal` | **正式运行**：LLM 规划 + 选模后评估 test，用于课程结果（默认最多 5 个实验、240 分钟；每个实验前 LLM 做 2 份研究复盘再决策，可编写特征工程代码，可让经典模型在实验内用 Optuna 在训练集交叉验证上调参；LLM 花费软上限 18 元、硬上限 20 元） |
+| `python main.py run --task configs/tasks/coupon.yaml --mode formal` | **正式运行**：LLM 规划 + 选模后评估 test，用于课程结果（默认最多 5 个实验、240 分钟；每个实验前 LLM 做 1 份研究复盘再决策，可编写特征工程代码，可让经典模型在实验内用 Optuna 在训练集交叉验证上调参；LLM 花费软上限 18 元、硬上限 20 元） |
 | `python main.py predict --model outputs/<run>/final_model.joblib --data <文件> --output pred.csv` | 用保存的模型预测（CSV/TSV/NPY/图片目录） |
 | `python main.py llm-test` | 发一次真实 LLM 请求，检查连接和计费 |
 | `python main.py replay outputs/<运行目录> ... --flagged-only` | 离线单步重放：用当前提示词重新做历史运行中的单步决策，对比是否还犯换种子重跑等错误（计费，只调用决策，不训练；见 docs/design.md 3.7） |

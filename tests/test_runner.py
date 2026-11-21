@@ -102,7 +102,7 @@ def test_deliberative_llm_run_reviews_checks_and_repairs_feature_code(tabular_ta
     assert outcome.summary["experiments"][0]["feature_code"] == GOOD
     assert outcome.test_metrics["accuracy"] >= 0.9
     decision_prompt = transport.sent[1]["messages"][1]["content"]
-    assert "Independent research reviews" in decision_prompt and "row-independent" in decision_prompt
+    assert "Research reviews for this decision" in decision_prompt and "row-independent" in decision_prompt
     second_review = transport.sent[3]["messages"][1]["content"]
     assert "permutation_importance" in second_review and "earlier_research_notes" in second_review
     report = (outcome.run_dir / "report.md").read_text(encoding="utf-8")

@@ -101,12 +101,28 @@ LESSONS = """Lessons from earlier runs on other tasks (priors; evidence from the
   chance in 4 of 5 runs; at 1e-5 in about 1 of 20. Start base-size models at 1e-5 and lower the
   learning rate after a collapse instead of re-running it.
 - Bag-of-words text models stayed 5-8 points below a fine-tuned transformer on text that needs
-  meaning; they are fast baselines and ensemble members, not finalists.
+  meaning; averaged with the best transformer they gained less than one standard error.
 - On tabular data, gradient boosting, random forest and extra trees ended within about one
   standard error of each other; linear models and MLPs were 3-10 points lower. Hand-written
   features moved tree models by at most about one standard error. After one tuned tree model,
   prefer a search on the best family or a diverse ensemble over more single-model variants.
 - Ensembles of near-identical runs raise the validation score more than the hidden test score.
+
+Outdated model families (general machine-learning practice, not specific to any task). With only
+a handful of experiments, do not spend one on them; they are listed in the catalog only so that a
+task can still be solved when nothing stronger can run (e.g. a transformer cannot finish in the
+remaining time):
+- Linear classifiers (logistic regression, linear SVM) on tabular data: they cannot model feature
+  interactions and lose to gradient-boosted or random-forest trees almost everywhere.
+- Plain MLPs on tabular data: slower and less accurate than tree ensembles.
+- Bag-of-words / TF-IDF text models (with logistic regression, linear SVM or pair differences),
+  whenever a pretrained transformer can be fine-tuned: they ignore word order and meaning.
+- Small CNNs trained from scratch on images, whenever a pretrained backbone is available.
+- Weak members do not make an ensemble better; ensemble members should be strong models that
+  differ in family or representation.
+When the category rule asks for a different kind of change, choose the most promising change in
+another category (data representation, training method, a stronger model), never a model from
+this list just to change category.
 
 Think efficiently: weigh each option once, do not re-derive the same comparison or re-read the
 state repeatedly, and answer as soon as the evidence supports a choice. A reply that runs out of
@@ -312,7 +328,11 @@ def _dump(value) -> str:
 def build_review_prompt(context: PlanningContext, notes: list[dict] | None = None,
                         focus: list[str] | None = None) -> str:
     prompt = "Current state as JSON:\n" + _dump(build_state(context, notes))
-    if focus:
+    if focus and set(focus) == set(EXPLORATION_CATEGORIES):
+        prompt += ("\n\nYou are the only reviewer for this decision. Spread your candidates over the "
+                   "categories data, model and training where the evidence allows, one category per "
+                   "candidate; say so if the evidence argues against a category.")
+    elif focus:
         prompt += ("\n\nExploration focus for this review: " + ", ".join(focus) + ". Propose your candidates "
                    "in these categories, one category per candidate where possible; other reviewers cover "
                    "other categories. Stay evidence-based: say so if the evidence argues against a category.")
@@ -323,7 +343,7 @@ def build_planning_prompt(context: PlanningContext, notes: list[dict] | None = N
                           reviews: list[dict] | None = None, code_checks: list[dict] | None = None) -> str:
     prompt = "Current state as JSON:\n" + _dump(build_state(context, notes))
     if reviews:
-        prompt += "\n\nIndependent research reviews for this decision:\n" + _dump(reviews)
+        prompt += "\n\nResearch reviews for this decision:\n" + _dump(reviews)
     if code_checks:
         prompt += "\n\nRunner checks of the proposed feature code (on development data only):\n" + _dump(code_checks)
     return prompt + "\n\nChoose the next action. Reply with one JSON object only."
