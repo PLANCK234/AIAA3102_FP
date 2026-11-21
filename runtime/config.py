@@ -23,7 +23,7 @@ class LLMSettings:
     max_output_tokens: int = 24576
     max_calls: int = 200
     timeout_seconds: int = 1800
-    review_samples: int = 2  # independent research reviews before each decision (0 = decide directly)
+    review_samples: int = 1  # research reviews before each decision (0 = decide directly)
 
 
 @dataclass(frozen=True)

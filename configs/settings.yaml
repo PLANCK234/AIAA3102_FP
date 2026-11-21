@@ -17,4 +17,4 @@ llm:
   max_output_tokens: 24576   # reasoning counts as output; 231 of 243 replies at 32768 finished below 21k (max 25k), 12 looped to the cap
   max_calls: 200
   timeout_seconds: 1800      # whole streamed reply; 24576 tokens at ~30 tokens/s take about 14 min
-  review_samples: 2          # independent research reviews (analysis + candidates) before each decision
+  review_samples: 1          # research reviews (analysis + candidates) before each decision; one covers all categories

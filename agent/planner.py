@@ -167,7 +167,7 @@ class LLMPlanner:
     name = "llm"
 
     def __init__(self, client: LLMClient, max_output_tokens: int = 4096, max_retries: int = 3, log=None,
-                 review_samples: int = 2, exploration_seed: int = 0, retry_wait_seconds: float = 0.0):
+                 review_samples: int = 1, exploration_seed: int = 0, retry_wait_seconds: float = 0.0):
         self.client = client
         self.max_output_tokens = max_output_tokens
         self.max_retries = max_retries
@@ -314,7 +314,10 @@ def parse_review(text: str) -> dict:
 def exploration_focuses(reviews: int, seed: int, step: int) -> list[list[str]]:
     """Exploration-enriched reviewing (after ML-Agent's diverse idea seeding): each review gets a
     random, shuffled subset of 1-3 categories, and the reviews of one decision get different
-    subsets, so they do not all propose the same kind of change."""
+    subsets, so they do not all propose the same kind of change. A single review covers every
+    category."""
+    if reviews == 1:
+        return [list(EXPLORATION_CATEGORIES)]
     rng = random.Random(f"{seed}:{step}")
     focuses: list[list[str]] = []
     for _ in range(reviews):
