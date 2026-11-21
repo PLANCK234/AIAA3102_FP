@@ -56,6 +56,18 @@
 - 本地已提供的 Full Assignment Requirements 没有 CPU-only 条款；若课程另发补充要求，以该要求为准。本轮 CPU 默认是执行环境选择。
 - 验证结果：本机 Python 3.11 的 aiaa3102 环境，设置离线模式并使用 CPU，完整 pytest 为 **90 passed（26.21 秒）**。coursework 环境在本机不存在，因此使用已有的 Python 3.11 环境；测试依赖安装到临时目录。
 
+## 公开数据上的端到端验证（2026-11-21，规则规划器，不调用 LLM）
+
+为覆盖已发布任务之外的情况（图像、多分类、单列文本、非 accuracy 指标），在三个公开数据子集上用规则规划器跑完整流程（画像 → 实验 → 选模 → 重训 → test 一次 → `predict`）。数据和运行目录在 `outputs/validation_data/`、`outputs/validation_runs/`（不进 git，可用 scratchpad 中的准备脚本重建）。
+
+| 数据（公开） | 模态 / 类别 / 指标 | 实验 | 选中 | test |
+| --- | --- | --- | --- | ---: |
+| Covertype 子集（6000/2000/3000 行） | 表格，7 类，f1_macro | 5 | 软投票集成 | f1_macro 0.668 |
+| 20 Newsgroups 5 类（2000/600/1200 条） | 单列文本，5 类，f1_macro | 4 | roberta-base | f1_macro 0.891 |
+| CIFAR-10 子集（3000/1000/2000 张） | 图像，10 类，accuracy | 3 | ResNet-18 微调 | accuracy 0.878 |
+
+三个任务都完整跑通，`python main.py predict` 能用保存的模型对图像文件夹和 CSV 直接出预测和每类概率。没有发现需要修的问题。这些只是流程验证，不是课程结果。
+
 ## 删除过时模型族（2026-11-21，未重跑正式任务）
 
 1. 从算法目录和代码中删除逻辑回归、表格 MLP、TF-IDF 逻辑回归 / 线性 SVM / 文本对差分、从零训练的小 CNN（`models/text.py` 整个删除）。提示词改为说明这些模型族已被刻意移除。
