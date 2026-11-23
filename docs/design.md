@@ -91,7 +91,7 @@ Transformer 训练有两个提前退出条件（`models/torch_helpers.py::EpochT
 
 ### 3.6 实验内超参数搜索（`tools/tuning.py`）
 
-实验可以带 `search`：LLM 给出要搜索的参数和范围（数值参数 `low`/`high`/`log`，类别参数 `choices`），以及 `trials`（4–100，默认 30）、`folds`（2–5，默认 3）、`max_minutes`（1–30，默认 10）。范围必须落在算法目录的范围内，由 `runtime/schemas.py::validate_search` 在规划器和工具两侧校验。只有目录中标记 `supports_search` 的经典模型（表格 5 种、TF-IDF 文本 3 种）可以搜索；Transformer、图像模型和集成不行（单次训练太贵且对种子敏感）。
+实验可以带 `search`：LLM 给出要搜索的参数和范围（数值参数 `low`/`high`/`log`，类别参数 `choices`），以及 `trials`（4–100，默认 30）、`folds`（2–5，默认 3）、`max_minutes`（1–30，默认 10）。范围必须落在算法目录的范围内，由 `runtime/schemas.py::validate_search` 在规划器和工具两侧校验。只有目录中标记 `supports_search` 的经典模型（表格 3 种树模型）可以搜索；Transformer、图像模型和集成不行（单次训练太贵且对种子敏感）。
 
 - Optuna TPE 采样器（种子 = 实验种子）+ 中位数剪枝（每折之后与前面 trial 的中位数比较）；
 - **只在训练集上做分层 k 折交叉验证**，验证集在搜索中完全不出现；搜索结束后用最佳参数在整个训练集上训练，再在验证集上打一次分。这样验证集仍然是各实验之间公平的裁判；
