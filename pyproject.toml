@@ -10,6 +10,7 @@ addopts = "-p no:cacheprovider"
 filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
 
 [tool.ruff]
+extend-exclude = ["docs/report"]  # report layout scripts, not agent code
 line-length = 120
 target-version = "py311"
 

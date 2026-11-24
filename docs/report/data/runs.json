@@ -1,0 +1,5151 @@
+{
+ "runs": [
+  {
+   "run": "20261116-080934-coupon-872e45-ABORTED-price-update",
+   "task": "coupon",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 0.45439680002164096,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    }
+   ],
+   "selected": null,
+   "selected_algorithm": null,
+   "val": null,
+   "test": null,
+   "cost": 0.02211,
+   "calls": 2,
+   "in_tokens": 2725,
+   "out_tokens": 480,
+   "minutes": 0.4,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": null
+  },
+  {
+   "run": "20261116-081213-coupon-1aec11",
+   "task": "coupon",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 0.46201299998210743,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7512315270935961,
+     "seconds": 4.815191800007597,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    }
+   ],
+   "selected": 2,
+   "selected_algorithm": "random_forest",
+   "val": 0.7512315270935961,
+   "test": 0.7812376823019315,
+   "cost": 0.083292009504,
+   "calls": 3,
+   "in_tokens": 5719,
+   "out_tokens": 1224,
+   "minutes": 4.4,
+   "empty": 0,
+   "unresolved": 1,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.008207627081874
+  },
+  {
+   "run": "20261116-081641-headlines-eaf5bc",
+   "task": "headlines",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "tfidf_linear_svm",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6585106382978724,
+     "seconds": 7.2855168000096455,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "max_features": 200000,
+      "C": 0.5,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 121.96835280000232,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5585106382978723,
+     "seconds": 183.61086539999815,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 1; validation score per epoch [0.55851, 0.49149, 0.50851]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.723404255319149,
+     "seconds": 320.8457017999608,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "bert-base-multilingual-cased",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 1; validation score per epoch [0.7234, 0.69787, 0.70213]"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7382978723404255,
+     "seconds": 166.64759880001657,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]"
+    },
+    {
+     "id": 6,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6968085106382979,
+     "seconds": 7.17987940000603,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": ""
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 149.0167395999888,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 8,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7372340425531915,
+     "seconds": 156.37755599996308,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.5883, 0.67766, 0.72234, 0.73723]"
+    },
+    {
+     "id": 9,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7361702127659574,
+     "seconds": 47.011700900038704,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       2,
+       4,
+       6
+      ]
+     },
+     "notes": "average of experiments [2, 4, 6]"
+    },
+    {
+     "id": 10,
+     "algorithm": "tfidf_logistic_regression",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6680851063829787,
+     "seconds": 29.34507169999415,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "max_features": 200000,
+      "C": 4.0,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 11,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7372340425531915,
+     "seconds": 110.9619869000162,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.59149, 0.71596, 0.73723]"
+    },
+    {
+     "id": 12,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7372340425531915,
+     "seconds": 199.5208482000162,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.6117, 0.73404, 0.73723]"
+    }
+   ],
+   "selected": 2,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.7489361702127659,
+   "test": 0.7128712871287128,
+   "cost": 1.366819126464,
+   "calls": 15,
+   "in_tokens": 45095,
+   "out_tokens": 36337,
+   "minutes": 46.4,
+   "empty": 4,
+   "unresolved": 0,
+   "fallback": 1,
+   "rejected": 4,
+   "se_test": 0.00795807810669629
+  },
+  {
+   "run": "20261116-083925-coupon-e1e61b",
+   "task": "coupon",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 0.46830960002262145,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7512315270935961,
+     "seconds": 18.159823499969207,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 3,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.738423645320197,
+     "seconds": 11.930461899959482,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 5,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 4,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7522167487684729,
+     "seconds": 6.673157199984416,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 5,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7394088669950739,
+     "seconds": 16.36437260004459,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 800,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.5,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 6,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 5.465279900003225,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.2,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 7,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7497536945812808,
+     "seconds": 4.97568480001064,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 8,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7546798029556651,
+     "seconds": 10.68899739999324,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 800,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.2,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 9,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 44.926878799975384,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.2,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 10,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7507389162561576,
+     "seconds": 2.639251799962949,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.03,
+      "max_iter": 1200,
+      "max_leaf_nodes": 64,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 11,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7507389162561576,
+     "seconds": 9.198020600015298,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       8,
+       2,
+       10
+      ]
+     },
+     "notes": "average of experiments [8, 2, 10]"
+    }
+   ],
+   "selected": 8,
+   "selected_algorithm": "extra_trees",
+   "val": 0.7546798029556651,
+   "test": 0.7780843515963737,
+   "cost": 1.46113573056,
+   "calls": 16,
+   "in_tokens": 64369,
+   "out_tokens": 33457,
+   "minutes": 16.9,
+   "empty": 3,
+   "unresolved": 1,
+   "fallback": 1,
+   "rejected": 4,
+   "se_test": 0.00824986934828581
+  },
+  {
+   "run": "20261116-091200-coupon-2a98a5",
+   "task": "coupon",
+   "cap": 50,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 1.1295438000233844,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 21.10011780000059,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 500,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 3,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7507389162561576,
+     "seconds": 26.977963400015142,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 500,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 4,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7458128078817734,
+     "seconds": 2.233949700021185,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.03,
+      "max_iter": 1000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 5,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7453201970443349,
+     "seconds": 2.618847600009758,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.03,
+      "max_iter": 1000,
+      "max_leaf_nodes": 64,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 6,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7399014778325124,
+     "seconds": 29.274226200010162,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 5,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 7,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 4.160974300000817,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       2,
+       3,
+       4
+      ]
+     },
+     "notes": "average of experiments [2, 3, 4]"
+    },
+    {
+     "id": 8,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 30.927013600012287,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.2,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 9,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 13.634876299998723,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       2,
+       3,
+       4,
+       8
+      ]
+     },
+     "notes": "average of experiments [2, 3, 4, 8]"
+    },
+    {
+     "id": 10,
+     "algorithm": "mlp",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7270935960591133,
+     "seconds": 26.829591099987738,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "hidden_units": 256,
+      "hidden_layers": 2,
+      "alpha": 0.001,
+      "learning_rate": 0.001,
+      "max_epochs": 200
+     },
+     "notes": ""
+    },
+    {
+     "id": 11,
+     "algorithm": "logistic_regression",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6615763546798029,
+     "seconds": 0.21391019999282435,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "C": 1.0,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 12,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7497536945812808,
+     "seconds": 39.299349799985066,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.5,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 13,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7522167487684729,
+     "seconds": 6.899365199962631,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 14,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 6.636222900007851,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       2,
+       3,
+       13
+      ]
+     },
+     "notes": "average of experiments [2, 3, 13]"
+    },
+    {
+     "id": 15,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7566502463054188,
+     "seconds": 23.866950199997518,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 16,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7527093596059113,
+     "seconds": 21.144306699978188,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.05,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 17,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7492610837438424,
+     "seconds": 37.5611315999995,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 18,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7413793103448276,
+     "seconds": 19.551104000012856,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 2,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 19,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 11.298754199990071,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       15,
+       3,
+       4
+      ]
+     },
+     "notes": "average of experiments [15, 3, 4]"
+    },
+    {
+     "id": 20,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 27.828181300021242,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.12,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 21,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7527093596059113,
+     "seconds": 11.410533700021915,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       15,
+       13,
+       3
+      ]
+     },
+     "notes": "average of experiments [15, 13, 3]"
+    },
+    {
+     "id": 22,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7433497536945812,
+     "seconds": 5.287656100001186,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 64,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 23,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7492610837438424,
+     "seconds": 4.691898999968544,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 24,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7463054187192119,
+     "seconds": 4.963855099980719,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 16,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 25,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7428571428571429,
+     "seconds": 4.598794299992733,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 10,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 26,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7532019704433498,
+     "seconds": 19.07368279999355,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 16,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 27,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7566502463054188,
+     "seconds": 8.470919399987906,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.09,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 28,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7507389162561576,
+     "seconds": 1.1518282000324689,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.02,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 29,
+     "algorithm": "random_forest",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7551724137931034,
+     "seconds": 7.974545100005344,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 30,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7576354679802956,
+     "seconds": 12.90987120004138,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       15,
+       27,
+       20
+      ]
+     },
+     "notes": "average of experiments [15, 27, 20]"
+    },
+    {
+     "id": 31,
+     "algorithm": "random_forest",
+     "seed": 1,
+     "status": "success",
+     "acc": 0.7541871921182266,
+     "seconds": 7.585035700001754,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.08,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 32,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7527093596059113,
+     "seconds": 11.815176800009795,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       15,
+       27,
+       20,
+       13
+      ]
+     },
+     "notes": "average of experiments [15, 27, 20, 13]"
+    },
+    {
+     "id": 33,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7517241379310344,
+     "seconds": 8.42522639996605,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.11,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 34,
+     "algorithm": "random_forest",
+     "seed": 2,
+     "status": "success",
+     "acc": 0.7591133004926108,
+     "seconds": 7.764147399982903,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 35,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.758128078817734,
+     "seconds": 11.692381800035946,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       34,
+       15,
+       27
+      ]
+     },
+     "notes": "average of experiments [34, 15, 27]"
+    },
+    {
+     "id": 36,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7512315270935961,
+     "seconds": 4.592711800010875,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 37,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7502463054187192,
+     "seconds": 8.45306560001336,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "balanced"
+     },
+     "notes": ""
+    },
+    {
+     "id": 38,
+     "algorithm": "random_forest",
+     "seed": 2024,
+     "status": "success",
+     "acc": 0.7551724137931034,
+     "seconds": 8.352686300000641,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 39,
+     "algorithm": "random_forest",
+     "seed": 12345,
+     "status": "success",
+     "acc": 0.7502463054187192,
+     "seconds": 7.786802500020713,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 40,
+     "algorithm": "random_forest",
+     "seed": 43,
+     "status": "success",
+     "acc": 0.7546798029556651,
+     "seconds": 7.85623570001917,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 1000,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.1,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 41,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7522167487684729,
+     "seconds": 6.088591800013091,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 42,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7620689655172413,
+     "seconds": 3.8402416999451816,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 43,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7655172413793103,
+     "seconds": 4.235003300011158,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       42,
+       34
+      ]
+     },
+     "notes": "average of experiments [42, 34]"
+    },
+    {
+     "id": 44,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7600985221674876,
+     "seconds": 6.4454630999825895,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       42,
+       34,
+       41
+      ]
+     },
+     "notes": "average of experiments [42, 34, 41]"
+    },
+    {
+     "id": 45,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7541871921182266,
+     "seconds": 4.014643499976955,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 46,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7576354679802956,
+     "seconds": 4.016293500026222,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 30,
+      "l2_regularization": 0.0,
+      "early_stopping": false,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 47,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7640394088669951,
+     "seconds": 4.896414799964987,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       42,
+       34,
+       46
+      ]
+     },
+     "notes": "average of experiments [42, 34, 46]"
+    },
+    {
+     "id": 48,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 7.1172998000402,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 64,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 49,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7635467980295566,
+     "seconds": 4.314641200006008,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.01,
+      "max_iter": 2000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false,
+      "class_weight": "balanced"
+     },
+     "notes": ""
+    },
+    {
+     "id": 50,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.761576354679803,
+     "seconds": 4.769586300011724,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       49,
+       34
+      ]
+     },
+     "notes": "average of experiments [49, 34]"
+    }
+   ],
+   "selected": 43,
+   "selected_algorithm": "soft_voting_ensemble",
+   "val": 0.7655172413793103,
+   "test": 0.7828143476547103,
+   "cost": 11.544613100064,
+   "calls": 64,
+   "in_tokens": 424821,
+   "out_tokens": 292270,
+   "minutes": 121.8,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 2,
+   "rejected": 16,
+   "se_test": 0.008186244670033448
+  },
+  {
+   "run": "20261116-091200-headlines-ec4b1a",
+   "task": "headlines",
+   "cap": 50,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "tfidf_linear_svm",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6585106382978724,
+     "seconds": 20.12647289998131,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "max_features": 200000,
+      "C": 0.5,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 116.10453379998216,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5585106382978723,
+     "seconds": 199.66766689997166,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 1; validation score per epoch [0.55851, 0.49149, 0.50851]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 102.44642729999032,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 5,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6819148936170213,
+     "seconds": 1.42010869999649,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": ""
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7382978723404255,
+     "seconds": 160.97034960001474,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7425531914893617,
+     "seconds": 124.19755580002675,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.69787, 0.74043, 0.74255]"
+    },
+    {
+     "id": 8,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.723404255319149,
+     "seconds": 205.09584150003502,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "bert-base-multilingual-cased",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 1; validation score per epoch [0.7234, 0.69787, 0.70213]"
+    },
+    {
+     "id": 9,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7563829787234042,
+     "seconds": 201.1358540999936,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 5; validation score per epoch [0.62447, 0.66596, 0.74468, 0.75, 0.75638]"
+    },
+    {
+     "id": 10,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 280.0582449999638,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 7; validation score per epoch [0.61489, 0.72979, 0.74681, 0.74894, 0.75, 0.74255, 0.75213, 0.74894]"
+    },
+    {
+     "id": 11,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7627659574468085,
+     "seconds": 125.37141630001133,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       9,
+       10,
+       2,
+       7,
+       8
+      ]
+     },
+     "notes": "average of experiments [9, 10, 2, 7, 8]"
+    },
+    {
+     "id": 12,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 240.55701119999867,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 8,
+      "learning_rate": 5e-06,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.60745, 0.64468, 0.73298, 0.74149, 0.73936, 0.75213, 0.75, 0.75213]"
+    },
+    {
+     "id": 13,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7095744680851064,
+     "seconds": 75.30443359998753,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": false
+     },
+     "notes": "best epoch 5; validation score per epoch [0.51489, 0.53191, 0.68085, 0.69468, 0.70957]"
+    },
+    {
+     "id": 14,
+     "algorithm": "transformer_finetune",
+     "seed": 1234,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 131.26380549999885,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 5; validation score per epoch [0.58617, 0.68191, 0.73298, 0.74787, 0.75213]"
+    },
+    {
+     "id": 15,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7648936170212766,
+     "seconds": 80.1427608000231,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       9,
+       10,
+       12,
+       14,
+       8
+      ]
+     },
+     "notes": "average of experiments [9, 10, 12, 14, 8]"
+    },
+    {
+     "id": 16,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 133.44363499997417,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.65851, 0.74043, 0.73511, 0.75213, 0.74787]"
+    },
+    {
+     "id": 17,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7574468085106383,
+     "seconds": 65.07579339999938,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       9,
+       10,
+       12,
+       14,
+       16
+      ]
+     },
+     "notes": "average of experiments [9, 10, 12, 14, 16]"
+    },
+    {
+     "id": 18,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 131.23373019997962,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.65851, 0.74043, 0.73511, 0.75213, 0.74787]"
+    },
+    {
+     "id": 19,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7170212765957447,
+     "seconds": 272.7483278000145,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "bert-base-multilingual-cased",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.71064, 0.70957, 0.71702, 0.70426, 0.7]"
+    },
+    {
+     "id": 20,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7468085106382979,
+     "seconds": 208.2027645999915,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.70319, 0.73191, 0.74681, 0.74681, 0.74255]"
+    },
+    {
+     "id": 21,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7723404255319148,
+     "seconds": 220.67981910001254,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.72979, 0.76489, 0.7617, 0.77234, 0.76915]"
+    },
+    {
+     "id": 22,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.5053191489361702,
+     "seconds": 220.6804024000303,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.48085, 0.50106, 0.49787, 0.50532, 0.45957]"
+    },
+    {
+     "id": 23,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7723404255319148,
+     "seconds": 73.6186474999995,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       21,
+       9,
+       10,
+       12,
+       14
+      ]
+     },
+     "notes": "average of experiments [21, 9, 10, 12, 14]"
+    },
+    {
+     "id": 24,
+     "algorithm": "tfidf_logistic_regression",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6680851063829787,
+     "seconds": 3.781514500034973,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "max_features": 200000,
+      "C": 4.0,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 25,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7723404255319148,
+     "seconds": 221.09412990004057,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.72979, 0.76489, 0.7617, 0.77234, 0.76915]"
+    },
+    {
+     "id": 26,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.774468085106383,
+     "seconds": 261.02440990001196,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.55319, 0.63085, 0.75532, 0.76915, 0.76383, 0.77447]"
+    },
+    {
+     "id": 27,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7787234042553192,
+     "seconds": 341.0242529999814,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.67128, 0.77447, 0.77766, 0.77872, 0.7617, 0.76489, 0.76277, 0.76596]"
+    },
+    {
+     "id": 28,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7702127659574468,
+     "seconds": 349.0827238999773,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.64894, 0.74681, 0.75851, 0.77021, 0.76064, 0.76383, 0.75851, 0.75957]"
+    },
+    {
+     "id": 29,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7840425531914894,
+     "seconds": 120.87701169995125,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       27,
+       26,
+       21,
+       25,
+       28
+      ]
+     },
+     "notes": "average of experiments [27, 26, 21, 25, 28]"
+    },
+    {
+     "id": 30,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7702127659574468,
+     "seconds": 360.4836684000329,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.64894, 0.74681, 0.75851, 0.77021, 0.76064, 0.76383, 0.75851, 0.75957]"
+    },
+    {
+     "id": 31,
+     "algorithm": "transformer_finetune",
+     "seed": 2025,
+     "status": "success",
+     "acc": 0.7659574468085106,
+     "seconds": 354.42042440001387,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 7; validation score per epoch [0.70957, 0.76383, 0.7617, 0.75957, 0.7617, 0.75745, 0.76596, 0.7617]"
+    },
+    {
+     "id": 32,
+     "algorithm": "transformer_finetune",
+     "seed": 12345,
+     "status": "success",
+     "acc": 0.7861702127659574,
+     "seconds": 378.28453620005166,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.75106, 0.78404, 0.78617, 0.76489, 0.76489, 0.76383, 0.76064, 0.75957]"
+    },
+    {
+     "id": 33,
+     "algorithm": "transformer_finetune",
+     "seed": 43,
+     "status": "success",
+     "acc": 0.7755319148936171,
+     "seconds": 579.3640358999837,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.7383, 0.75319, 0.77553, 0.76596, 0.76702, 0.76596, 0.76915, 0.7617]"
+    },
+    {
+     "id": 34,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7861702127659574,
+     "seconds": 604.0370481000282,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       32,
+       27,
+       26,
+       33,
+       21
+      ]
+     },
+     "notes": "average of experiments [32, 27, 26, 33, 21]"
+    },
+    {
+     "id": 35,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7702127659574468,
+     "seconds": 572.7223055000068,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.62128, 0.76064, 0.77021, 0.76915, 0.75957, 0.76277, 0.75319, 0.75426]"
+    },
+    {
+     "id": 36,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7734042553191489,
+     "seconds": 183.81858650001232,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1.5e-05,
+      "batch_size": 32,
+      "max_length": 96,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.6883, 0.77021, 0.77128, 0.7734]"
+    },
+    {
+     "id": 37,
+     "algorithm": "transformer_finetune",
+     "seed": 2024,
+     "status": "success",
+     "acc": 0.776595744680851,
+     "seconds": 344.04695839999476,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.73723, 0.77021, 0.7766, 0.76489, 0.7734, 0.76915, 0.7617, 0.76809]"
+    },
+    {
+     "id": 38,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.776595744680851,
+     "seconds": 343.6703702000086,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1.5e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.49574, 0.4883, 0.55851, 0.65213, 0.76489, 0.7766, 0.75957, 0.76064]"
+    },
+    {
+     "id": 39,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.7808510638297872,
+     "seconds": 343.8089654999785,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 7.5e-06,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 5; validation score per epoch [0.65426, 0.76809, 0.77021, 0.77766, 0.78085, 0.77553, 0.77234, 0.77234]"
+    },
+    {
+     "id": 40,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7893617021276595,
+     "seconds": 113.18696300004376,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       32,
+       39,
+       27,
+       26,
+       21
+      ]
+     },
+     "notes": "average of experiments [32, 39, 27, 26, 21]"
+    },
+    {
+     "id": 41,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7957446808510639,
+     "seconds": 114.08023379999213,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       32,
+       39,
+       27,
+       26,
+       38
+      ]
+     },
+     "notes": "average of experiments [32, 39, 27, 26, 38]"
+    }
+   ],
+   "selected": 41,
+   "selected_algorithm": "soft_voting_ensemble",
+   "val": 0.7957446808510639,
+   "test": 0.7645420792079208,
+   "cost": 10.407208425504,
+   "calls": 68,
+   "in_tokens": 432454,
+   "out_tokens": 246979,
+   "minutes": 244.5,
+   "empty": 1,
+   "unresolved": 0,
+   "fallback": 2,
+   "rejected": 29,
+   "se_test": 0.007463141449792659
+  },
+  {
+   "run": "20261116-112321-coupon-ff6037-ABORTED-truncation-fix",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 1.897598800016567,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "learning_rate": 0.05,
+      "max_iter": 1000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 0.7802032999461517,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "learning_rate": 0.04,
+      "max_iter": 1200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    }
+   ],
+   "selected": null,
+   "selected_algorithm": null,
+   "val": null,
+   "test": null,
+   "cost": 4.239617386752,
+   "calls": 11,
+   "in_tokens": 79347,
+   "out_tokens": 132887,
+   "minutes": 52.0,
+   "empty": 2,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 5,
+   "se_test": null
+  },
+  {
+   "run": "20261116-122007-coupon-d902e2-ABORTED-console-encoding",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7467980295566502,
+     "seconds": 0.4384447000338696,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.05,
+      "max_iter": 1000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7576354679802956,
+     "seconds": 0.4873141000280157,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "learning_rate": 0.05,
+      "max_iter": 1000,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    }
+   ],
+   "selected": null,
+   "selected_algorithm": null,
+   "val": null,
+   "test": null,
+   "cost": 1.433525462688,
+   "calls": 7,
+   "in_tokens": 48278,
+   "out_tokens": 37783,
+   "minutes": 9.1,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": null
+  },
+  {
+   "run": "20261116-123024-coupon-b82307",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 0.4612355999997817,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7443349753694581,
+     "seconds": 0.6170751000172459,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "learning_rate": 0.05,
+      "max_iter": 800,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 15,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 3,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.734975369458128,
+     "seconds": 9.179452000011224,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "n_estimators": 600,
+      "max_depth": 0,
+      "min_samples_leaf": 5,
+      "max_features": 0.4,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 4,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7477832512315271,
+     "seconds": 5.960210499993991,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "n_estimators": 600,
+      "max_depth": 0,
+      "min_samples_leaf": 5,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 5,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7497536945812808,
+     "seconds": 1.0823478000238538,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       1,
+       4
+      ]
+     },
+     "notes": "average of experiments [1, 4]"
+    }
+   ],
+   "selected": 5,
+   "selected_algorithm": "soft_voting_ensemble",
+   "val": 0.7497536945812808,
+   "test": 0.7765076862435948,
+   "cost": 4.088403940896,
+   "calls": 15,
+   "in_tokens": 144387,
+   "out_tokens": 105524,
+   "minutes": 24.9,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.008270731871787375
+  },
+  {
+   "run": "20261116-144759-coupon-efc429",
+   "task": "coupon",
+   "cap": 15,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7536945812807881,
+     "seconds": 63.393691100005526,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 500,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 24 trials (6 pruned) in 62.9 s; chose {'learning_rate': 0.10652969374061308, 'max_leaf_nodes': 24, 'min_samples_leaf': 40, 'l2_regularization': 0.0013034020041485695}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7408866995073892,
+     "seconds": 59.10119450005004,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.1065,
+      "max_iter": 800,
+      "max_leaf_nodes": 24,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0013,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 17 trials (13 pruned) in 57.9 s; chose {'learning_rate': 0.04865218834723861, 'max_leaf_nodes': 44, 'min_samples_leaf': 19, 'l2_regularization': 0.6744652361408652, 'class_weight': 'none'}"
+    },
+    {
+     "id": 3,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7512315270935961,
+     "seconds": 115.64556430000812,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (14 pruned) in 110.6 s; chose {'max_depth': 25, 'min_samples_leaf': 2, 'max_features': 0.167237034465234, 'class_weight': 'none'}"
+    },
+    {
+     "id": 4,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7576354679802956,
+     "seconds": 1.4531928999931552,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       1,
+       3
+      ]
+     },
+     "notes": "average of experiments [1, 3]"
+    },
+    {
+     "id": 5,
+     "algorithm": "mlp",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7187192118226601,
+     "seconds": 45.32236180000473,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "hidden_units": 128,
+      "hidden_layers": 2,
+      "alpha": 0.0001,
+      "learning_rate": 0.001,
+      "max_epochs": 100
+     },
+     "notes": "searched 9 trials (11 pruned) in 44.6 s; chose {'hidden_units': 45, 'hidden_layers': 1, 'alpha': 9.030268830961623e-06, 'learning_rate': 0.009165807417749104}"
+    },
+    {
+     "id": 6,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7482758620689656,
+     "seconds": 181.36874460004037,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 22 trials (8 pruned) in 175.5 s; chose {'max_depth': 17, 'min_samples_leaf': 2, 'max_features': 0.18209526068141219, 'class_weight': 'none'}"
+    },
+    {
+     "id": 7,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7472906403940887,
+     "seconds": 21.359841099998448,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 800,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "balanced"
+     },
+     "notes": "searched 14 trials (16 pruned) in 20.9 s; chose {'learning_rate': 0.06106013349764769, 'max_leaf_nodes': 40, 'min_samples_leaf': 37, 'l2_regularization': 0.004650710619165515}"
+    },
+    {
+     "id": 8,
+     "algorithm": "logistic_regression",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6650246305418719,
+     "seconds": 6.296365100017283,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "C": 1.0,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (16 pruned) in 6.2 s; chose {'C': 0.05767210213530601, 'class_weight': 'none'}"
+    },
+    {
+     "id": 9,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7487684729064039,
+     "seconds": 65.76193900004728,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 16,
+      "min_samples_leaf": 10,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "notes": "searched 9 trials (11 pruned) in 61.1 s; chose {'max_depth': 22, 'min_samples_leaf': 2, 'max_features': 0.3538991670715419}"
+    },
+    {
+     "id": 10,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 30.151399600028526,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.1065,
+      "max_iter": 500,
+      "max_leaf_nodes": 24,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0013,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 18 trials (12 pruned) in 29.5 s; chose {'learning_rate': 0.06262296750467167, 'max_leaf_nodes': 57, 'min_samples_leaf': 32, 'l2_regularization': 0.6012480646480428}"
+    },
+    {
+     "id": 11,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7566502463054188,
+     "seconds": 76.63604299997678,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 25,
+      "min_samples_leaf": 2,
+      "max_features": 0.167,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (7 pruned) in 71.7 s; chose {'max_depth': 31, 'min_samples_leaf': 1, 'max_features': 0.27978009902657597, 'class_weight': 'balanced'}"
+    },
+    {
+     "id": 12,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7551724137931034,
+     "seconds": 24.084837200003676,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.0626,
+      "max_iter": 500,
+      "max_leaf_nodes": 57,
+      "min_samples_leaf": 32,
+      "l2_regularization": 0.601,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (6 pruned) in 23.5 s; chose {'learning_rate': 0.0514870433906587, 'max_leaf_nodes': 55, 'min_samples_leaf': 22, 'l2_regularization': 0.3889531169641681}"
+    },
+    {
+     "id": 13,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7546798029556651,
+     "seconds": 18.2622956999694,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.0626,
+      "max_iter": 500,
+      "max_leaf_nodes": 57,
+      "min_samples_leaf": 32,
+      "l2_regularization": 0.601,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (7 pruned) in 17.8 s; chose {'learning_rate': 0.07418626174736248, 'max_leaf_nodes': 42, 'min_samples_leaf': 33, 'l2_regularization': 1.471659592270834}"
+    }
+   ],
+   "selected": 10,
+   "selected_algorithm": "hist_gradient_boosting",
+   "val": 0.7630541871921183,
+   "test": 0.7717776901852582,
+   "cost": 18.874505061984,
+   "calls": 43,
+   "in_tokens": 835961,
+   "out_tokens": 430700,
+   "minutes": 128.3,
+   "empty": 0,
+   "unresolved": 2,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.008332300511632267
+  },
+  {
+   "run": "20261116-144801-headlines-065f8a",
+   "task": "headlines",
+   "cap": 15,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6968085106382979,
+     "seconds": 151.7925679999753,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 12 trials (8 pruned) in 146.1 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'C': 0.5470114710542611}"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 99.60872700001346,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7627659574468085,
+     "seconds": 695.5711005000048,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 5; validation score per epoch [0.55106, 0.65851, 0.74894, 0.74255, 0.76277]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5095744680851064,
+     "seconds": 1830.9705827000435,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 1; validation score per epoch [0.50957, 0.49681, 0.50851, 0.47979, 0.49574, 0.50319, 0.4734, 0.48936]"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 123,
+     "status": "success",
+     "acc": 0.5180851063829788,
+     "seconds": 350.8715564000304,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.49043, 0.50851, 0.51809, 0.50319, 0.5]"
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7382978723404255,
+     "seconds": 132.33631929999683,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7638297872340426,
+     "seconds": 540.2738069000188,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 2; validation score per epoch [0.68298, 0.76383, 0.75426, 0.76064, 0.7617, 0.75532, 0.75, 0.75851]"
+    },
+    {
+     "id": 8,
+     "algorithm": "transformer_finetune",
+     "seed": 7,
+     "status": "success",
+     "acc": 0.7776595744680851,
+     "seconds": 538.3174806000316,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.74681, 0.76809, 0.77766, 0.75638, 0.77021, 0.76809, 0.75213, 0.75745]"
+    },
+    {
+     "id": 9,
+     "algorithm": "transformer_finetune",
+     "seed": 7,
+     "status": "success",
+     "acc": 0.7627659574468085,
+     "seconds": 534.2520106000011,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 5e-06,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 2; validation score per epoch [0.72447, 0.76277, 0.76064, 0.76277, 0.7617, 0.75638, 0.75851, 0.75638]"
+    },
+    {
+     "id": 10,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7808510638297872,
+     "seconds": 43.965195999946445,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       8,
+       9
+      ]
+     },
+     "notes": "average of experiments [8, 9]"
+    },
+    {
+     "id": 11,
+     "algorithm": "transformer_finetune",
+     "seed": 2024,
+     "status": "success",
+     "acc": 0.776595744680851,
+     "seconds": 533.660304900026,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 8; validation score per epoch [0.55106, 0.50106, 0.74043, 0.75851, 0.7734, 0.7734, 0.77128, 0.7766]"
+    },
+    {
+     "id": 12,
+     "algorithm": "soft_voting_ensemble",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7872340425531915,
+     "seconds": 65.0040412999806,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "members": [
+       8,
+       9,
+       11
+      ]
+     },
+     "notes": "average of experiments [8, 9, 11]"
+    },
+    {
+     "id": 13,
+     "algorithm": "transformer_finetune",
+     "seed": 1234,
+     "status": "success",
+     "acc": 0.7627659574468085,
+     "seconds": 531.3848217999912,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.75319, 0.75638, 0.76277, 0.75957, 0.76064, 0.75213, 0.75957, 0.75532]"
+    },
+    {
+     "id": 14,
+     "algorithm": "transformer_finetune",
+     "seed": 777,
+     "status": "success",
+     "acc": 0.7691489361702127,
+     "seconds": 533.4165610999917,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.74362, 0.76489, 0.75957, 0.75851, 0.75426, 0.76915, 0.76277, 0.76064]"
+    }
+   ],
+   "selected": 12,
+   "selected_algorithm": "soft_voting_ensemble",
+   "val": 0.7872340425531915,
+   "test": 0.754950495049505,
+   "cost": 17.086755738624,
+   "calls": 50,
+   "in_tokens": 636490,
+   "out_tokens": 430002,
+   "minutes": 221.3,
+   "empty": 3,
+   "unresolved": 2,
+   "fallback": 0,
+   "rejected": 4,
+   "se_test": 0.007565723682322551
+  },
+  {
+   "run": "20261116-231837-coupon-2f3e90",
+   "task": "coupon",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7522167487684729,
+     "seconds": 27.31234730000142,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (16 pruned) in 26.7 s; chose {'learning_rate': 0.23682287921642634, 'max_leaf_nodes': 121, 'min_samples_leaf': 9, 'l2_regularization': 19.272679383569468}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.734975369458128,
+     "seconds": 66.17769909999333,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.23682287921642634,
+      "max_iter": 600,
+      "max_leaf_nodes": 121,
+      "min_samples_leaf": 9,
+      "l2_regularization": 19.272679383569468,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 20 trials (10 pruned) in 65.4 s; chose {'learning_rate': 0.04409502463129445, 'max_leaf_nodes': 79, 'min_samples_leaf': 2, 'l2_regularization': 2.437482041258854}"
+    },
+    {
+     "id": 3,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 38.73365269997157,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.23682287921642634,
+      "max_iter": 400,
+      "max_leaf_nodes": 121,
+      "min_samples_leaf": 9,
+      "l2_regularization": 19.272679383569468,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (14 pruned) in 38.0 s; chose {'learning_rate': 0.1730054062043722, 'max_leaf_nodes': 125, 'min_samples_leaf': 11, 'l2_regularization': 9.923426331463041}"
+    },
+    {
+     "id": 4,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7413793103448276,
+     "seconds": 92.97596519999206,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 500,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 25 trials (5 pruned) in 90.1 s; chose {'max_depth': 17, 'min_samples_leaf': 2, 'max_features': 0.718470325728228}"
+    },
+    {
+     "id": 5,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7600985221674876,
+     "seconds": 49.89253449998796,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.1730054062043722,
+      "max_iter": 400,
+      "max_leaf_nodes": 125,
+      "min_samples_leaf": 11,
+      "l2_regularization": 9.923426331463041,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 21 trials (9 pruned) in 49.1 s; chose {'class_weight': 'none', 'learning_rate': 0.06619168880019784, 'max_leaf_nodes': 65, 'min_samples_leaf': 13, 'l2_regularization': 11.563742553071368}"
+    },
+    {
+     "id": 6,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7586206896551724,
+     "seconds": 42.11840719997417,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.03,
+      "max_iter": 1000,
+      "max_leaf_nodes": 65,
+      "min_samples_leaf": 13,
+      "l2_regularization": 11.563742553071368,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 12 trials (18 pruned) in 41.4 s; chose {'learning_rate': 0.07830805708693195, 'max_leaf_nodes': 57, 'min_samples_leaf': 36, 'l2_regularization': 6.48268349712826}"
+    },
+    {
+     "id": 7,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7645320197044335,
+     "seconds": 63.151633900008164,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.066,
+      "max_iter": 600,
+      "max_leaf_nodes": 65,
+      "min_samples_leaf": 13,
+      "l2_regularization": 11.563742553071368,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 23 trials (7 pruned) in 62.1 s; chose {'learning_rate': 0.08214793937910086, 'max_leaf_nodes': 91, 'min_samples_leaf': 14, 'l2_regularization': 16.483102713205863}"
+    }
+   ],
+   "selected": 7,
+   "selected_algorithm": "hist_gradient_boosting",
+   "val": 0.7645320197044335,
+   "test": 0.7713835238470634,
+   "cost": 13.746800260512,
+   "calls": 26,
+   "in_tokens": 425787,
+   "out_tokens": 374712,
+   "minutes": 85.7,
+   "empty": 3,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 5,
+   "se_test": 0.008337362964389906
+  },
+  {
+   "run": "20261116-231839-headlines-cfea3a",
+   "task": "headlines",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6968085106382979,
+     "seconds": 158.21077870001318,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 14 trials (6 pruned) in 152.4 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'min_df': 2, 'C': 0.14000434415427385}"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7489361702127659,
+     "seconds": 90.44048730004579,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7734042553191489,
+     "seconds": 303.25273100001505,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 4; validation score per epoch [0.66277, 0.7617, 0.76915, 0.7734]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.774468085106383,
+     "seconds": 451.2183755999431,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.61064, 0.74681, 0.76809, 0.75957, 0.76383, 0.77447]"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7712765957446809,
+     "seconds": 421.8909075999982,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 5e-06,
+      "batch_size": 16,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 3; validation score per epoch [0.59894, 0.75638, 0.77128, 0.75106, 0.75851, 0.7617]; stopped early: no validation improvement for several epochs"
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7606382978723404,
+     "seconds": 794.85256020003,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 8,
+      "max_length": 256,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.55957, 0.59362, 0.6734, 0.72447, 0.75319, 0.76064]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.774468085106383,
+     "seconds": 432.3732367999619,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 384,
+      "pair_swap_augmentation": true
+     },
+     "notes": "best epoch 6; validation score per epoch [0.61064, 0.74681, 0.76809, 0.75957, 0.76383, 0.77447]"
+    }
+   ],
+   "selected": 4,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.774468085106383,
+   "test": 0.7524752475247525,
+   "cost": 8.9456203584,
+   "calls": 25,
+   "in_tokens": 230454,
+   "out_tokens": 259382,
+   "minutes": 106.6,
+   "empty": 3,
+   "unresolved": 1,
+   "fallback": 0,
+   "rejected": 3,
+   "se_test": 0.0075913628574323785
+  },
+  {
+   "run": "20261118-171003-coupon-e7591c",
+   "task": "coupon",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7517241379310344,
+     "seconds": 42.18962860002648,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (21 pruned) in 41.4 s; chose {'learning_rate': 0.10502105436744279, 'max_leaf_nodes': 92, 'min_samples_leaf': 6, 'l2_regularization': 19.398197043239886}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7463054187192119,
+     "seconds": 89.68425389996264,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.105,
+      "max_iter": 600,
+      "max_leaf_nodes": 92,
+      "min_samples_leaf": 6,
+      "l2_regularization": 19.4,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 15 trials (15 pruned) in 86.8 s; chose {'learning_rate': 0.04029695576831731, 'max_leaf_nodes': 75, 'min_samples_leaf': 46, 'l2_regularization': 5.824582803960839}"
+    },
+    {
+     "id": 3,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7541871921182266,
+     "seconds": 153.2447695999872,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 22 trials (8 pruned) in 148.7 s; chose {'n_estimators': 469, 'max_depth': 50, 'min_samples_leaf': 2, 'max_features': 0.13427352292700004}"
+    },
+    {
+     "id": 4,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7522167487684729,
+     "seconds": 199.85803540004417,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 11 trials (9 pruned) in 189.1 s; chose {'n_estimators': 434, 'max_depth': 25, 'min_samples_leaf': 3, 'max_features': 0.720163433261058}"
+    },
+    {
+     "id": 5,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7423645320197044,
+     "seconds": 61.93810280004982,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 30,
+      "min_samples_leaf": 10,
+      "max_features": 0.2,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (11 pruned) in 59.1 s; chose {'n_estimators': 205, 'max_depth': 26, 'min_samples_leaf': 5, 'max_features': 0.3914917488487614}"
+    },
+    {
+     "id": 6,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7546798029556651,
+     "seconds": 620.7146467000712,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 469,
+      "max_depth": 50,
+      "min_samples_leaf": 2,
+      "max_features": 0.134,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (6 pruned) in 606.2 s; chose {'n_estimators': 582, 'max_depth': 53, 'min_samples_leaf': 3, 'max_features': 0.10824582803960839}"
+    },
+    {
+     "id": 7,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7635467980295566,
+     "seconds": 619.3941418000031,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 582,
+      "max_depth": 53,
+      "min_samples_leaf": 3,
+      "max_features": 0.108,
+      "class_weight": "none"
+     },
+     "notes": "searched 20 trials (10 pruned) in 615.7 s; chose {'n_estimators': 423, 'max_depth': 55, 'min_samples_leaf': 2, 'max_features': 0.07357969900253944}"
+    }
+   ],
+   "selected": 7,
+   "selected_algorithm": "extra_trees",
+   "val": 0.7635467980295566,
+   "test": 0.7796610169491526,
+   "cost": 9.225510247008,
+   "calls": 23,
+   "in_tokens": 340428,
+   "out_tokens": 233243,
+   "minutes": 94.8,
+   "empty": 0,
+   "unresolved": 1,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.008228834859028124
+  },
+  {
+   "run": "20261118-171005-headlines-f55398",
+   "task": "headlines",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6882978723404255,
+     "seconds": 83.07178170001134,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": false,
+      "device": "cuda",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.5117, 0.56383, 0.6883]"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "failed",
+     "acc": null,
+     "seconds": 52.38001310010441,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 6,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": false,
+      "device": "cuda",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": ""
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "failed",
+     "acc": null,
+     "seconds": 35.92928549996577,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 5,
+      "learning_rate": 1.5e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": false,
+      "device": "cuda",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": ""
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "failed",
+     "acc": null,
+     "seconds": 45.88834049995057,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": false,
+      "device": "cuda",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": ""
+    },
+    {
+     "id": 5,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7031914893617022,
+     "seconds": 237.97273559996393,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 17 trials (13 pruned) in 232.1 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'min_df': 2, 'C': 0.2432465935949286}"
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6340425531914894,
+     "seconds": 72.74225340003613,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 64,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "cuda",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.5234, 0.62766, 0.63404]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5202127659574468,
+     "seconds": 176.13537969999015,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 64,
+      "max_length": 128,
+      "pair_swap_augmentation": false,
+      "device": "cuda",
+      "encoder_lr_scale": 0.5,
+      "freeze_encoder_epochs": 1
+     },
+     "notes": "best epoch 1; validation score per epoch [0.52021, 0.5117, 0.50532]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early"
+    }
+   ],
+   "selected": 5,
+   "selected_algorithm": "tfidf_pair_difference",
+   "val": 0.7031914893617022,
+   "test": 0.6998762376237624,
+   "cost": 6.865750321056,
+   "calls": 21,
+   "in_tokens": 147423,
+   "out_tokens": 208892,
+   "minutes": 69.8,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.0080616722775932
+  },
+  {
+   "run": "20261120-061907-coupon-2262cb",
+   "task": "coupon",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7512315270935961,
+     "seconds": 58.89981870003976,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 600,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 12 trials (18 pruned) in 58.1 s; chose {'learning_rate': 0.09769719544992438, 'max_leaf_nodes': 27, 'min_samples_leaf': 16, 'l2_regularization': 0.230211479600468}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 173.19411889999174,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.09769719544992438,
+      "max_iter": 600,
+      "max_leaf_nodes": 27,
+      "min_samples_leaf": 16,
+      "l2_regularization": 0.230211479600468,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (17 pruned) in 164.4 s; chose {'learning_rate': 0.012982393418877265, 'max_leaf_nodes': 62, 'min_samples_leaf': 10, 'l2_regularization': 0.2829414663472106}"
+    },
+    {
+     "id": 3,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7586206896551724,
+     "seconds": 440.6845939999912,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (6 pruned) in 429.7 s; chose {'n_estimators': 344, 'max_depth': 23, 'min_samples_leaf': 1, 'max_features': 0.10852286612041004, 'class_weight': 'none'}"
+    },
+    {
+     "id": 4,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7640394088669951,
+     "seconds": 155.54979719989933,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.012982393418877265,
+      "max_iter": 600,
+      "max_leaf_nodes": 62,
+      "min_samples_leaf": 10,
+      "l2_regularization": 0.2829414663472106,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (4 pruned) in 149.1 s; chose {'learning_rate': 0.010431982299823027, 'max_leaf_nodes': 64, 'min_samples_leaf': 11, 'l2_regularization': 0.34216427680345884, 'class_weight': 'none'}"
+    }
+   ],
+   "selected": 4,
+   "selected_algorithm": "hist_gradient_boosting",
+   "val": 0.7640394088669951,
+   "test": 0.7627118644067796,
+   "cost": 7.82391442272,
+   "calls": 14,
+   "in_tokens": 288016,
+   "out_tokens": 198038,
+   "minutes": 85.0,
+   "empty": 0,
+   "unresolved": 3,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.008446135208516935
+  },
+  {
+   "run": "20261120-061908-headlines-6de15a",
+   "task": "headlines",
+   "cap": 7,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6882978723404255,
+     "seconds": 78.18096150003839,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 320,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.5117, 0.56383, 0.6883]"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5117021276595745,
+     "seconds": 203.58808609994594,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "max_length": 320,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 1; validation score per epoch [0.5117, 0.5117, 0.5117]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early"
+    },
+    {
+     "id": 3,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7031914893617022,
+     "seconds": 624.2350671999156,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 16 trials (8 pruned) in 616.0 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'min_df': 2, 'C': 0.2432465935949286}"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7393617021276596,
+     "seconds": 115.84712970000692,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 4,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 320,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 4; validation score per epoch [0.58404, 0.73511, 0.73617, 0.73936]"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7734042553191489,
+     "seconds": 309.3605034000939,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 320,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 4; validation score per epoch [0.66277, 0.7617, 0.76915, 0.7734]"
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.774468085106383,
+     "seconds": 534.0813132999465,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 320,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 6; validation score per epoch [0.61064, 0.74681, 0.76809, 0.75957, 0.76383, 0.77447]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7638297872340426,
+     "seconds": 688.2928629999515,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 320,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 0.25,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 6; validation score per epoch [0.57979, 0.72553, 0.75319, 0.75745, 0.76277, 0.76383]"
+    }
+   ],
+   "selected": 6,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.774468085106383,
+   "test": 0.7524752475247525,
+   "cost": 9.414241017984,
+   "calls": 23,
+   "in_tokens": 331500,
+   "out_tokens": 243312,
+   "minutes": 153.1,
+   "empty": 0,
+   "unresolved": 2,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.0075913628574323785
+  },
+  {
+   "run": "20261121-050450-coupon-12e59a-ABORTED-session-ended",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7517241379310344,
+     "seconds": 37.680836600018665,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (21 pruned) in 37.0 s; chose {'learning_rate': 0.10502105436744279, 'max_leaf_nodes': 92, 'min_samples_leaf': 6, 'l2_regularization': 19.398197043239886}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7610837438423645,
+     "seconds": 29.219995200051926,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.105,
+      "max_iter": 400,
+      "max_leaf_nodes": 92,
+      "min_samples_leaf": 6,
+      "l2_regularization": 19.398,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (16 pruned) in 28.6 s; chose {'learning_rate': 0.2214677558264777, 'max_leaf_nodes': 103, 'min_samples_leaf': 18, 'l2_regularization': 16.148441061640007}"
+    },
+    {
+     "id": 3,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7586206896551724,
+     "seconds": 81.59188380010892,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (7 pruned) in 75.2 s; chose {'n_estimators': 400, 'max_depth': 0, 'min_samples_leaf': 1, 'max_features': 0.3, 'class_weight': 'none'}"
+    }
+   ],
+   "selected": null,
+   "selected_algorithm": null,
+   "val": null,
+   "test": null,
+   "cost": 3.885588651648,
+   "calls": 12,
+   "in_tokens": 131531,
+   "out_tokens": 102187,
+   "minutes": 41.3,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": null
+  },
+  {
+   "run": "20261121-050450-headlines-798f78-ABORTED-session-ended",
+   "task": "headlines",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6957446808510638,
+     "seconds": 92.74243910005316,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.62021, 0.65638, 0.69574]"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7436170212765958,
+     "seconds": 229.98825099994428,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.60426, 0.72447, 0.74362]"
+    },
+    {
+     "id": 3,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7031914893617022,
+     "seconds": 268.0557025000453,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 17 trials (13 pruned) in 262.4 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'min_df': 2, 'C': 0.2432465935949286}"
+    }
+   ],
+   "selected": null,
+   "selected_algorithm": null,
+   "val": null,
+   "test": null,
+   "cost": 2.95672886256,
+   "calls": 12,
+   "in_tokens": 99173,
+   "out_tokens": 78064,
+   "minutes": 42.4,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": null
+  },
+  {
+   "run": "20261121-073934-coupon-5107d7",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7423645320197044,
+     "seconds": 63.26912379999976,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 18 trials (12 pruned) in 62.2 s; chose {'learning_rate': 0.06762903362026335, 'max_leaf_nodes': 35, 'min_samples_leaf': 12, 'l2_regularization': 0.6534987583851115}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 70.09235450000051,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06762903362026335,
+      "max_iter": 400,
+      "max_leaf_nodes": 35,
+      "min_samples_leaf": 12,
+      "l2_regularization": 0.6534987583851115,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (14 pruned) in 68.7 s; chose {'learning_rate': 0.09706524016132823, 'max_leaf_nodes': 37, 'min_samples_leaf': 19, 'l2_regularization': 4.933057607409644}"
+    },
+    {
+     "id": 3,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7591133004926108,
+     "seconds": 203.07232310000109,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 500,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 21 trials (9 pruned) in 198.5 s; chose {'max_depth': 40, 'min_samples_leaf': 2, 'max_features': 0.08657482857428518, 'class_weight': 'none'}"
+    },
+    {
+     "id": 4,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7556650246305419,
+     "seconds": 22.72144710000066,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.09706524016132823,
+      "max_iter": 400,
+      "max_leaf_nodes": 37,
+      "min_samples_leaf": 19,
+      "l2_regularization": 4.933057607409644,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (17 pruned) in 22.3 s; chose {'learning_rate': 0.08520497444312158, 'min_samples_leaf': 82, 'l2_regularization': 1.5913540026906485, 'class_weight': 'none'}"
+    },
+    {
+     "id": 5,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 21.064527500000622,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.09706524016132823,
+      "max_iter": 400,
+      "max_leaf_nodes": 37,
+      "min_samples_leaf": 19,
+      "l2_regularization": 4.933057607409644,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (21 pruned) in 20.5 s; chose {'learning_rate': 0.09706524016132823, 'max_leaf_nodes': 37, 'min_samples_leaf': 19, 'l2_regularization': 4.933057607409644}"
+    }
+   ],
+   "selected": 2,
+   "selected_algorithm": "hist_gradient_boosting",
+   "val": 0.7630541871921183,
+   "test": 0.7709893575088688,
+   "cost": 5.831247775584,
+   "calls": 16,
+   "in_tokens": 244841,
+   "out_tokens": 137540,
+   "minutes": 69.1,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.008342415004232889
+  },
+  {
+   "run": "20261121-073934-headlines-b6a171",
+   "task": "headlines",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7276595744680852,
+     "seconds": 209.79881589999968,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "max_length": 330,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64681, 0.72234, 0.72766]"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7638297872340426,
+     "seconds": 511.96166470000026,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 8,
+      "max_length": 330,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.74468, 0.75532, 0.76383]"
+    },
+    {
+     "id": 3,
+     "algorithm": "tfidf_pair_difference",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6819148936170213,
+     "seconds": 284.47650520000025,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+     },
+     "notes": "searched 22 trials (8 pruned) in 278.3 s; chose {'analyzer': 'word+char', 'max_ngram': 4, 'C': 1.4291426958917561}"
+    },
+    {
+     "id": 4,
+     "algorithm": "tfidf_linear_svm",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6925531914893617,
+     "seconds": 191.60877410000103,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "analyzer": "word+char",
+      "max_ngram": 2,
+      "min_df": 2,
+      "max_features": 200000,
+      "C": 0.5,
+      "class_weight": "none"
+     },
+     "notes": "searched 20 trials (10 pruned) in 186.8 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'C': 0.059399235826896185, 'class_weight': 'balanced'}"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6648936170212766,
+     "seconds": 210.3498710999993,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 8,
+      "max_length": 330,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.5117, 0.5117, 0.66489]"
+    }
+   ],
+   "selected": 2,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.7638297872340426,
+   "test": 0.755569306930693,
+   "cost": 4.615411492032,
+   "calls": 15,
+   "in_tokens": 140788,
+   "out_tokens": 126530,
+   "minutes": 88.8,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 0,
+   "se_test": 0.007559261117136785
+  },
+  {
+   "run": "20261121-101158-coupon-b1f2b1",
+   "task": "coupon",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7463054187192119,
+     "seconds": 18.524142299998857,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 11 trials (9 pruned) in 18.2 s; chose {'learning_rate': 0.11874157920283407, 'max_leaf_nodes': 39, 'l2_regularization': 0.9168940609572835, 'max_iter': 727}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7399014778325124,
+     "seconds": 15.593256400003156,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.11874157920283407,
+      "max_iter": 727,
+      "max_leaf_nodes": 39,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.9168940609572835,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 12 trials (8 pruned) in 15.0 s; chose {'learning_rate': 0.047377279007281566, 'max_leaf_nodes': 62, 'l2_regularization': 7.319939418114051, 'max_iter': 519}"
+    },
+    {
+     "id": 3,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7536945812807881,
+     "seconds": 69.86599099999876,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (11 pruned) in 65.3 s; chose {'max_depth': 26, 'min_samples_leaf': 2, 'max_features': 0.19863136517869714, 'n_estimators': 408}"
+    },
+    {
+     "id": 4,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7551724137931034,
+     "seconds": 74.8933257000026,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 408,
+      "max_depth": 26,
+      "min_samples_leaf": 2,
+      "max_features": 0.19863136517869714,
+      "class_weight": "none"
+     },
+     "notes": "searched 10 trials (10 pruned) in 70.0 s; chose {'max_depth': 26, 'min_samples_leaf': 2, 'max_features': 0.19863136517869714, 'n_estimators': 408}"
+    },
+    {
+     "id": 5,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7620689655172413,
+     "seconds": 63.2772115000007,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 10 trials (10 pruned) in 57.6 s; chose {'max_depth': 0, 'min_samples_leaf': 1, 'max_features': 0.3, 'n_estimators': 400}"
+    }
+   ],
+   "selected": 5,
+   "selected_algorithm": "random_forest",
+   "val": 0.7620689655172413,
+   "test": 0.7638943634213639,
+   "cost": 4.00433142912,
+   "calls": 11,
+   "in_tokens": 133336,
+   "out_tokens": 106048,
+   "minutes": 59.4,
+   "empty": 1,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.008431592264201879
+  },
+  {
+   "run": "20261121-101158-headlines-249857",
+   "task": "headlines",
+   "cap": 5,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5223404255319148,
+     "seconds": 54.047158299999865,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 2; validation score per epoch [0.52128, 0.52234, 0.50638]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.6978723404255319,
+     "seconds": 112.60916300000099,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 4,
+      "learning_rate": 5e-06,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 4; validation score per epoch [0.61702, 0.62766, 0.6883, 0.69787]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 190.16710199999943,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 4; validation score per epoch [0.57447, 0.74043, 0.74681, 0.75213]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.752127659574468,
+     "seconds": 186.94784629999776,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 196,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 4; validation score per epoch [0.57447, 0.74043, 0.74681, 0.75213]"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7808510638297872,
+     "seconds": 358.7746014999975,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 8,
+      "learning_rate": 5e-06,
+      "batch_size": 32,
+      "max_length": 196,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 7; validation score per epoch [0.6, 0.75, 0.76277, 0.77447, 0.77766, 0.7766, 0.78085, 0.77979]"
+    }
+   ],
+   "selected": 5,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.7808510638297872,
+   "test": 0.7540222772277227,
+   "cost": 3.176475729504,
+   "calls": 11,
+   "in_tokens": 89656,
+   "out_tokens": 89495,
+   "minutes": 64.8,
+   "empty": 1,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.0075753778675816995
+  },
+  {
+   "run": "20261121-120449-coupon-222314",
+   "task": "coupon",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7497536945812808,
+     "seconds": 35.404013999999734,
+     "feature_code": false,
+     "search": true,
+     "params": {
+      "learning_rate": 0.06,
+      "max_iter": 400,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (14 pruned) in 34.2 s; chose {'learning_rate': 0.028504687778447044, 'max_leaf_nodes': 52, 'l2_regularization': 9.672837389498163}"
+    },
+    {
+     "id": 2,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7482758620689656,
+     "seconds": 1.2666198999977496,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": ""
+    },
+    {
+     "id": 3,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7630541871921183,
+     "seconds": 93.30854669999826,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (7 pruned) in 88.7 s; chose {'l2_regularization': 9.672837389498163, 'max_leaf_nodes': 52, 'min_samples_leaf': 20}"
+    },
+    {
+     "id": 4,
+     "algorithm": "random_forest",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7546798029556651,
+     "seconds": 222.0407981999997,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 13 trials (7 pruned) in 204.6 s; chose {'n_estimators': 400, 'max_depth': 0, 'min_samples_leaf': 1, 'max_features': 0.3, 'class_weight': 'none'}"
+    },
+    {
+     "id": 5,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7551724137931034,
+     "seconds": 92.44069260000106,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 14 trials (2 pruned) in 90.0 s; chose {'l2_regularization': 1.1806382625190412, 'max_leaf_nodes': 59, 'min_samples_leaf': 22}"
+    },
+    {
+     "id": 6,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7635467980295566,
+     "seconds": 88.88981710000007,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 12 trials (8 pruned) in 84.9 s; chose {'l2_regularization': 9.672837389498163, 'max_leaf_nodes': 52, 'min_samples_leaf': 20}"
+    },
+    {
+     "id": 7,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7610837438423645,
+     "seconds": 41.41639260000011,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "none"
+     },
+     "notes": "searched 16 trials (4 pruned) in 40.0 s; chose {'l2_regularization': 4.730731541119426, 'max_leaf_nodes': 60, 'min_samples_leaf': 40}"
+    },
+    {
+     "id": 8,
+     "algorithm": "extra_trees",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7458128078817734,
+     "seconds": 55.2486143999995,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+     },
+     "notes": "searched 9 trials (3 pruned) in 48.1 s; chose {'n_estimators': 400, 'max_depth': 0, 'min_samples_leaf': 1, 'max_features': 0.3, 'class_weight': 'none'}"
+    },
+    {
+     "id": 9,
+     "algorithm": "hist_gradient_boosting",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.765024630541872,
+     "seconds": 20.84411900000123,
+     "feature_code": true,
+     "search": true,
+     "params": {
+      "learning_rate": 0.028504687778447044,
+      "max_iter": 400,
+      "max_leaf_nodes": 52,
+      "min_samples_leaf": 20,
+      "l2_regularization": 9.672837389498163,
+      "early_stopping": true,
+      "class_weight": "balanced"
+     },
+     "notes": "searched 8 trials (4 pruned) in 19.7 s; chose {'class_weight': 'none', 'l2_regularization': 3.6364993441420124, 'min_samples_leaf': 45}"
+    }
+   ],
+   "selected": 9,
+   "selected_algorithm": "hist_gradient_boosting",
+   "val": 0.765024630541872,
+   "test": 0.7717776901852582,
+   "cost": 8.979199694784,
+   "calls": 21,
+   "in_tokens": 357366,
+   "out_tokens": 218340,
+   "minutes": 86.1,
+   "empty": 1,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.008332300511632267
+  },
+  {
+   "run": "20261121-120449-headlines-2caf95",
+   "task": "headlines",
+   "cap": 12,
+   "experiments": [
+    {
+     "id": 1,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5223404255319148,
+     "seconds": 56.36838340000031,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 2; validation score per epoch [0.52128, 0.52234, 0.50638]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early"
+    },
+    {
+     "id": 2,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7670212765957447,
+     "seconds": 145.8478142999993,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.6734, 0.76277, 0.76702]"
+    },
+    {
+     "id": 3,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7085106382978723,
+     "seconds": 223.45203860000038,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "bert-base-multilingual-cased",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.69468, 0.70532, 0.70851]"
+    },
+    {
+     "id": 4,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7659574468085106,
+     "seconds": 448.14784019999934,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 0.5,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 2; validation score per epoch [0.62234, 0.76596, 0.76383, 0.75957, 0.76383]; stopped early: no validation improvement for several epochs"
+    },
+    {
+     "id": 5,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7670212765957447,
+     "seconds": 204.32607330000246,
+     "feature_code": false,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.6734, 0.76277, 0.76702]"
+    },
+    {
+     "id": 6,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7553191489361702,
+     "seconds": 202.17825939999966,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.59894, 0.73511, 0.75532]"
+    },
+    {
+     "id": 7,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.776595744680851,
+     "seconds": 209.35629119999794,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.69894, 0.77553, 0.7766]"
+    },
+    {
+     "id": 8,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7425531914893617,
+     "seconds": 225.2450518000005,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 1
+     },
+     "notes": "best epoch 4; validation score per epoch [0.50319, 0.52766, 0.71383, 0.74255]"
+    },
+    {
+     "id": 9,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7606382978723404,
+     "seconds": 330.63280320000194,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 5,
+      "learning_rate": 5e-06,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 5; validation score per epoch [0.5766, 0.71596, 0.75106, 0.75957, 0.76064]"
+    },
+    {
+     "id": 10,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.5,
+     "seconds": 199.91126219999933,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 2; validation score per epoch [0.49468, 0.5, 0.49468]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early"
+    },
+    {
+     "id": 11,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7606382978723404,
+     "seconds": 260.6065697000013,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 2; validation score per epoch [0.61489, 0.76064, 0.74787]"
+    },
+    {
+     "id": 12,
+     "algorithm": "transformer_finetune",
+     "seed": 42,
+     "status": "success",
+     "acc": 0.7627659574468085,
+     "seconds": 203.02755029999753,
+     "feature_code": true,
+     "search": false,
+     "params": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+     },
+     "notes": "best epoch 3; validation score per epoch [0.64681, 0.75957, 0.76277]"
+    }
+   ],
+   "selected": 7,
+   "selected_algorithm": "transformer_finetune",
+   "val": 0.776595744680851,
+   "test": 0.7521658415841584,
+   "cost": 8.563271807904,
+   "calls": 25,
+   "in_tokens": 346834,
+   "out_tokens": 206219,
+   "minutes": 136.1,
+   "empty": 0,
+   "unresolved": 0,
+   "fallback": 0,
+   "rejected": 1,
+   "se_test": 0.0075945441174669155
+  }
+ ],
+ "replays": {
+  "20261120-133747-fad6e9": 4.695510537696,
+  "20261120-162431-2d66e1": 4.639172464608,
+  "20261121-040155-4a4bb7": 4.492109871744
+ },
+ "val_rows": {
+  "coupon": 2030,
+  "headlines": 940
+ },
+ "test_rows": {
+  "coupon": 2537,
+  "headlines": 3232
+ }
+}
