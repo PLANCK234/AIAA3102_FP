@@ -1,0 +1,2505 @@
+{
+  "run_id": "20261129-161425-random1-headlines-0dbe71",
+  "mode": "development",
+  "planner": "rules",
+  "elapsed_minutes": 40.4,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 6,
+        "learning_rate": 6.084939315909748e-05,
+        "batch_size": 57,
+        "max_length": 437,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.1092773013187091,
+        "freeze_encoder_epochs": 2
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7680851063829788,
+        "f1_macro": 0.7678486461991616,
+        "balanced_accuracy": 0.7677587089351796
+      },
+      "runtime_seconds": 215.0,
+      "notes": "best epoch 6; validation score per epoch [0.5766, 0.58191, 0.73617, 0.75426, 0.76064, 0.76809]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6957098580371787,
+              "mean_gradient_norm_before_clip": 0.893887948499967,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                5.894479604194685e-06,
+                5.3940567099139236e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 469,
+                "1": 471
+              },
+              "validation_mean_confidence": 0.5002999901771545,
+              "validation_score": 0.5765957446808511
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6944405781929787,
+              "mean_gradient_norm_before_clip": 0.7745774684295262,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                4.715583683355748e-06,
+                4.315245367931139e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 494,
+                "1": 446
+              },
+              "validation_mean_confidence": 0.5005810260772705,
+              "validation_score": 0.5819148936170213
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6871931544270462,
+              "mean_gradient_norm_before_clip": 1.7877905878824056,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.5366877625168106e-06,
+                3.236434025948354e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.5718398094177246,
+              "validation_score": 0.7361702127659574
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.580659327090842,
+              "mean_gradient_norm_before_clip": 9.280668053247524,
+              "skipped_overflow_steps": 3,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.357791841677874e-06,
+                2.1576226839655697e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 454,
+                "1": 486
+              },
+              "validation_mean_confidence": 0.7251193523406982,
+              "validation_score": 0.7542553191489362
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.5213647420963399,
+              "mean_gradient_norm_before_clip": 10.911629915237427,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.178895920838937e-06,
+                1.0788113419827848e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 454,
+                "1": 486
+              },
+              "validation_mean_confidence": 0.767279326915741,
+              "validation_score": 0.7606382978723404
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.4946930938015615,
+              "mean_gradient_norm_before_clip": 11.549162804263911,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.7792567014694214,
+              "validation_score": 0.7680851063829788
+            }
+          ],
+          "encoder_lr_scale": 0.1092773013187091,
+          "freeze_encoder_epochs": 2,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.7895,
+          "validation_accuracy": 0.7681,
+          "generalization_gap": 0.0214
+        },
+        "recall_per_class": {
+          "0": 0.7538,
+          "1": 0.7817
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              346,
+              113
+            ],
+            [
+              105,
+              376
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8049,
+          "mean_when_wrong": 0.6942
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.97
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.962
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.954
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.952
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.951
+          },
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 4,
+        "learning_rate": 3.0474723600393488e-05,
+        "batch_size": 33,
+        "max_length": 77,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.021548374677980795,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.526595744680851,
+        "f1_macro": 0.48899001313257795,
+        "balanced_accuracy": 0.5205318440612559
+      },
+      "runtime_seconds": 66.1,
+      "notes": "best epoch 1; validation score per epoch [0.5266, 0.50957, 0.51064]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6947363234186672,
+              "mean_gradient_norm_before_clip": 1.3289682713765947,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                5.2368212693669e-07,
+                2.4302627681326452e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 226,
+                "1": 714
+              },
+              "validation_mean_confidence": 0.5061200261116028,
+              "validation_score": 0.526595744680851
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6945816222881211,
+              "mean_gradient_norm_before_clip": 1.4138559625735359,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.491214179577933e-07,
+                1.6201751787550967e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 346,
+                "1": 594
+              },
+              "validation_mean_confidence": 0.50661700963974,
+              "validation_score": 0.5095744680851064
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6938352846995907,
+              "mean_gradient_norm_before_clip": 1.4585224255209877,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.7456070897889665e-07,
+                8.100875893775484e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 313,
+                "1": 627
+              },
+              "validation_mean_confidence": 0.5085585117340088,
+              "validation_score": 0.5106382978723404
+            }
+          ],
+          "encoder_lr_scale": 0.021548374677980795,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": false,
+          "collapsed": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.4985,
+          "validation_accuracy": 0.5266,
+          "generalization_gap": -0.0281
+        },
+        "recall_per_class": {
+          "0": 0.2614,
+          "1": 0.7796
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              120,
+              339
+            ],
+            [
+              106,
+              375
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5059,
+          "mean_when_wrong": 0.5063
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Talking Toys With Cool Accents Tell Us How To Save A Human Baby. It's Important.",
+            "headline_B": "41 Seconds Is All You Need To Learn How To Keep A Choking Baby From Dying",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.519
+          },
+          {
+            "headline_A": "They've Accomplished So Much In Their Teens, Imagining What They'll Do As Adults Is Hella Exciting",
+            "headline_B": "These Teens Don't Need Super Powers Or Capes. They're Kicking Butt With Their Imaginations.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.516
+          },
+          {
+            "headline_A": "A Pan, A Handful Of Beans, And A Fire. No Machines. No Baristas.",
+            "headline_B": "These People Are Hard-Core. They Drink Theirs To Relax.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.516
+          },
+          {
+            "headline_A": "Your cell phone is literally a medical device that could save your child's life.",
+            "headline_B": "You can use your smartphone to determine if your child has a deadly form of cancer. Here's how.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.516
+          },
+          {
+            "headline_A": "How to explain to a boy who won't leave your daughter alone what consent means.",
+            "headline_B": "A mom teaches a boy who won't leave her daughter alone a valuable lesson.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.516
+          },
+          {
+            "headline_A": "There Are So Many Ways To Die. The Top 3 Are Very Different Depending On Where In The World You Live.",
+            "headline_B": "What Are The Top 3 Ways To Die In Your Part Of The World?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.515
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.4798,
+          "validation_accuracy_of_average": 0.7691
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 3.836443628766534e-05,
+        "batch_size": 56,
+        "max_length": 507,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.013280522115881216,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5287234042553192,
+        "f1_macro": 0.42889744373936267,
+        "balanced_accuracy": 0.5192228427522545
+      },
+      "runtime_seconds": 85.7,
+      "notes": "best epoch 2; validation score per epoch [0.51489, 0.52872, 0.51383]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6941177642082625,
+              "mean_gradient_norm_before_clip": 0.8077830802274231,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                3.6064352466825013e-07,
+                2.7155824260627722e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 251,
+                "1": 689
+              },
+              "validation_mean_confidence": 0.505206286907196,
+              "validation_score": 0.5148936170212766
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6949357562877373,
+              "mean_gradient_norm_before_clip": 1.218713890386108,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.8032176233412507e-07,
+                1.3577912130313861e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 88,
+                "1": 852
+              },
+              "validation_mean_confidence": 0.5076040625572205,
+              "validation_score": 0.5287234042553192
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6926866687144045,
+              "mean_gradient_norm_before_clip": 1.1988216546557893,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 254,
+                "1": 686
+              },
+              "validation_mean_confidence": 0.5061054825782776,
+              "validation_score": 0.5138297872340426
+            }
+          ],
+          "encoder_lr_scale": 0.013280522115881216,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": false,
+          "collapsed": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.4935,
+          "validation_accuracy": 0.5287,
+          "generalization_gap": -0.0352
+        },
+        "recall_per_class": {
+          "0": 0.1133,
+          "1": 0.9252
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              52,
+              407
+            ],
+            [
+              36,
+              445
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5074,
+          "mean_when_wrong": 0.5078
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "8 confessions from top-notch students that made me rethink money — and merit.",
+            "headline_B": "8 student confessions that make me think differently about money — and merit.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.52
+          },
+          {
+            "headline_A": "Dear Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "headline_B": "To The Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.52
+          },
+          {
+            "headline_A": "A Pan, A Handful Of Beans, And A Fire. No Machines. No Baristas.",
+            "headline_B": "These People Are Hard-Core. They Drink Theirs To Relax.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.52
+          },
+          {
+            "headline_A": "They traded in a cigarette for 11 glorious minutes of bubble wrap popping fun.",
+            "headline_B": "Quitting smoking is hard, but this bubble wrap-filled video gives you a major incentive to stop.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.519
+          },
+          {
+            "headline_A": "Do You Ever Waste Too Much Time Online? Waste Some Of It Learning How To Keep That Up.",
+            "headline_B": "Think About The Internet In A Slightly Different Way, And Wow. This Stuff's Important.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.519
+          },
+          {
+            "headline_A": "This is a really good explanation of how the earth can give and take your breath",
+            "headline_B": "A time lapse video that allows you to breathe with the tide. Its wonderful.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.519
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.4777,
+          "validation_accuracy_of_average": 0.7702
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 6,
+        "learning_rate": 9.975692635993533e-05,
+        "batch_size": 15,
+        "max_length": 118,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.019720673661582387,
+        "freeze_encoder_epochs": 5
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6085106382978723,
+        "f1_macro": 0.6084822802919179,
+        "balanced_accuracy": 0.6086448439389616
+      },
+      "runtime_seconds": 219.3,
+      "notes": "best epoch 6; validation score per epoch [0.57128, 0.54043, 0.54681, 0.57766, 0.59787, 0.60851]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6980325888760218,
+              "mean_gradient_norm_before_clip": 1.9621171949678644,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.7438918047574127e-06,
+                8.842962642572743e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 500,
+                "1": 440
+              },
+              "validation_mean_confidence": 0.500296413898468,
+              "validation_score": 0.5712765957446808
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6978826823004498,
+              "mean_gradient_norm_before_clip": 1.7816053827244378,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.39511344380593e-06,
+                7.074370114058194e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 485,
+                "1": 455
+              },
+              "validation_mean_confidence": 0.5002765655517578,
+              "validation_score": 0.5404255319148936
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.696641000839274,
+              "mean_gradient_norm_before_clip": 1.6460053245011168,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.0463350828544475e-06,
+                5.305777585543646e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 471,
+                "1": 469
+              },
+              "validation_mean_confidence": 0.5002760291099548,
+              "validation_score": 0.5468085106382978
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.695322457443819,
+              "mean_gradient_norm_before_clip": 1.584882511679073,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                6.97556721902965e-07,
+                3.537185057029097e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 476,
+                "1": 464
+              },
+              "validation_mean_confidence": 0.5003129243850708,
+              "validation_score": 0.5776595744680851
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.6943228570808346,
+              "mean_gradient_norm_before_clip": 1.582269915566522,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": true,
+              "learning_rates": [
+                3.487783609514825e-07,
+                1.7685925285145484e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 465,
+                "1": 475
+              },
+              "validation_mean_confidence": 0.500321626663208,
+              "validation_score": 0.597872340425532
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.694289698620587,
+              "mean_gradient_norm_before_clip": 2.0947765732199195,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 473,
+                "1": 467
+              },
+              "validation_mean_confidence": 0.5003882646560669,
+              "validation_score": 0.6085106382978723
+            }
+          ],
+          "encoder_lr_scale": 0.019720673661582387,
+          "freeze_encoder_epochs": 5,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.5975,
+          "validation_accuracy": 0.6085,
+          "generalization_gap": -0.011
+        },
+        "recall_per_class": {
+          "0": 0.6144,
+          "1": 0.6029
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              282,
+              177
+            ],
+            [
+              191,
+              290
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5004,
+          "mean_when_wrong": 0.5003
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Dad's Epic Response To Daughter's Halloween Costume Idea",
+            "headline_B": "Dad's Perfect Response To Daughter's Halloween Costume Idea. The Force Is Strong With This One.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.502
+          },
+          {
+            "headline_A": "In 60 Seconds, He Can Teach You How To Win Every Argument You're Ever In",
+            "headline_B": "A Shirtless Wise Man Came To Me In A Dream To Tell Me How To Win Arguments. Wait — It Was A Video.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.502
+          },
+          {
+            "headline_A": "WTF Happened In Boston The Day After The Bombings? A Handy Guide To The Arrest Clusterf$&k.",
+            "headline_B": "How The Boston Bomber Was Identified, Arrested, Got A Tan And Disappeared In Just A Few Hours\n",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.502
+          },
+          {
+            "headline_A": "Now Here’s A President Who Gets Kids",
+            "headline_B": "What’s This Kid Going To Do When He Grows Up? He’s Already President.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.501
+          },
+          {
+            "headline_A": "This Actress Just Launched The Most Important NSFW Website I've Seen.",
+            "headline_B": "This Actress Just Launched The Most Important NSFW Website I've Seen",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.501
+          },
+          {
+            "headline_A": "10 Important Things To Know When Teaching Kids About Sex",
+            "headline_B": "Most Parents Suck At Talking To Their Kids About Sex. This Video Can Help.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.501
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.3404,
+          "validation_accuracy_of_average": 0.7681
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 9.881105033031251e-05,
+        "batch_size": 30,
+        "max_length": 80,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.12751540973358255,
+        "freeze_encoder_epochs": 4
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5521276595744681,
+        "f1_macro": 0.494656568481352,
+        "balanced_accuracy": 0.5445332210038093
+      },
+      "runtime_seconds": 109.4,
+      "notes": "best epoch 5; validation score per epoch [0.52447, 0.5117, 0.54468, 0.54468, 0.55213]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6952802541456715,
+              "mean_gradient_norm_before_clip": 1.170992381305901,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.0722522410549613e-05,
+                8.40880520476085e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 38,
+                "1": 902
+              },
+              "validation_mean_confidence": 0.5141236782073975,
+              "validation_score": 0.524468085106383
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6948852919265601,
+              "mean_gradient_norm_before_clip": 1.0705454629250812,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                8.04189180791221e-06,
+                6.306603903570637e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 0,
+                "1": 940
+              },
+              "validation_mean_confidence": 0.5393244028091431,
+              "validation_score": 0.5117021276595745
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6938770271011065,
+              "mean_gradient_norm_before_clip": 1.0380202579154005,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                5.361261205274807e-06,
+                4.204402602380425e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 161,
+                "1": 779
+              },
+              "validation_mean_confidence": 0.5107129812240601,
+              "validation_score": 0.5446808510638298
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6927794661597737,
+              "mean_gradient_norm_before_clip": 1.0516197011143722,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                2.6806306026374034e-06,
+                2.1022013011902126e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 159,
+                "1": 781
+              },
+              "validation_mean_confidence": 0.512589693069458,
+              "validation_score": 0.5446808510638298
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.6919085279155561,
+              "mean_gradient_norm_before_clip": 2.2844214905863223,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 164,
+                "1": 776
+              },
+              "validation_mean_confidence": 0.5151270627975464,
+              "validation_score": 0.5521276595744681
+            }
+          ],
+          "encoder_lr_scale": 0.12751540973358255,
+          "freeze_encoder_epochs": 4,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.5325,
+          "validation_accuracy": 0.5521,
+          "generalization_gap": -0.0196
+        },
+        "recall_per_class": {
+          "0": 0.22,
+          "1": 0.869
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              101,
+              358
+            ],
+            [
+              63,
+              418
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5148,
+          "mean_when_wrong": 0.5156
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "A Pan, A Handful Of Beans, And A Fire. No Machines. No Baristas.",
+            "headline_B": "These People Are Hard-Core. They Drink Theirs To Relax.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.55
+          },
+          {
+            "headline_A": "Sometimes the more power people use, the less power companies make. It can be a great thing.",
+            "headline_B": "For power companies, it can be cheaper to pay customers to use less power than to sell it to them.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.55
+          },
+          {
+            "headline_A": "Dear Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "headline_B": "To The Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.548
+          },
+          {
+            "headline_A": "Do You Ever Waste Too Much Time Online? Waste Some Of It Learning How To Keep That Up.",
+            "headline_B": "Think About The Internet In A Slightly Different Way, And Wow. This Stuff's Important.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.548
+          },
+          {
+            "headline_A": "We all need help during tough times. Here are 10 things that might help.",
+            "headline_B": "10 things worth trying the next time you feel like throwing in the towel.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.547
+          },
+          {
+            "headline_A": "This is a really good explanation of how the earth can give and take your breath",
+            "headline_B": "A time lapse video that allows you to breathe with the tide. Its wonderful.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.544
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.4713,
+          "validation_accuracy_of_average": 0.7713
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 7,
+        "learning_rate": 8.052544664513694e-05,
+        "batch_size": 18,
+        "max_length": 508,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.1725138282872595,
+        "freeze_encoder_epochs": 2
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7095744680851064,
+        "f1_macro": 0.7087831465991223,
+        "balanced_accuracy": 0.7087426793309146
+      },
+      "runtime_seconds": 333.2,
+      "notes": "best epoch 5; validation score per epoch [0.48404, 0.50957, 0.59149, 0.68936, 0.70957, 0.70638, 0.68723]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6950393759648551,
+              "mean_gradient_norm_before_clip": 1.5480070843067004,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.2667085369972057e-05,
+                7.342649279615776e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 638,
+                "1": 302
+              },
+              "validation_mean_confidence": 0.5057450532913208,
+              "validation_score": 0.48404255319148937
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6947404504856307,
+              "mean_gradient_norm_before_clip": 1.5093598576077134,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.0555904474976713e-05,
+                6.118874399679813e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 2,
+                "1": 938
+              },
+              "validation_mean_confidence": 0.5154121518135071,
+              "validation_score": 0.5095744680851064
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6925150668487507,
+              "mean_gradient_norm_before_clip": 2.57716780163978,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                8.44472357998137e-06,
+                4.895099519743851e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 573,
+                "1": 367
+              },
+              "validation_mean_confidence": 0.6006101965904236,
+              "validation_score": 0.5914893617021276
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6267585023715257,
+              "mean_gradient_norm_before_clip": 7.0763440746249575,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                6.333542684986028e-06,
+                3.671324639807888e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 385,
+                "1": 555
+              },
+              "validation_mean_confidence": 0.7100563049316406,
+              "validation_score": 0.6893617021276596
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.5174643523024445,
+              "mean_gradient_norm_before_clip": 11.510964485473963,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                4.222361789990685e-06,
+                2.4475497598719253e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 432,
+                "1": 508
+              },
+              "validation_mean_confidence": 0.7733638882637024,
+              "validation_score": 0.7095744680851064
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.4269303060262954,
+              "mean_gradient_norm_before_clip": 15.299479824860546,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.1111808949953426e-06,
+                1.2237748799359627e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 403,
+                "1": 537
+              },
+              "validation_mean_confidence": 0.8361837863922119,
+              "validation_score": 0.7063829787234043
+            },
+            {
+              "epoch": 7,
+              "training_loss": 0.3577128092212758,
+              "mean_gradient_norm_before_clip": 17.406391451369117,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 443,
+                "1": 497
+              },
+              "validation_mean_confidence": 0.857609212398529,
+              "validation_score": 0.6872340425531915
+            }
+          ],
+          "encoder_lr_scale": 0.1725138282872595,
+          "freeze_encoder_epochs": 2,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.842,
+          "validation_accuracy": 0.7096,
+          "generalization_gap": 0.1324
+        },
+        "recall_per_class": {
+          "0": 0.6732,
+          "1": 0.7443
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              309,
+              150
+            ],
+            [
+              123,
+              358
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7904,
+          "mean_when_wrong": 0.7318
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.937
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.93
+          },
+          {
+            "headline_A": "Three people named Jenny, Victor, and Julie took a chance on a better life. They got the opposite.",
+            "headline_B": "Modern day human slavery takes many forms. Here are three of them.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.923
+          },
+          {
+            "headline_A": "It was so bad, she couldn't take her child outside. But her latest project could change all of that.",
+            "headline_B": "The must-see video that's burning up the Internet in China right now might help millions breathe easier",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.921
+          },
+          {
+            "headline_A": "Have You Heard This School Announcement Before? Because Your Kids Are Getting Used To It Now.",
+            "headline_B": "A School Announcement Blares. The Kids Know Exactly What To Do. They're Used To It Now.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.921
+          },
+          {
+            "headline_A": "They've Accomplished So Much In Their Teens, Imagining What They'll Do As Adults Is Hella Exciting",
+            "headline_B": "These Teens Don't Need Super Powers Or Capes. They're Kicking Butt With Their Imaginations.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.919
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.2479,
+          "validation_accuracy_of_average": 0.7585
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 4,
+        "learning_rate": 6.669423923019209e-05,
+        "batch_size": 59,
+        "max_length": 318,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.21786388473521737,
+        "freeze_encoder_epochs": 3
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6340425531914894,
+        "f1_macro": 0.6340425531914894,
+        "balanced_accuracy": 0.634390046154752
+      },
+      "runtime_seconds": 139.1,
+      "notes": "best epoch 4; validation score per epoch [0.55957, 0.5734, 0.59574, 0.63404]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6953692065241998,
+              "mean_gradient_norm_before_clip": 0.8705210403559056,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.1585867178826152e-05,
+                5.317938396676957e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 475,
+                "1": 465
+              },
+              "validation_mean_confidence": 0.5003632307052612,
+              "validation_score": 0.5595744680851064
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6944616733042824,
+              "mean_gradient_norm_before_clip": 0.773786926523168,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                7.723911452550768e-06,
+                3.545292264451305e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 492,
+                "1": 448
+              },
+              "validation_mean_confidence": 0.5006178021430969,
+              "validation_score": 0.573404255319149
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6943358937461266,
+              "mean_gradient_norm_before_clip": 0.7474603835783952,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                3.861955726275384e-06,
+                1.7726461322256524e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 491,
+                "1": 449
+              },
+              "validation_mean_confidence": 0.5007928013801575,
+              "validation_score": 0.5957446808510638
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6937185693341499,
+              "mean_gradient_norm_before_clip": 1.174084768176503,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 481,
+                "1": 459
+              },
+              "validation_mean_confidence": 0.5019761323928833,
+              "validation_score": 0.6340425531914894
+            }
+          ],
+          "encoder_lr_scale": 0.21786388473521737,
+          "freeze_encoder_epochs": 3,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.6245,
+          "validation_accuracy": 0.634,
+          "generalization_gap": -0.0095
+        },
+        "recall_per_class": {
+          "0": 0.6492,
+          "1": 0.6195
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              298,
+              161
+            ],
+            [
+              183,
+              298
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5022,
+          "mean_when_wrong": 0.5015
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "She dreams of leaving this place, but her dreams always bring her right back.",
+            "headline_B": "A woman explains how she works in Cuba without the Castros",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.507
+          },
+          {
+            "headline_A": "His Life Is Like A Recurring Nightmare. Every Day, He Wakes Up In The Same Place.",
+            "headline_B": "I Can't Even Imagine How Awful It Must Feel To Experience A Real Life Nightmare, Day After Day",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "It's the side of extreme weight-loss rarely seen, but that's why it's needed",
+            "headline_B": "He's showing the other side of weight-loss. And he's terrified.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "This Supreme Court Justice Officiated A Wedding In 2013. She Explains Why It Was A Big Deal To Her.",
+            "headline_B": "When It Comes To Gay Marriage, Ruth Bader Ginsburg Doesn't Just Talk The Talk",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "This Little Red Book Might *Look* Adorable. But Don't Let It Fool You.",
+            "headline_B": "If Someone Is Arguing, 'Well, According To The Dictionary...', Show Them This",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "It’s A Classic Love Story, Except There Was No Blushing Bride And They Never Made It Down The Aisle",
+            "headline_B": "Meet Bill. He Died 7 Weeks Before He’d Have Been Legally Allowed To Marry The Love Of His Life.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.506
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.2872,
+          "validation_accuracy_of_average": 0.767
+        }
+      }
+    },
+    {
+      "id": 8,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 6,
+        "learning_rate": 8.016194965957332e-05,
+        "batch_size": 41,
+        "max_length": 284,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.17882625939114805,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7670212765957447,
+        "f1_macro": 0.7668563662617854,
+        "balanced_accuracy": 0.7668188550541492
+      },
+      "runtime_seconds": 281.9,
+      "notes": "best epoch 3; validation score per epoch [0.61383, 0.75745, 0.76702, 0.7617, 0.75957, 0.75532]; stopped early: no validation improvement for several epochs",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6959475373851293,
+              "mean_gradient_norm_before_clip": 1.047942863938249,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.2703938619835491e-05,
+                7.104067748824332e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 502,
+                "1": 438
+              },
+              "validation_mean_confidence": 0.5004968643188477,
+              "validation_score": 0.6138297872340426
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6289902207198279,
+              "mean_gradient_norm_before_clip": 6.068761550075379,
+              "skipped_overflow_steps": 3,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.016315089586839e-05,
+                5.6832541990594644e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 445,
+                "1": 495
+              },
+              "validation_mean_confidence": 0.7632081508636475,
+              "validation_score": 0.7574468085106383
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.4646112072488986,
+              "mean_gradient_norm_before_clip": 11.154542356655922,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.6223631719012934e-06,
+                4.262440649294598e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 456,
+                "1": 484
+              },
+              "validation_mean_confidence": 0.8209836483001709,
+              "validation_score": 0.7670212765957447
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.3385046352840464,
+              "mean_gradient_norm_before_clip": 13.9423667204262,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                5.081575447934195e-06,
+                2.8416270995297322e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 439,
+                "1": 501
+              },
+              "validation_mean_confidence": 0.8545821905136108,
+              "validation_score": 0.7617021276595745
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.2566373344708704,
+              "mean_gradient_norm_before_clip": 16.286716747283936,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.5407877239670977e-06,
+                1.4208135497648661e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.8837049007415771,
+              "validation_score": 0.7595744680851064
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.2021414760298019,
+              "mean_gradient_norm_before_clip": 17.040412261750962,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 455,
+                "1": 485
+              },
+              "validation_mean_confidence": 0.8999943137168884,
+              "validation_score": 0.7553191489361702
+            }
+          ],
+          "encoder_lr_scale": 0.17882625939114805,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": true,
+          "stopped_without_improvement": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8835,
+          "validation_accuracy": 0.767,
+          "generalization_gap": 0.1165
+        },
+        "recall_per_class": {
+          "0": 0.7582,
+          "1": 0.7755
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              348,
+              111
+            ],
+            [
+              108,
+              373
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8457,
+          "mean_when_wrong": 0.7395
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.988
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.979
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.977
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.976
+          },
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.975
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0883,
+          "validation_accuracy_of_average": 0.7755
+        }
+      }
+    },
+    {
+      "id": 9,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 8,
+        "learning_rate": 7.312861677776976e-05,
+        "batch_size": 29,
+        "max_length": 27,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.03221730957630323,
+        "freeze_encoder_epochs": 2
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6276595744680851,
+        "f1_macro": 0.6276174306734579,
+        "balanced_accuracy": 0.6282526870762165
+      },
+      "runtime_seconds": 235.0,
+      "notes": "best epoch 8; validation score per epoch [0.48191, 0.48511, 0.55426, 0.55532, 0.57766, 0.59681, 0.61915, 0.62766]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6938272321989645,
+              "mean_gradient_norm_before_clip": 1.1397881935697816,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                2.192319887356668e-06,
+                6.8047888423594e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 864,
+                "1": 76
+              },
+              "validation_mean_confidence": 0.51514732837677,
+              "validation_score": 0.4819148936170213
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6956426700387083,
+              "mean_gradient_norm_before_clip": 1.1004564876340408,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                1.8791313320200013e-06,
+                5.832676150593771e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 431,
+                "1": 509
+              },
+              "validation_mean_confidence": 0.5055464506149292,
+              "validation_score": 0.4851063829787234
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6941205288197474,
+              "mean_gradient_norm_before_clip": 1.4927367734161403,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.5659427766833344e-06,
+                4.8605634588281425e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 172,
+                "1": 768
+              },
+              "validation_mean_confidence": 0.5066157579421997,
+              "validation_score": 0.5542553191489362
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6914142463066796,
+              "mean_gradient_norm_before_clip": 1.6397833921768108,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.2527542213466677e-06,
+                3.8884507670625145e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 359,
+                "1": 581
+              },
+              "validation_mean_confidence": 0.5185752511024475,
+              "validation_score": 0.5553191489361702
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.6811925876486691,
+              "mean_gradient_norm_before_clip": 3.1375090079025107,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                9.395656660100006e-07,
+                2.9163380752968856e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 566,
+                "1": 374
+              },
+              "validation_mean_confidence": 0.5718919038772583,
+              "validation_score": 0.5776595744680851
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.6602464422391504,
+              "mean_gradient_norm_before_clip": 5.577483523598116,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                6.263771106733338e-07,
+                1.9442253835312573e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 430,
+                "1": 510
+              },
+              "validation_mean_confidence": 0.6027673482894897,
+              "validation_score": 0.5968085106382979
+            },
+            {
+              "epoch": 7,
+              "training_loss": 0.6498139260361215,
+              "mean_gradient_norm_before_clip": 6.376715510041564,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.131885553366669e-07,
+                9.721126917656286e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 547,
+                "1": 393
+              },
+              "validation_mean_confidence": 0.6261427402496338,
+              "validation_score": 0.6191489361702127
+            },
+            {
+              "epoch": 8,
+              "training_loss": 0.6386888408040501,
+              "mean_gradient_norm_before_clip": 7.061771630410118,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 491,
+                "1": 449
+              },
+              "validation_mean_confidence": 0.6369462609291077,
+              "validation_score": 0.6276595744680851
+            }
+          ],
+          "encoder_lr_scale": 0.03221730957630323,
+          "freeze_encoder_epochs": 2,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.663,
+          "validation_accuracy": 0.6277,
+          "generalization_gap": 0.0353
+        },
+        "recall_per_class": {
+          "0": 0.6536,
+          "1": 0.6029
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              300,
+              159
+            ],
+            [
+              191,
+              290
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6455,
+          "mean_when_wrong": 0.6225
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "In the middle of a drought, they found water in the desert. So why'd they send it away?",
+            "headline_B": "How Nestlé is using a Native American tribe's land to get away with draining California dry.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.892
+          },
+          {
+            "headline_A": "I Thought Knowing The Difference Between A Taser And A Gun Was Basic Cop Stuff",
+            "headline_B": "Do The Cops Really Wonder Why We Say ‘Fuck The Police’?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.867
+          },
+          {
+            "headline_A": "I Wish More Celebrities Were This Open And Honest About Feminism",
+            "headline_B": "Think This Actress Is Just Another Pretty Face? HAH! So Wrong.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.861
+          },
+          {
+            "headline_A": "Gold is going places it's never gone before.",
+            "headline_B": "Delivering drugs, cleaning air and water, and fighting cancer: gold is getting even more magical.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.852
+          },
+          {
+            "headline_A": "If a hospital said to bring your own water, how would you react? Doris was thankful.",
+            "headline_B": "What does childbirth look like? For Doris, it was far from clean. It was a bacterial nightmare.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.852
+          },
+          {
+            "headline_A": "They're here. They cheer. They're scientists.",
+            "headline_B": "Short-shorts and high kicks meet super advanced science degrees. Surprised? You shouldn't be.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.84
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.3745,
+          "validation_accuracy_of_average": 0.7447
+        }
+      }
+    },
+    {
+      "id": 10,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 6,
+        "learning_rate": 8.213093042736147e-05,
+        "batch_size": 18,
+        "max_length": 402,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.03307570365322314,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7138297872340426,
+        "f1_macro": 0.7134324975208953,
+        "balanced_accuracy": 0.7133490957020369
+      },
+      "runtime_seconds": 312.9,
+      "notes": "best epoch 5; validation score per epoch [0.53191, 0.6, 0.6117, 0.68298, 0.71383, 0.7117]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6979337434799696,
+              "mean_gradient_norm_before_clip": 2.0440476118291317,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.408149121474568e-06,
+                7.280719245529643e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.5001937747001648,
+              "validation_score": 0.5319148936170213
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.695796502424915,
+              "mean_gradient_norm_before_clip": 1.7458134430459622,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.9265192971796545e-06,
+                5.824575396423714e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 447,
+                "1": 493
+              },
+              "validation_mean_confidence": 0.5003440976142883,
+              "validation_score": 0.6
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6939344947890422,
+              "mean_gradient_norm_before_clip": 1.707404624925016,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.444889472884741e-06,
+                4.368431547317786e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 450,
+                "1": 490
+              },
+              "validation_mean_confidence": 0.5105201005935669,
+              "validation_score": 0.6117021276595744
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6787924447729995,
+              "mean_gradient_norm_before_clip": 3.729150092174642,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                9.632596485898273e-07,
+                2.912287698211857e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 447,
+                "1": 493
+              },
+              "validation_mean_confidence": 0.5617798566818237,
+              "validation_score": 0.6829787234042554
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.6507304002866445,
+              "mean_gradient_norm_before_clip": 8.650178265675029,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                4.816298242949136e-07,
+                1.4561438491059286e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 446,
+                "1": 494
+              },
+              "validation_mean_confidence": 0.592993438243866,
+              "validation_score": 0.7138297872340426
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.6375474371029489,
+              "mean_gradient_norm_before_clip": 11.046868606869086,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 444,
+                "1": 496
+              },
+              "validation_mean_confidence": 0.6062425971031189,
+              "validation_score": 0.7117021276595744
+            }
+          ],
+          "encoder_lr_scale": 0.03307570365322314,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.689,
+          "validation_accuracy": 0.7138,
+          "generalization_gap": -0.0248
+        },
+        "recall_per_class": {
+          "0": 0.6928,
+          "1": 0.7339
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              318,
+              141
+            ],
+            [
+              128,
+              353
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6049,
+          "mean_when_wrong": 0.5634
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.758
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.717
+          },
+          {
+            "headline_A": "She Laid Down In Front Of A Train And Lived",
+            "headline_B": "What Happens If You Try To Kill Yourself And Survive?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.716
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.708
+          },
+          {
+            "headline_A": "This Guy Wants Everyone To Pain Their Thumbnails Red So They'll Stop Texting While Driving",
+            "headline_B": "Who Knew A Bottle Of Red Nail Polish Might Be Responsible For Saving Lives?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.707
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.702
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1989,
+          "validation_accuracy_of_average": 0.766
+        }
+      }
+    },
+    {
+      "id": 11,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 6,
+        "learning_rate": 8.933332134324015e-05,
+        "batch_size": 64,
+        "max_length": 250,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 0.09316493993754542,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6648936170212766,
+        "f1_macro": 0.6648902037254794,
+        "balanced_accuracy": 0.6651832828303417
+      },
+      "runtime_seconds": 188.7,
+      "notes": "best epoch 6; validation score per epoch [0.49043, 0.57234, 0.62553, 0.65213, 0.6617, 0.66489]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6944992244064111,
+              "mean_gradient_norm_before_clip": 0.8429777243962655,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                7.370268101208267e-06,
+                7.910988947289659e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 906,
+                "1": 34
+              },
+              "validation_mean_confidence": 0.5181211233139038,
+              "validation_score": 0.49042553191489363
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6927806443298399,
+              "mean_gradient_norm_before_clip": 1.0473484241045439,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                5.896214480966615e-06,
+                6.328791157831727e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 369,
+                "1": 571
+              },
+              "validation_mean_confidence": 0.5427162051200867,
+              "validation_score": 0.5723404255319149
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6590165676316386,
+              "mean_gradient_norm_before_clip": 3.3551895159941454,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                4.422160860724961e-06,
+                4.746593368373795e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 457,
+                "1": 483
+              },
+              "validation_mean_confidence": 0.6376757025718689,
+              "validation_score": 0.625531914893617
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.5947469453498004,
+              "mean_gradient_norm_before_clip": 5.5445534687775835,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.9481072404833075e-06,
+                3.1643955789158636e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 446,
+                "1": 494
+              },
+              "validation_mean_confidence": 0.7022993564605713,
+              "validation_score": 0.652127659574468
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.5493652897704842,
+              "mean_gradient_norm_before_clip": 7.178181351148165,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.4740536202416537e-06,
+                1.5821977894579318e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 479,
+                "1": 461
+              },
+              "validation_mean_confidence": 0.7449910044670105,
+              "validation_score": 0.6617021276595745
+            },
+            {
+              "epoch": 6,
+              "training_loss": 0.5191075640577191,
+              "mean_gradient_norm_before_clip": 7.842653204844548,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 478,
+                "1": 462
+              },
+              "validation_mean_confidence": 0.7541671991348267,
+              "validation_score": 0.6648936170212766
+            }
+          ],
+          "encoder_lr_scale": 0.09316493993754542,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.7815,
+          "validation_accuracy": 0.6649,
+          "generalization_gap": 0.1166
+        },
+        "recall_per_class": {
+          "0": 0.6776,
+          "1": 0.6528
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              311,
+              148
+            ],
+            [
+              167,
+              314
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7692,
+          "mean_when_wrong": 0.7243
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.929
+          },
+          {
+            "headline_A": "6 Signs That The US Hasn't Yet Shaken It's Lowdown, Dirty Past",
+            "headline_B": "The Economic Benefits Of White Privilege In 6 Basic Charts",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.928
+          },
+          {
+            "headline_A": "It was so bad, she couldn't take her child outside. But her latest project could change all of that.",
+            "headline_B": "The must-see video that's burning up the Internet in China right now might help millions breathe easier",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.928
+          },
+          {
+            "headline_A": "They Meet At The Tea Party's Birthplace. What They Talk About Just Might Start Another Revolution",
+            "headline_B": "An Economist I Can Understand!? A Politician Speaking The Truth!? Totally Worth It.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.928
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.92
+          },
+          {
+            "headline_A": "Three people named Jenny, Victor, and Julie took a chance on a better life. They got the opposite.",
+            "headline_B": "Modern day human slavery takes many forms. Here are three of them.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.917
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.2777,
+          "validation_accuracy_of_average": 0.7351
+        }
+      }
+    },
+    {
+      "id": 12,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 2,
+        "learning_rate": 8.419597385851822e-05,
+        "batch_size": 46,
+        "max_length": 361,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.012142301445413391,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5404255319148936,
+        "f1_macro": 0.5401736578207166,
+        "balanced_accuracy": 0.5401736578207166
+      },
+      "runtime_seconds": 136.8,
+      "notes": "best epoch 2; validation score per epoch [0.50638, 0.54043]",
+      "error": null,
+      "reason": "random search, seed 1",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6951005858422015,
+              "mean_gradient_norm_before_clip": 0.9973410606549388,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                5.435378131428261e-07,
+                4.4763986101509684e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 455,
+                "1": 485
+              },
+              "validation_mean_confidence": 0.5013998746871948,
+              "validation_score": 0.5063829787234042
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.694133696822054,
+              "mean_gradient_norm_before_clip": 1.2095359428437462,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 459,
+                "1": 481
+              },
+              "validation_mean_confidence": 0.5019329190254211,
+              "validation_score": 0.5404255319148936
+            }
+          ],
+          "encoder_lr_scale": 0.012142301445413391,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.5395,
+          "validation_accuracy": 0.5404,
+          "generalization_gap": -0.0009
+        },
+        "recall_per_class": {
+          "0": 0.5294,
+          "1": 0.5509
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              243,
+              216
+            ],
+            [
+              216,
+              265
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.502,
+          "mean_when_wrong": 0.5018
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "They traded in a cigarette for 11 glorious minutes of bubble wrap popping fun.",
+            "headline_B": "Quitting smoking is hard, but this bubble wrap-filled video gives you a major incentive to stop.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.508
+          },
+          {
+            "headline_A": "What Shouldn't I Do When I Approach Someone With Depression? Let These Drawings With A Dog Show You.",
+            "headline_B": "Let These Dog Drawings Show You What Should You Do When You Approach Someone With Depression",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.508
+          },
+          {
+            "headline_A": "Gold is going places it's never gone before.",
+            "headline_B": "Delivering drugs, cleaning air and water, and fighting cancer: gold is getting even more magical.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.508
+          },
+          {
+            "headline_A": "He Plays A Great Party Boy On TV. I Never Thought I'd Be In His Classroom.",
+            "headline_B": "The Star Of 'Entourage' Wants You To Believe Money Grows On Trees. He Makes A Good Case.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "It's the side of extreme weight-loss rarely seen, but that's why it's needed",
+            "headline_B": "He's showing the other side of weight-loss. And he's terrified.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.506
+          },
+          {
+            "headline_A": "He’d been arrested multiple times as a kid. At 18, he was interviewed by President Obama.",
+            "headline_B": "When Obama asks him about his dad, you can just tell that he knows exactly how he feels.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.506
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.4681,
+          "validation_accuracy_of_average": 0.7681
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 1,
+    "algorithm": "transformer_finetune",
+    "parameters": {
+      "model_name": "roberta-base",
+      "epochs": 6,
+      "learning_rate": 6.084939315909748e-05,
+      "batch_size": 57,
+      "max_length": 437,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 0.1092773013187091,
+      "freeze_encoder_epochs": 2
+    },
+    "validation_metrics": {
+      "accuracy": 0.7680851063829788,
+      "f1_macro": 0.7678486461991616,
+      "balanced_accuracy": 0.7677587089351796
+    },
+    "searched_parameters": null,
+    "rule": "highest validation accuracy (0.7681); one standard error on 940 validation rows = 0.0138"
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\ablations\\20261129-161425-random1-headlines-0dbe71\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7512376237623762,
+    "f1_macro": 0.7512280975860817,
+    "balanced_accuracy": 0.7513439743029432
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_rmb": "0",
+    "unresolved_calls": 0
+  },
+  "research_notes": []
+}

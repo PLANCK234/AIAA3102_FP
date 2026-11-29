@@ -617,9 +617,309 @@
   "statement": "public cifar: test accuracy (rule-based planner)",
   "evidence": "outputs/validation_runs"
  },
+ "c_pw_runs": {
+  "value": 11,
+  "shown": "11",
+  "statement": "coupon: completed runs compared pairwise",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_pairs": {
+  "value": 55,
+  "shown": "55",
+  "statement": "coupon: run pairs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_sig": {
+  "value": 10,
+  "shown": "10",
+  "statement": "coupon: pairs with p<0.05 (uncorrected)",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_bonf": {
+  "value": 1,
+  "shown": "1",
+  "statement": "coupon: pairs significant after Bonferroni",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_min": {
+  "value": 0.7627118644067796,
+  "shown": "0.7627",
+  "statement": "coupon: lowest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_max": {
+  "value": 0.7828143476547103,
+  "shown": "0.7828",
+  "statement": "coupon: highest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_sd": {
+  "value": 0.006629625990545218,
+  "shown": "0.0066",
+  "statement": "coupon: SD of test accuracy across runs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_pw_se": {
+  "value": 0.008307296803356587,
+  "shown": "0.0083",
+  "statement": "coupon: binomial SE of one test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_runs": {
+  "value": 8,
+  "shown": "8",
+  "statement": "headlines: completed runs compared pairwise",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_pairs": {
+  "value": 28,
+  "shown": "28",
+  "statement": "headlines: run pairs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_sig": {
+  "value": 10,
+  "shown": "10",
+  "statement": "headlines: pairs with p<0.05 (uncorrected)",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_bonf": {
+  "value": 7,
+  "shown": "7",
+  "statement": "headlines: pairs significant after Bonferroni",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_min": {
+  "value": 0.7128712871287128,
+  "shown": "0.7129",
+  "statement": "headlines: lowest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_max": {
+  "value": 0.7645420792079208,
+  "shown": "0.7645",
+  "statement": "headlines: highest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_sd": {
+  "value": 0.01548526282830917,
+  "shown": "0.0155",
+  "statement": "headlines: SD of test accuracy across runs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h_pw_se": {
+  "value": 0.0076178448036717805,
+  "shown": "0.0076",
+  "statement": "headlines: binomial SE of one test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_runs": {
+  "value": 9,
+  "shown": "9",
+  "statement": "coupon_v1plus: completed runs compared pairwise",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_pairs": {
+  "value": 36,
+  "shown": "36",
+  "statement": "coupon_v1plus: run pairs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_sig": {
+  "value": 6,
+  "shown": "6",
+  "statement": "coupon_v1plus: pairs with p<0.05 (uncorrected)",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_bonf": {
+  "value": 0,
+  "shown": "0",
+  "statement": "coupon_v1plus: pairs significant after Bonferroni",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_min": {
+  "value": 0.7627118644067796,
+  "shown": "0.7627",
+  "statement": "coupon_v1plus: lowest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_max": {
+  "value": 0.7828143476547103,
+  "shown": "0.7828",
+  "statement": "coupon_v1plus: highest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_sd": {
+  "value": 0.006595991537234649,
+  "shown": "0.0066",
+  "statement": "coupon_v1plus: SD of test accuracy across runs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c1_pw_se": {
+  "value": 0.00832440484307915,
+  "shown": "0.0083",
+  "statement": "coupon_v1plus: binomial SE of one test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_runs": {
+  "value": 7,
+  "shown": "7",
+  "statement": "headlines_v1plus: completed runs compared pairwise",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_pairs": {
+  "value": 21,
+  "shown": "21",
+  "statement": "headlines_v1plus: run pairs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_sig": {
+  "value": 3,
+  "shown": "3",
+  "statement": "headlines_v1plus: pairs with p<0.05 (uncorrected)",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_bonf": {
+  "value": 0,
+  "shown": "0",
+  "statement": "headlines_v1plus: pairs significant after Bonferroni",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_min": {
+  "value": 0.7521658415841584,
+  "shown": "0.7522",
+  "statement": "headlines_v1plus: lowest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_max": {
+  "value": 0.7645420792079208,
+  "shown": "0.7645",
+  "statement": "headlines_v1plus: highest test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_sd": {
+  "value": 0.0043379929796270615,
+  "shown": "0.0043",
+  "statement": "headlines_v1plus: SD of test accuracy across runs",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "h1_pw_se": {
+  "value": 0.00756341805549174,
+  "shown": "0.0076",
+  "statement": "headlines_v1plus: binomial SE of one test accuracy",
+  "evidence": "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+ },
+ "c_rules": {
+  "value": 0.7725660228616477,
+  "shown": "0.7726",
+  "statement": "coupon: rule-based portfolio, test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rules_p": {
+  "value": 0.9577418888759964,
+  "shown": "0.958",
+  "statement": "coupon: McNemar p, submitted vs rules",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rules_n": {
+  "value": 5,
+  "shown": "5",
+  "statement": "coupon: experiments of the rule-based run",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rand_n": {
+  "value": 5,
+  "shown": "5",
+  "statement": "coupon: random-search runs",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rand_mean": {
+  "value": 0.7731178557351202,
+  "shown": "0.7731",
+  "statement": "coupon: mean test accuracy of random search",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rand_min": {
+  "value": 0.7694126921560899,
+  "shown": "0.7694",
+  "statement": "coupon: lowest random-search test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rand_max": {
+  "value": 0.7765076862435948,
+  "shown": "0.7765",
+  "statement": "coupon: highest random-search test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_rand_sig": {
+  "value": 0,
+  "shown": "0",
+  "statement": "coupon: random runs differing from submitted at p<0.05",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rules": {
+  "value": 0.729269801980198,
+  "shown": "0.7293",
+  "statement": "headlines: rule-based portfolio, test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rules_p": {
+  "value": 0.000667041150709171,
+  "shown": "0.001",
+  "statement": "headlines: McNemar p, submitted vs rules",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rules_n": {
+  "value": 4,
+  "shown": "4",
+  "statement": "headlines: experiments of the rule-based run",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rand_n": {
+  "value": 2,
+  "shown": "2",
+  "statement": "headlines: random-search runs",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rand_mean": {
+  "value": 0.7305074257425743,
+  "shown": "0.7305",
+  "statement": "headlines: mean test accuracy of random search",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rand_min": {
+  "value": 0.7097772277227723,
+  "shown": "0.7098",
+  "statement": "headlines: lowest random-search test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rand_max": {
+  "value": 0.7512376237623762,
+  "shown": "0.7512",
+  "statement": "headlines: highest random-search test accuracy",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "h_rand_sig": {
+  "value": 1,
+  "shown": "1",
+  "statement": "headlines: random runs differing from submitted at p<0.05",
+  "evidence": "outputs/ablations (no LLM), docs/paper/ablations.py"
+ },
+ "c_budget_used": {
+  "value": 44.89599847392,
+  "shown": "45",
+  "statement": "coupon: share of the 20 RMB budget used (%)",
+  "evidence": "computed"
+ },
+ "h_budget_used": {
+  "value": 42.81635903952,
+  "shown": "43",
+  "statement": "headlines: share of the budget used (%)",
+  "evidence": "computed"
+ },
  "n_claims": {
-  "value": 104,
-  "shown": "104",
+  "value": 154,
+  "shown": "154",
   "statement": "assertions in this registry",
   "evidence": "assertions.py"
  }

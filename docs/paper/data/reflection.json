@@ -1,0 +1,157 @@
+{
+ "pairwise": {
+  "coupon": {
+   "runs": 11,
+   "pairs": 55,
+   "p_below_05": 10,
+   "p_below_bonf": 1,
+   "min_test": 0.7627118644067796,
+   "max_test": 0.7828143476547103,
+   "sd_test": 0.006629625990545218,
+   "se_test": 0.008307296803356587,
+   "exp_corr": 0.4592182249301099,
+   "cost_corr": -0.13276602887549557
+  },
+  "headlines": {
+   "runs": 8,
+   "pairs": 28,
+   "p_below_05": 10,
+   "p_below_bonf": 7,
+   "min_test": 0.7128712871287128,
+   "max_test": 0.7645420792079208,
+   "sd_test": 0.01548526282830917,
+   "se_test": 0.0076178448036717805,
+   "exp_corr": 0.2645875144790382,
+   "cost_corr": 0.551858110491917
+  },
+  "coupon_v1plus": {
+   "runs": 9,
+   "pairs": 36,
+   "p_below_05": 6,
+   "p_below_bonf": 0,
+   "min_test": 0.7627118644067796,
+   "max_test": 0.7828143476547103,
+   "sd_test": 0.006595991537234649,
+   "se_test": 0.00832440484307915,
+   "exp_corr": 0.6265121602983657,
+   "cost_corr": 0.2177006114140067
+  },
+  "headlines_v1plus": {
+   "runs": 7,
+   "pairs": 21,
+   "p_below_05": 3,
+   "p_below_bonf": 0,
+   "min_test": 0.7521658415841584,
+   "max_test": 0.7645420792079208,
+   "sd_test": 0.0043379929796270615,
+   "se_test": 0.00756341805549174,
+   "exp_corr": 0.9096927379713506,
+   "cost_corr": 0.14291318818250143
+  }
+ },
+ "ablations": {
+  "coupon": [
+   {
+    "run": "20261129-150155-rules-coupon-814780",
+    "test": 0.7725660228616477,
+    "val": 0.7522167487684729,
+    "algorithm": "extra_trees",
+    "experiments": 5,
+    "minutes": 1.6,
+    "kind": "rules",
+    "p_vs_final": 0.9577418888759964,
+    "diff_vs_final": -0.0007883326763894472
+   },
+   {
+    "run": "20261129-150333-random0-coupon-3c308b",
+    "test": 0.7713835238470634,
+    "val": 0.7546798029556651,
+    "algorithm": "hist_gradient_boosting",
+    "experiments": 12,
+    "minutes": 3.8,
+    "kind": "random",
+    "p_vs_final": 1.0,
+    "diff_vs_final": 0.0003941663381947791
+   },
+   {
+    "run": "20261129-150721-random1-coupon-317117",
+    "test": 0.7765076862435948,
+    "val": 0.7482758620689656,
+    "algorithm": "hist_gradient_boosting",
+    "experiments": 12,
+    "minutes": 1.0,
+    "kind": "random",
+    "p_vs_final": 0.567474021366328,
+    "diff_vs_final": -0.004729996058336572
+   },
+   {
+    "run": "20261129-150824-random2-coupon-461368",
+    "test": 0.7737485218762318,
+    "val": 0.7492610837438424,
+    "algorithm": "hist_gradient_boosting",
+    "experiments": 12,
+    "minutes": 2.0,
+    "kind": "random",
+    "p_vs_final": 0.8355219091557857,
+    "diff_vs_final": -0.0019708316909735624
+   },
+   {
+    "run": "20261129-151025-random3-coupon-bf6025",
+    "test": 0.7745368545526212,
+    "val": 0.7536945812807881,
+    "algorithm": "hist_gradient_boosting",
+    "experiments": 12,
+    "minutes": 2.0,
+    "kind": "random",
+    "p_vs_final": 0.7528733324661657,
+    "diff_vs_final": -0.0027591643673630095
+   },
+   {
+    "run": "20261129-151227-random4-coupon-c23cf2",
+    "test": 0.7694126921560899,
+    "val": 0.7551724137931034,
+    "algorithm": "hist_gradient_boosting",
+    "experiments": 12,
+    "minutes": 4.2,
+    "kind": "random",
+    "p_vs_final": 0.746962181112103,
+    "diff_vs_final": 0.0023649980291683415
+   }
+  ],
+  "headlines": [
+   {
+    "run": "20261129-150155-rules-headlines-e9df77",
+    "test": 0.729269801980198,
+    "val": 0.7585106382978724,
+    "algorithm": "transformer_finetune",
+    "experiments": 4,
+    "minutes": 9.6,
+    "kind": "rules",
+    "p_vs_final": 0.000667041150709171,
+    "diff_vs_final": 0.022896039603960472
+   },
+   {
+    "run": "20261129-153504-random0-headlines-a218ba",
+    "test": 0.7097772277227723,
+    "val": 0.7553191489361702,
+    "algorithm": "transformer_finetune",
+    "experiments": 12,
+    "minutes": 39.3,
+    "kind": "random",
+    "p_vs_final": 3.863775367685359e-08,
+    "diff_vs_final": 0.04238861386138615
+   },
+   {
+    "run": "20261129-161425-random1-headlines-0dbe71",
+    "test": 0.7512376237623762,
+    "val": 0.7680851063829788,
+    "algorithm": "transformer_finetune",
+    "experiments": 12,
+    "minutes": 40.4,
+    "kind": "random",
+    "p_vs_final": 0.9073261085985456,
+    "diff_vs_final": 0.0009282178217822068
+   }
+  ]
+ }
+}

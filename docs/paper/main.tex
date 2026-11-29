@@ -56,7 +56,10 @@ the submitted agent reaches test accuracy \claim{c_test} (95\% CI \claim{c_test_
 analysis against all earlier runs shows that these interventions did not improve accuracy: our first, unconstrained
 version scored higher on both tasks (paired differences \claim{c_v1_diff} and \claim{h_v1_diff}; exact McNemar
 $p=\claim{c_v1_p}$ and $\claim{h_v1_p}$, uncorrected). The gains are in cost, auditability and the ability to
-stop. All numbers in this report are generated from the logs by a script.
+stop. Pipelines that never call an LLM reach the same accuracy on the tabular task, while on the text-pair task the
+agent's inference of the comparative label structure clearly outperforms a fixed recipe. We reflect on what this
+suggests about agent design when the model is capable and the budget ample. All numbers in this report are
+generated from the logs by a script.
 \end{abstract}
 
 % =====================================================================
@@ -88,6 +91,9 @@ targeted interventions, and an offline single-decision replay that serves as a c
 \item An evaluation that compares the submitted agent with every other completed run using paired tests on the
 shared test rows, and reports a negative result: no accuracy gain over the first version
 (\S\ref{sec:experiments}).
+\item A reflection, supported by no-LLM baselines and all-pairs tests, on where agent design mattered in this
+setting: in cost, robustness and recognising task structure, rather than in the best achievable score
+(\S\ref{sec:reflection}).
 \end{itemize}
 
 % =====================================================================
@@ -419,6 +425,9 @@ CIFAR-10 \citep{krizhevsky2009learning} & images, 10 classes & accuracy \claim{p
 \end{table}
 
 % =====================================================================
+\input{reflection.tex}
+
+% =====================================================================
 \section{Limitations and Threats to Validity}
 \label{sec:limits}
 \begin{itemize}
@@ -450,8 +459,10 @@ slightly ahead. We consider the audit trail, the replay tool and this negative r
 \section*{Reproducibility Statement}
 \raggedright
 The code, configuration, tests and all run logs are in the repository \url{\repourl}. The submitted runs are \texttt{outputs/20261121-120449-coupon-222314} and
-\texttt{outputs/20261121-120449-headlines-2caf95}; each contains the final model, test predictions, a summary and
-the complete event log. \texttt{python main.py run --task configs/tasks/coupon.yaml --mode formal} repeats a run;
+\texttt{outputs/20261121-120449-headlines-2caf95}; each contains the test predictions, a summary and the complete
+event log, and the coupon folder also its final model (the fine-tuned headline model, about 420\,MB, exceeds
+GitHub's file limit). The no-LLM baselines of Section~\ref{sec:reflection} are in \texttt{outputs/ablations} and
+are produced by \texttt{docs/paper/ablations.py}. \texttt{python main.py run --task configs/tasks/coupon.yaml --mode formal} repeats a run;
 model training is seeded but LLM sampling is not. Every number in this report is produced by
 \texttt{docs/paper/assertions.py}, which writes a registry of \claim{n_claims} assertions with their sources
 (\texttt{docs/paper/claims.json}); the paper cites numbers only through that registry. An interactive overview of

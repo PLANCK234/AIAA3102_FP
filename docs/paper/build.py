@@ -73,6 +73,7 @@ def main():
     args = parser.parse_args()
     py = sys.executable
     subprocess.run([py, str(ROOT / "docs/report/extract_data.py")], check=True, capture_output=True)
+    subprocess.run([py, str(HERE / "reflection.py")], check=True, capture_output=True)
     subprocess.run([py, str(HERE / "assertions.py")], check=True, capture_output=True)
     subprocess.run([py, str(HERE / "figures.py")], check=True, capture_output=True)
     runs_table()

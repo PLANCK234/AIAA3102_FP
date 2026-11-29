@@ -43,3 +43,10 @@ outputs/validation_runs/*/*
 !outputs/validation_runs/*/events.jsonl
 !outputs/validation_runs/*/summary.json
 !outputs/validation_runs/*/report.md
+!outputs/ablations/
+outputs/ablations/*.cmd
+outputs/ablations/*/*
+!outputs/ablations/*/events.jsonl
+!outputs/ablations/*/summary.json
+!outputs/ablations/*/report.md
+!outputs/ablations/*/test_predictions.csv
