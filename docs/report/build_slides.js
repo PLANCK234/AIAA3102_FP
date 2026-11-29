@@ -71,7 +71,7 @@ async function main() {
   let s = slide("The question", "Night");
   s.addText("How a general classification SuperAgent learned when to stop", { placeholder: "body" });
   s.addImage({ path: FIG("cover_art"), x: 3.15, y: 2.45, w: 6.95, h: 6.95 * 1680 / 2382, altText: "All 239 experiments of 25 formal runs", objectName: "cover art" });
-  text(s, "唐国富 Guofu TANG\n陈泳如 Yongru CHEN\n侯伯咏", { x: 0.8, y: 5.3, w: 2.9, h: 1.05, fontSize: 15, color: C.background1 });
+  text(s, "Guofu TANG\nYongru CHEN\nBoyong HOU", { x: 0.8, y: 5.3, w: 2.9, h: 1.05, fontSize: 15, color: C.background1 });
   text(s, "AIAA 3102 · Final Project", { x: 0.8, y: 6.5, w: 2.9, h: 0.35, fontSize: 13, color: C.background2 });
   text(s, "Each dot: one experiment.\nHeight: validation accuracy.\nBright: submitted runs.", { x: 10.3, y: 5.3, w: 2.5, h: 1.05, fontSize: 13, color: C.background2 });
 

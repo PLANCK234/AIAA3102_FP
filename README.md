@@ -1,6 +1,6 @@
 # Learning to Doubt: a general classification SuperAgent
 
-AIAA 3102 final project (HKUST Guangzhou) · 唐国富 Guofu Tang · 陈泳如 Yongru Chen · 侯伯咏 Boyong Hou
+AIAA 3102 final project (HKUST Guangzhou) · Guofu Tang · Yongru Chen · Boyong Hou
 
 One LLM-driven agent receives an unseen classification task (tabular, text or image; binary or multiclass),
 profiles the data, plans and runs its own experiments, selects a model and evaluates it once on the test split,
