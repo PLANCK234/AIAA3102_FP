@@ -13,3 +13,33 @@ outputs/*
 # Large or third-party artifacts (never commit model weights or vendored packages)
 *.safetensors
 **/checkpoint/
+
+# Local only: keys, course materials and internal team notes are not published
+API_KEYS.local.md
+AIAA3102*.pdf
+AGENTS.md
+STATUS.md
+TASKS.md
+TEAM.md
+.vscode/
+docs/assignment_requirements.md
+docs/background.md
+docs/development_log.md
+docs/experiment_summary.md
+docs/report/build_story.py
+docs/report/report_story.pdf
+
+# Published results: logs, summaries and predictions of every formal run (models are too large, except one)
+!outputs/2026*/
+outputs/2026*/*
+!outputs/2026*/events.jsonl
+!outputs/2026*/summary.json
+!outputs/2026*/report.md
+!outputs/2026*/test_predictions.csv
+!outputs/20261121-120449-coupon-222314/final_model.joblib
+!outputs/replays/
+!outputs/validation_runs/
+outputs/validation_runs/*/*
+!outputs/validation_runs/*/events.jsonl
+!outputs/validation_runs/*/summary.json
+!outputs/validation_runs/*/report.md

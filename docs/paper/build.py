@@ -62,7 +62,7 @@ def runs_table():
 def site(url):
     path = HERE / "site.tex"
     if url or not path.exists():
-        note = r" (scan the code on the title page)." if (HERE / "figures/qr.pdf").exists() else "."
+        note = "."
         path.write_text("\\newcommand{\\repourl}{%s}\n\\newcommand{\\siteurl}{%s}\n\\newcommand{\\sitenote}{%s}\n"
                         % (REPO_URL, url or REPO_URL, note), encoding="utf-8")
 

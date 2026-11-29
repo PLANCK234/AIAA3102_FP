@@ -1,0 +1,111 @@
+{
+  "run_id": "20261116-081213-coupon-1aec11",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 4.4,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7443349753694581,
+        "f1_macro": 0.7337368504185753,
+        "balanced_accuracy": 0.7307172590077792
+      },
+      "runtime_seconds": 0.5,
+      "notes": null,
+      "error": null,
+      "reason": "No experiments yet. Start with a strong tabular baseline: histogram gradient boosting has native categorical support and is usually the strongest single model on tabular data."
+    },
+    {
+      "id": 2,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7430142053494859,
+        "balanced_accuracy": 0.7406331362819812
+      },
+      "runtime_seconds": 4.8,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting is the only result so far (0.74433). A random forest is a diverse, robust tabular baseline that captures interactions and should be compared before tuning."
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "LLM call failed: Request failed after sending; usage unknown, client blocked; keeping the best validated model",
+    "stop_condition": "llm_call_failed"
+  },
+  "selected": {
+    "experiment_id": 2,
+    "algorithm": "random_forest",
+    "parameters": {
+      "n_estimators": 400,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "none"
+    },
+    "validation_metrics": {
+      "accuracy": 0.7512315270935961,
+      "f1_macro": 0.7430142053494859,
+      "balanced_accuracy": 0.7406331362819812
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-081213-coupon-1aec11\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7812376823019315,
+    "f1_macro": 0.7757179277042799,
+    "balanced_accuracy": 0.7742651948397393
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 2,
+    "input_tokens": 5719,
+    "output_tokens": 1224,
+    "cost_rmb": "0.083292009504",
+    "budget_rmb": "20",
+    "unresolved_calls": 1,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  }
+}

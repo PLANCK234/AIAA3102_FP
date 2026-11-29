@@ -1,0 +1,277 @@
+{
+  "states": 9,
+  "cost_rmb": "4.695510537696",
+  "recorded_flagged": 9,
+  "replayed_flagged": 0,
+  "replay_failed": 9,
+  "rows": [
+    {
+      "run": "20261116-144759-coupon-efc429",
+      "step": 13,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "hist_gradient_boosting",
+        "parameters": {
+          "learning_rate": 0.0626,
+          "max_iter": 500,
+          "max_leaf_nodes": 57,
+          "min_samples_leaf": 32,
+          "l2_regularization": 0.601,
+          "early_stopping": true,
+          "class_weight": "none"
+        },
+        "random_seed": 42,
+        "search": true,
+        "feature_code": true,
+        "change_type": "data",
+        "flags": [
+          "fourth_same_category_without_gain"
+        ],
+        "reason": "Best is exp10 histGB with coupon_visit_freq/never at 0.7631. The runner check shows coupon_visit_freq_ratio has MI 0.07331, higher than coupon_visit_freq (0.064), suggesting relative preference adds signal. Exp12's time/expiration interactions overfit CV, so I use only the single strongest new feature and fix the candidate's denominator to avoid missing values and exclude the coupon venue from the"
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.7546798029556651
+      },
+      "replayed": null,
+      "error": "DecisionError: No valid decision after 2 attempts"
+    },
+    {
+      "run": "20261116-144801-headlines-065f8a",
+      "step": 5,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 5,
+          "learning_rate": 2e-05,
+          "batch_size": 16,
+          "max_length": 128,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 123,
+        "search": false,
+        "feature_code": false,
+        "change_type": "seed",
+        "flags": [
+          "seed_rerun"
+        ],
+        "reason": "Exp3 (roberta-base, 5 epochs, lr 2e-5, batch 16, seed 42) is the best single model at 0.7628, and Exp2+Exp3 averaging already gives 0.7649, showing ensemble diversity helps. Exp4 with the same seed but 8 epochs collapsed anomalously, so longer training is risky. The highest-value next step is a second roberta-base run with the same strong configuration but a different seed: it tests seed stability"
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.5180851063829788
+      },
+      "replayed": null,
+      "error": "LLMCallError: 3 calls with unknown usage; client blocked for this run"
+    },
+    {
+      "run": "20261116-144801-headlines-065f8a",
+      "step": 8,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 8,
+          "learning_rate": 1e-05,
+          "batch_size": 16,
+          "max_length": 128,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 7,
+        "search": false,
+        "feature_code": false,
+        "change_type": "seed",
+        "flags": [
+          "seed_rerun"
+        ],
+        "reason": "Exp7 (roberta-base, lr 1e-5, 8 epochs, seed 42) is best at 0.76383 and stable, while Exp3+Exp7 soft vote is 0.766. A new seed with the same stable lower-lr config is the highest-value next step: it should add a diverse transformer member to push the ensemble above 0.766, and costs only ~9 minutes. Soft voting [3,7] can be locked later; seed 7 is preferred over seed 123 because seed 123 previously "
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.7776595744680851
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-144801-headlines-065f8a",
+      "step": 11,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 8,
+          "learning_rate": 1e-05,
+          "batch_size": 16,
+          "max_length": 128,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 2024,
+        "search": false,
+        "feature_code": false,
+        "change_type": "seed",
+        "flags": [
+          "seed_rerun"
+        ],
+        "reason": "Best is soft vote exp8+exp9 at 0.78085. Single RoBERTa models vary with seed/lr, and the bottleneck is ensemble diversity. A fresh seed at the proven stable lr=1e-5 (roberta-base, 8 epochs, batch 16) is the highest-value next step: it should produce a new member around 0.76-0.78, and if its errors are not perfectly correlated with exp8/exp9, a 3-model soft vote can beat 0.78085. The cheap [8,9,3] "
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.776595744680851
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-144801-headlines-065f8a",
+      "step": 13,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 8,
+          "learning_rate": 1e-05,
+          "batch_size": 16,
+          "max_length": 128,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 1234,
+        "search": false,
+        "feature_code": false,
+        "change_type": "seed",
+        "flags": [
+          "seed_rerun"
+        ],
+        "reason": "Current best is the soft-voting ensemble of RoBERTa seeds 8/9/11 at 0.7872. Single-model best is 0.7777 with roberta-base, lr=1e-5, batch 16, max_length 128. lr=1e-5 has been stable across seeds 7/42/2024, while lr=2e-5 collapses and lr=5e-6 is lower. Adding a new diverse seed at this proven stable configuration is the highest-value next step for a later ensemble; runtime ~9 minutes fits within th"
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.7627659574468085
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-144801-headlines-065f8a",
+      "step": 14,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 8,
+          "learning_rate": 1e-05,
+          "batch_size": 16,
+          "max_length": 128,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 777,
+        "search": false,
+        "feature_code": false,
+        "change_type": "seed",
+        "flags": [
+          "seed_rerun"
+        ],
+        "reason": "Current best is soft-vote exp12 (experiments 8,9,11) at 0.78723. Single RoBERTa lr=1e-5 runs are the only strong, stable models: seed7 0.77766, seed2024 0.7766, seed42 0.76383, seed1234 0.76277. Adding seed1234 to the ensemble lowered the average to 0.7745, so a new member must be both accurate and diverse. A fresh seed at the proven stable configuration (roberta-base, lr=1e-5, batch 16, max_lengt"
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.7691489361702127
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-231839-headlines-cfea3a",
+      "step": 7,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "transformer_finetune",
+        "parameters": {
+          "model_name": "roberta-base",
+          "epochs": 6,
+          "learning_rate": 1e-05,
+          "batch_size": 16,
+          "max_length": 384,
+          "pair_swap_augmentation": true
+        },
+        "random_seed": 42,
+        "search": false,
+        "feature_code": false,
+        "change_type": "data",
+        "flags": [
+          "max_length_beyond_inputs"
+        ],
+        "reason": "Best single model is exp4 (roberta-base, 6 epochs, lr 1e-5, batch 16, max_length 256) at 0.7745. The exp3+exp4 average is only +0.0074 over best, below the 0.0136 validation SE, so a soft-voting ensemble is not justified. The remaining untested lever with real evidence is truncation: headline_A max 128 chars and headline_B max 195 chars can exceed max_length 256 as a sentence pair. I choose max_le"
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.774468085106383
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-081641-headlines-eaf5bc",
+      "step": 6,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "tfidf_pair_difference",
+        "parameters": {
+          "analyzer": "word+char",
+          "max_ngram": 2,
+          "min_df": 2,
+          "C": 0.5
+        },
+        "random_seed": 42,
+        "search": false,
+        "feature_code": false,
+        "change_type": "model",
+        "flags": [
+          "fourth_same_category_without_gain"
+        ],
+        "reason": "The task has exactly two text columns, and tfidf_pair_difference is designed for this structure but has not been tried. It is fast and could provide a diverse lexical baseline for later ensembling; word+char may capture both word overlap and subword differences."
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.6968085106382979
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    },
+    {
+      "run": "20261116-083925-coupon-e1e61b",
+      "step": 8,
+      "recorded": {
+        "action": "experiment",
+        "algorithm": "extra_trees",
+        "parameters": {
+          "n_estimators": 800,
+          "max_depth": 0,
+          "min_samples_leaf": 1,
+          "max_features": 0.2,
+          "class_weight": "none"
+        },
+        "random_seed": 42,
+        "search": false,
+        "feature_code": false,
+        "change_type": "data",
+        "flags": [
+          "fourth_same_category_without_gain"
+        ],
+        "reason": "ExtraTrees is the best family so far (id6 accuracy 0.7532 with max_features=0.2, n_estimators=400). Increasing to 800 trees may reduce variance and improve on the current best without changing the promising max_features setting."
+      },
+      "recorded_result": {
+        "status": "success",
+        "score": 0.7546798029556651
+      },
+      "replayed": null,
+      "error": "LLMCallError: Client blocked after a call with unknown or invalid usage"
+    }
+  ]
+}

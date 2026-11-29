@@ -1,0 +1,2657 @@
+{
+  "run_id": "20261121-120449-headlines-2caf95",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 136.1,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5223404255319148,
+        "f1_macro": 0.5203204076924213,
+        "balanced_accuracy": 0.5211070799306093
+      },
+      "runtime_seconds": 56.4,
+      "notes": "best epoch 2; validation score per epoch [0.52128, 0.52234, 0.50638]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early",
+      "error": null,
+      "reason": "No experiments yet, so start with the strongest likely text baseline. A pretrained transformer fine-tuned on the headline pair should capture semantics and relation between the two inputs. Use distilroberta-base for speed on the available GPU, max_length 128 since headlines are short, and learning_rate 1e-5 instead of the default 2e-5 because base-size transformer runs at 2e-5 or above often collapse to chance. Pair-swap augmentation is not enabled because the task does not state that swapping the two headlines reverses the label.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6959104825970409,
+              "mean_gradient_norm_before_clip": 1.3944469259335444,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.084468664850137e-06,
+                7.084468664850137e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 29,
+                "1": 911
+              },
+              "validation_mean_confidence": 0.5060778856277466,
+              "validation_score": 0.5212765957446809
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6942035896334932,
+              "mean_gradient_norm_before_clip": 1.288012633415369,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.5422343324250684e-06,
+                3.5422343324250684e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 420,
+                "1": 520
+              },
+              "validation_mean_confidence": 0.5087452530860901,
+              "validation_score": 0.5223404255319148
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6931075947483739,
+              "mean_gradient_norm_before_clip": 1.3814903428921332,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 673,
+                "1": 267
+              },
+              "validation_mean_confidence": 0.5117523670196533,
+              "validation_score": 0.5063829787234042
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": false,
+          "collapsed": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.5275,
+          "validation_accuracy": 0.5223,
+          "generalization_gap": 0.0052
+        },
+        "recall_per_class": {
+          "0": 0.4684,
+          "1": 0.5738
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              215,
+              244
+            ],
+            [
+              205,
+              276
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5088,
+          "mean_when_wrong": 0.5086
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Dear Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "headline_B": "To The Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.528
+          },
+          {
+            "headline_A": "Talking Toys With Cool Accents Tell Us How To Save A Human Baby. It's Important.",
+            "headline_B": "41 Seconds Is All You Need To Learn How To Keep A Choking Baby From Dying",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.526
+          },
+          {
+            "headline_A": "I Thought They Were Good Guys. Then They Killed Many Teenage Boys And My Trust In Them Is Squashed.",
+            "headline_B": "I Once Trusted Them. I Found Out They Killed Several Teenage Boys And Now My Trust Is Gone.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.524
+          },
+          {
+            "headline_A": "There Are So Many Ways To Die. The Top 3 Are Very Different Depending On Where In The World You Live.",
+            "headline_B": "What Are The Top 3 Ways To Die In Your Part Of The World?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.524
+          },
+          {
+            "headline_A": "We Usually Look At Clothing Tags To Make Sure They're The Right Size. Another Reason Matters Too.",
+            "headline_B": "You May Want To Check The Tags On Clothes Before Purchase — But For A Reason You Might Not Consider",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.523
+          },
+          {
+            "headline_A": "The Story Only Takes 1 Minute To Tell, But The Lesson Will Stay With You For A Long Long Time.",
+            "headline_B": "It Takes 1 Minute And No Words To Tell The Story, But The Lesson Will Stay With You For A Long Time",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.523
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7670212765957447,
+        "f1_macro": 0.7666195431474958,
+        "balanced_accuracy": 0.7664700899995018
+      },
+      "runtime_seconds": 145.8,
+      "notes": "best epoch 3; validation score per epoch [0.6734, 0.76277, 0.76702]",
+      "error": null,
+      "reason": "Experiment 1 fine-tuned distilroberta-base without pair-swap and stayed near chance (validation accuracy 0.52234 vs majority baseline 0.5117, SE 0.0163; training loss barely moved from 0.6959 to 0.6931). Its confident mistakes all have true label 0 for pairs where headline_A is the clickbait-style version and headline_B is the informative version, e.g. 'Dear Men...' vs 'To The Men...' and 'Talking Toys...' vs '41 Seconds...'. This implies the label is order-sensitive (which headline is clickbait), so swapping the two headlines flips the label. The prior says such two-column comparison tasks need pair-swap augmentation. I choose roberta-base with pair-swap rather than distilroberta with pair-swap because roberta-base is the strongest English model in the catalog and the prior says clear gains come from larger pretrained models; combining the likely missing augmentation with a stronger model gives the best expected validation score. Learning rate 1e-5 is safe for a base-size model, and runtime is cheap.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6962512967213423,
+              "mean_gradient_norm_before_clip": 1.4261936936994049,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 444,
+                "1": 496
+              },
+              "validation_mean_confidence": 0.5022396445274353,
+              "validation_score": 0.6734042553191489
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.5899111438682174,
+              "mean_gradient_norm_before_clip": 8.80910337899363,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 446,
+                "1": 494
+              },
+              "validation_mean_confidence": 0.7720465660095215,
+              "validation_score": 0.7627659574468085
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.47302413220477957,
+              "mean_gradient_norm_before_clip": 12.18258832644865,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 442,
+                "1": 498
+              },
+              "validation_mean_confidence": 0.8063930869102478,
+              "validation_score": 0.7670212765957447
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.819,
+          "validation_accuracy": 0.767,
+          "generalization_gap": 0.052
+        },
+        "recall_per_class": {
+          "0": 0.7429,
+          "1": 0.79
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              341,
+              118
+            ],
+            [
+              101,
+              380
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8344,
+          "mean_when_wrong": 0.7141
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.966
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.965
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.963
+          },
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.959
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.958
+          },
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.957
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.4894,
+          "validation_accuracy_of_average": 0.7681
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7085106382978723,
+        "f1_macro": 0.7082134360484875,
+        "balanced_accuracy": 0.7081515905045317
+      },
+      "runtime_seconds": 223.5,
+      "notes": "best epoch 3; validation score per epoch [0.69468, 0.70532, 0.70851]",
+      "error": null,
+      "reason": "Experiment 2 (roberta-base with pair-swap augmentation) is best at validation accuracy 0.76702, with SE 0.0138. The proposed training tweak (lr 5e-6, 5 epochs) is unlikely to beat this by more than one SE: prior evidence says training tweaks of a working model rarely do, while model changes are the more promising lever. The only untried pretrained checkpoint is bert-base-multilingual-cased; the data has non-ASCII fraction near 0.1, so a multilingual encoder may handle any non-English headlines better. An ensemble of experiments 1 and 2 gives only 0.7681, not a clear gain over 0.7670. Therefore try the multilingual model with the same safe learning rate and pair-swap augmentation.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6699730260962966,
+              "mean_gradient_norm_before_clip": 2.6518860336443364,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 458,
+                "1": 482
+              },
+              "validation_mean_confidence": 0.736253559589386,
+              "validation_score": 0.6946808510638298
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.5489260411423353,
+              "mean_gradient_norm_before_clip": 6.978095299016993,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 454,
+                "1": 486
+              },
+              "validation_mean_confidence": 0.7706714868545532,
+              "validation_score": 0.7053191489361702
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.4485177575084276,
+              "mean_gradient_norm_before_clip": 9.248771701540266,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.8177196383476257,
+              "validation_score": 0.7085106382978723
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8605,
+          "validation_accuracy": 0.7085,
+          "generalization_gap": 0.152
+        },
+        "recall_per_class": {
+          "0": 0.6928,
+          "1": 0.7235
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              318,
+              141
+            ],
+            [
+              133,
+              348
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8393,
+          "mean_when_wrong": 0.7653
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.972
+          },
+          {
+            "headline_A": "These Guys Prove That I Don’t Have A Clue What Goes On In Teenage Boys’ Minds",
+            "headline_B": "These Teens Transform Crippling Insecurities Into A Hilarious Performance ",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.968
+          },
+          {
+            "headline_A": "10 Important Things To Know When Teaching Kids About Sex",
+            "headline_B": "Most Parents Suck At Talking To Their Kids About Sex. This Video Can Help.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.967
+          },
+          {
+            "headline_A": "They've Accomplished So Much In Their Teens, Imagining What They'll Do As Adults Is Hella Exciting",
+            "headline_B": "These Teens Don't Need Super Powers Or Capes. They're Kicking Butt With Their Imaginations.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.967
+          },
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.965
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.965
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.2245,
+          "validation_accuracy_of_average": 0.7649
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 0.5,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7659574468085106,
+        "f1_macro": 0.765718817265209,
+        "balanced_accuracy": 0.7656298832769421
+      },
+      "runtime_seconds": 448.1,
+      "notes": "best epoch 2; validation score per epoch [0.62234, 0.76596, 0.76383, 0.75957, 0.76383]; stopped early: no validation improvement for several epochs",
+      "error": null,
+      "reason": "Experiment 2 (roberta-base, pair-swap) is best at validation accuracy 0.7670. Experiment 3 (multilingual) is significantly lower at 0.7085, and averaging experiments 2 and 1 gives only 0.7681 (+0.0011, below the validation SE 0.0138), so an ensemble is not worthwhile. All catalog pretrained checkpoints have been tried, and raw text with pair-swap is already a strong representation, so data/model changes are unpromising. The best remaining lever is a training change to reduce the mild overfitting of experiment 2 (generalization gap 0.052): keep roberta-base with pair-swap but lower the encoder learning rate and train longer.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.696276968458362,
+              "mean_gradient_norm_before_clip": 1.5157085725584545,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                4.254098360655738e-06,
+                8.508196721311476e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 470,
+                "1": 470
+              },
+              "validation_mean_confidence": 0.5009165406227112,
+              "validation_score": 0.6223404255319149
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6505850659387827,
+              "mean_gradient_norm_before_clip": 6.3940265180409765,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.1905737704918033e-06,
+                6.381147540983607e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 451,
+                "1": 489
+              },
+              "validation_mean_confidence": 0.6794513463973999,
+              "validation_score": 0.7659574468085106
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.5554192769658118,
+              "mean_gradient_norm_before_clip": 13.263476203307222,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.127049180327869e-06,
+                4.254098360655738e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 463,
+                "1": 477
+              },
+              "validation_mean_confidence": 0.7483629584312439,
+              "validation_score": 0.7638297872340426
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.5100806679779931,
+              "mean_gradient_norm_before_clip": 15.53930977136472,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.0635245901639344e-06,
+                2.127049180327869e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 461,
+                "1": 479
+              },
+              "validation_mean_confidence": 0.7871480584144592,
+              "validation_score": 0.7595744680851064
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.4773026681344145,
+              "mean_gradient_norm_before_clip": 15.657997157072975,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 461,
+                "1": 479
+              },
+              "validation_mean_confidence": 0.8014291524887085,
+              "validation_score": 0.7638297872340426
+            }
+          ],
+          "encoder_lr_scale": 0.5,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true,
+          "stopped_without_improvement": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.7215,
+          "validation_accuracy": 0.766,
+          "generalization_gap": -0.0445
+        },
+        "recall_per_class": {
+          "0": 0.7516,
+          "1": 0.7796
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              345,
+              114
+            ],
+            [
+              106,
+              375
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6969,
+          "mean_when_wrong": 0.6224
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.821
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.82
+          },
+          {
+            "headline_A": "A Straightforward Solution To Men Saying Gross Things To Women On The Street",
+            "headline_B": "She Listens To Violated Women. Then She Forces Their City To Hear Them.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.817
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.816
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.816
+          },
+          {
+            "headline_A": "A Great Example Of How To Call Out Sexism In Front Of A Live Studio Audience",
+            "headline_B": "A Little Boy Asks A Big Boy A Question About A Superhero. A Woman Questions The Answer.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.816
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.1309,
+          "validation_accuracy_of_average": 0.7745
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7670212765957447,
+        "f1_macro": 0.7666195431474958,
+        "balanced_accuracy": 0.7664700899995018
+      },
+      "runtime_seconds": 204.3,
+      "notes": "best epoch 3; validation score per epoch [0.6734, 0.76277, 0.76702]",
+      "error": null,
+      "reason": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp4's training tweak is only 0.00106 away, below the validation SE 0.0138, and exp3 multilingual is clearly worse. The review's fact-check confirms headline_B max is 195 characters while exp2 used max_length 128, so some discriminative suffix may be truncated. This is a data/representation change rather than another weak training tweak, and it is the most plausible remaining lever. Ensemble of exp2+exp4 gives only +0.0075, below one SE, so not worth it yet.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6962512967213423,
+              "mean_gradient_norm_before_clip": 1.4261936936994049,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 444,
+                "1": 496
+              },
+              "validation_mean_confidence": 0.5022396445274353,
+              "validation_score": 0.6734042553191489
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.5899111438682174,
+              "mean_gradient_norm_before_clip": 8.80910337899363,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 446,
+                "1": 494
+              },
+              "validation_mean_confidence": 0.7720465660095215,
+              "validation_score": 0.7627659574468085
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.47302413220477957,
+              "mean_gradient_norm_before_clip": 12.18258832644865,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 442,
+                "1": 498
+              },
+              "validation_mean_confidence": 0.8063930869102478,
+              "validation_score": 0.7670212765957447
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.819,
+          "validation_accuracy": 0.767,
+          "generalization_gap": 0.052
+        },
+        "recall_per_class": {
+          "0": 0.7429,
+          "1": 0.79
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              341,
+              118
+            ],
+            [
+              101,
+              380
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8344,
+          "mean_when_wrong": 0.7141
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.966
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.965
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.963
+          },
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.959
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.958
+          },
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.957
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.0,
+          "validation_accuracy_of_average": 0.767
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def style(s):\n        s = str(s)\n        tags = []\n        if '?' in s:\n            tags.append('HAS_QUESTION')\n        if any(ch.isdigit() for ch in s):\n            tags.append('HAS_NUMBER')\n        if s.startswith(('This ', 'Here', 'How ', 'Why ', 'When ', 'What ')):\n            tags.append('HAS_WH')\n        if len(s.split()) > 20:\n            tags.append('LONG')\n        else:\n            tags.append('SHORT')\n        if tags:\n            return ' '.join(tags) + ' | ' + s\n        return s\n    out['headline_A'] = [style(x) for x in df['headline_A']]\n    out['headline_B'] = [style(x) for x in df['headline_B']]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7553191489361702,
+        "f1_macro": 0.7549986174760098,
+        "balanced_accuracy": 0.7548861078272844
+      },
+      "runtime_seconds": 202.2,
+      "notes": "best epoch 3; validation score per epoch [0.59894, 0.73511, 0.75532]",
+      "error": null,
+      "reason": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp5 max_length 256 reproduced exp2 exactly (disagreement 0.0), so truncation is not the bottleneck. Exp4 training tweak is 0.76596, within the validation SE 0.0138, and exp3 multilingual is clearly worse at 0.70851. The exp2+exp4 ensemble is only +0.0075, below one SE, so not worth running. The last three experiments cover model, training, and data, so no category restriction applies. Given priors that training tweaks rarely beat a working model while representation changes can help, the most plausible remaining lever is explicit style markers for question/number/WH-start/length cues. I prepend the markers so they are not truncated for long headlines.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6959381673281745,
+              "mean_gradient_norm_before_clip": 1.4803901021314865,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 456,
+                "1": 484
+              },
+              "validation_mean_confidence": 0.5002630949020386,
+              "validation_score": 0.5989361702127659
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6509988961729885,
+              "mean_gradient_norm_before_clip": 4.592146714585824,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 448,
+                "1": 492
+              },
+              "validation_mean_confidence": 0.7287930250167847,
+              "validation_score": 0.7351063829787234
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.508247224200477,
+              "mean_gradient_norm_before_clip": 11.126924354906027,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 447,
+                "1": 493
+              },
+              "validation_mean_confidence": 0.7829771041870117,
+              "validation_score": 0.7553191489361702
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.7955,
+          "validation_accuracy": 0.7553,
+          "generalization_gap": 0.0402
+        },
+        "recall_per_class": {
+          "0": 0.7364,
+          "1": 0.7734
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              338,
+              121
+            ],
+            [
+              109,
+              372
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8123,
+          "mean_when_wrong": 0.6926
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.957
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.955
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.951
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.947
+          },
+          {
+            "headline_A": "This Supreme Court Justice Officiated A Wedding In 2013. She Explains Why It Was A Big Deal To Her.",
+            "headline_B": "When It Comes To Gay Marriage, Ruth Bader Ginsburg Doesn't Just Talk The Talk",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.942
+          },
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.941
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.1096,
+          "validation_accuracy_of_average": 0.7691
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def shared_words(a, b):\n        ta = set(str(a).lower().split())\n        tb = set(str(b).lower().split())\n        return ' '.join(sorted(ta & tb))\n    out['headline_A'] = [f\"{a} [SHARED] {shared_words(a, b)} [LEN] {len(str(a).split())}\" for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f\"{b} [SHARED] {shared_words(a, b)} [LEN] {len(str(b).split())}\" for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.776595744680851,
+        "f1_macro": 0.7762300545481752,
+        "balanced_accuracy": 0.7760747172511879
+      },
+      "runtime_seconds": 209.4,
+      "notes": "best epoch 3; validation score per epoch [0.69894, 0.77553, 0.7766]",
+      "error": null,
+      "reason": "Best remains exp2/5 roberta-base with pair-swap at validation accuracy 0.76702. Exp4 training tweak (0.76596) and exp6 style tags (0.75532) are within the validation SE 0.0138, and the exp2+exp4 ensemble average is only +0.0075, below one SE, so an ensemble is not justified. Priors favor representation changes over further training tweaks. The proposed data change adds row-wise shared-word and length cues at the end of each headline; unlike exp6's prepended style tags, this is safe under pair-swap because each headline carries its own length and shared words are symmetric. max_length 256 avoids truncation after appending cues.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.695043815911326,
+              "mean_gradient_norm_before_clip": 1.3813839788947786,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 454,
+                "1": 486
+              },
+              "validation_mean_confidence": 0.5191650390625,
+              "validation_score": 0.698936170212766
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.5759331709131421,
+              "mean_gradient_norm_before_clip": 8.714064557428305,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 450,
+                "1": 490
+              },
+              "validation_mean_confidence": 0.7581969499588013,
+              "validation_score": 0.7755319148936171
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.45526469168124784,
+              "mean_gradient_norm_before_clip": 12.20287101392801,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 443,
+                "1": 497
+              },
+              "validation_mean_confidence": 0.8152673244476318,
+              "validation_score": 0.776595744680851
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.838,
+          "validation_accuracy": 0.7766,
+          "generalization_gap": 0.0614
+        },
+        "recall_per_class": {
+          "0": 0.7538,
+          "1": 0.7983
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              346,
+              113
+            ],
+            [
+              97,
+              384
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8429,
+          "mean_when_wrong": 0.7194
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.974
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.974
+          },
+          {
+            "headline_A": "A Wall Street Auction Has Something In Common With The Second Largest Criminal Industry",
+            "headline_B": "How Do You Build Awareness About Human Trafficking? Sell People On Wall Street.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.968
+          },
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.967
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.959
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.955
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.0926,
+          "validation_accuracy_of_average": 0.7819
+        }
+      }
+    },
+    {
+      "id": 8,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 4,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def shared_words(a, b):\n        ta = set(str(a).lower().split())\n        tb = set(str(b).lower().split())\n        return ' '.join(sorted(ta & tb))\n    out['headline_A'] = [f'{a} [SHARED] {shared_words(a, b)} [LEN] {len(str(a).split())}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f'{b} [SHARED] {shared_words(a, b)} [LEN] {len(str(b).split())}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7425531914893617,
+        "f1_macro": 0.7424587558135849,
+        "balanced_accuracy": 0.7425117425117425
+      },
+      "runtime_seconds": 225.2,
+      "notes": "best epoch 4; validation score per epoch [0.50319, 0.52766, 0.71383, 0.74255]",
+      "error": null,
+      "reason": "Best exp7 (0.7766) is only +0.0096 over exp2, below the validation SE 0.0136, and the last three experiments are all data changes, so the next must be model or training. All catalog checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. Training is the remaining allowed category; transformer_finetune does not support search, so I run a single training change on the exp7 representation: freeze the encoder for the first epoch and extend to 4 epochs to warm up the head and reduce the 0.0614 train-validation gap.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6949143154824187,
+              "mean_gradient_norm_before_clip": 1.1075057219103812,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": true,
+              "learning_rates": [
+                7.976434426229508e-06,
+                7.976434426229508e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 456,
+                "1": 484
+              },
+              "validation_mean_confidence": 0.500250518321991,
+              "validation_score": 0.5031914893617021
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6948065773332971,
+              "mean_gradient_norm_before_clip": 1.27991882058467,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                5.317622950819673e-06,
+                5.317622950819673e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 453,
+                "1": 487
+              },
+              "validation_mean_confidence": 0.5011064410209656,
+              "validation_score": 0.5276595744680851
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6839340211483186,
+              "mean_gradient_norm_before_clip": 3.213756588372317,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.6588114754098365e-06,
+                2.6588114754098365e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 458,
+                "1": 482
+              },
+              "validation_mean_confidence": 0.5598193407058716,
+              "validation_score": 0.7138297872340426
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.6022651918737763,
+              "mean_gradient_norm_before_clip": 12.998993649445906,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 463,
+                "1": 477
+              },
+              "validation_mean_confidence": 0.6223084926605225,
+              "validation_score": 0.7425531914893617
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.72,
+          "validation_accuracy": 0.7426,
+          "generalization_gap": -0.0226
+        },
+        "recall_per_class": {
+          "0": 0.7407,
+          "1": 0.7443
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              340,
+              119
+            ],
+            [
+              123,
+              358
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6379,
+          "mean_when_wrong": 0.5773
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.743
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.741
+          },
+          {
+            "headline_A": "A Great Example Of How To Call Out Sexism In Front Of A Live Studio Audience",
+            "headline_B": "A Little Boy Asks A Big Boy A Question About A Superhero. A Woman Questions The Answer.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.741
+          },
+          {
+            "headline_A": "In 60 Seconds, He Can Teach You How To Win Every Argument You're Ever In",
+            "headline_B": "A Shirtless Wise Man Came To Me In A Dream To Tell Me How To Win Arguments. Wait — It Was A Video.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.738
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.738
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.737
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.166,
+          "validation_accuracy_of_average": 0.7777
+        }
+      }
+    },
+    {
+      "id": 9,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 5e-06,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def shared_words(a, b):\n        ta = set(str(a).lower().split())\n        tb = set(str(b).lower().split())\n        return ' '.join(sorted(ta & tb))\n    out['headline_A'] = [f'{a} [SHARED] {shared_words(a, b)} [LEN] {len(str(a).split())}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f'{b} [SHARED] {shared_words(a, b)} [LEN] {len(str(b).split())}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7606382978723404,
+        "f1_macro": 0.7604102591987167,
+        "balanced_accuracy": 0.7603327309209662
+      },
+      "runtime_seconds": 330.6,
+      "notes": "best epoch 5; validation score per epoch [0.5766, 0.71596, 0.75106, 0.75957, 0.76064]",
+      "error": null,
+      "reason": "The last three experiments (6,7,8) are all data changes and the best score has not improved by more than one standard error (exp7 0.7766 vs exp2 0.76702, +0.0096 < SE 0.0136), so the next experiment must be model or training. All catalog transformer checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. Training is the remaining category. Between the two training candidates, lowering the learning rate to 5e-6 for 5 epochs on the exp7 representation is more plausible than batch_size 64 because exp7 has a mild train-validation gap of 0.0614 and a lower learning rate directly targets overfitting; batch-size changes are weaker and training tweaks rarely beat the best, but this is the best allowed lever.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6957561553292871,
+              "mean_gradient_norm_before_clip": 1.5889688695653035,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                4.254098360655738e-06,
+                4.254098360655738e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 467,
+                "1": 473
+              },
+              "validation_mean_confidence": 0.5005345344543457,
+              "validation_score": 0.5765957446808511
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6874171664608256,
+              "mean_gradient_norm_before_clip": 2.1254612589847146,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.1905737704918033e-06,
+                3.1905737704918033e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 470,
+                "1": 470
+              },
+              "validation_mean_confidence": 0.600147545337677,
+              "validation_score": 0.7159574468085106
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.5756487086040114,
+              "mean_gradient_norm_before_clip": 11.331435721733667,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.127049180327869e-06,
+                2.127049180327869e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 453,
+                "1": 487
+              },
+              "validation_mean_confidence": 0.734660267829895,
+              "validation_score": 0.7510638297872341
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.506434205619273,
+              "mean_gradient_norm_before_clip": 13.304564338198976,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.0635245901639344e-06,
+                1.0635245901639344e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 447,
+                "1": 493
+              },
+              "validation_mean_confidence": 0.7733893394470215,
+              "validation_score": 0.7595744680851064
+            },
+            {
+              "epoch": 5,
+              "training_loss": 0.4726027905933829,
+              "mean_gradient_norm_before_clip": 14.129676045598211,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 452,
+                "1": 488
+              },
+              "validation_mean_confidence": 0.7979203462600708,
+              "validation_score": 0.7606382978723404
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.808,
+          "validation_accuracy": 0.7606,
+          "generalization_gap": 0.0474
+        },
+        "recall_per_class": {
+          "0": 0.7473,
+          "1": 0.7734
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              343,
+              116
+            ],
+            [
+              109,
+              372
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8263,
+          "mean_when_wrong": 0.7076
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.965
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.957
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.957
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.956
+          },
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.948
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.948
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.0819,
+          "validation_accuracy_of_average": 0.7766
+        }
+      }
+    },
+    {
+      "id": 10,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    stop = set('a an the is are was were be been being have has had do does did but and or because as until while of at by for with about against between into through during before after above below to from up down in out on off over under again further then once here there when where why how all any both each few more most other some such no nor not only own same so than too very can will just don should now'.split())\n    def toks(s):\n        return [w.lower() for w in str(s).split() if w.lower() not in stop]\n    def feats(a, b):\n        ta = toks(a)\n        tb = toks(b)\n        sa = set(ta)\n        sb = set(tb)\n        shared = sa & sb\n        union = sa | sb\n        ratio = len(shared) / max(1, len(union))\n        tags = []\n        tags.append(f'[OVR {ratio:.2f}]')\n        tags.append(f'[SHN {len(shared)}]')\n        tags.append(f'[LEND {abs(len(str(a).split()) - len(str(b).split()))}]')\n        if '?' in str(a) and '?' in str(b):\n            tags.append('[BOTH_Q]')\n        if any(ch.isdigit() for ch in str(a)) and any(ch.isdigit() for ch in str(b)):\n            tags.append('[BOTH_NUM]')\n        return ' '.join(tags)\n    out['headline_A'] = [f'{a} {feats(a, b)}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f'{b} {feats(a, b)}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5,
+        "f1_macro": 0.4998165918693591,
+        "balanced_accuracy": 0.5007224418989125
+      },
+      "runtime_seconds": 199.9,
+      "notes": "best epoch 2; validation score per epoch [0.49468, 0.5, 0.49468]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early",
+      "error": null,
+      "reason": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not helped: exp4 0.76596, exp8 0.74255, exp9 0.76064, and priors say training tweaks rarely beat the best. All catalog transformer checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE. The most plausible remaining lever is a refined row-wise comparison representation: candidate 1 builds on exp7's shared-word/length cue with symmetric content-word overlap ratio, shared content-word count, length difference, and both-question/both-number flags. Candidate 2 is just a training extension and is unlikely to help. Runner checks passed for candidate 1.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6951527608731988,
+              "mean_gradient_norm_before_clip": 1.4419562005398356,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 552,
+                "1": 388
+              },
+              "validation_mean_confidence": 0.5000078082084656,
+              "validation_score": 0.4946808510638298
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6940422849243857,
+              "mean_gradient_norm_before_clip": 1.1803576142342334,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 499,
+                "1": 441
+              },
+              "validation_mean_confidence": 0.5000070929527283,
+              "validation_score": 0.5
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6941157442778654,
+              "mean_gradient_norm_before_clip": 1.1480732764582184,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 556,
+                "1": 384
+              },
+              "validation_mean_confidence": 0.5000102519989014,
+              "validation_score": 0.4946808510638298
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true,
+          "collapsed": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.5225,
+          "validation_accuracy": 0.5,
+          "generalization_gap": 0.0225
+        },
+        "recall_per_class": {
+          "0": 0.5316,
+          "1": 0.4699
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              244,
+              215
+            ],
+            [
+              255,
+              226
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5,
+          "mean_when_wrong": 0.5
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "If We Want Her To Stop Crying, We’re All Going To Have To Do Our Part",
+            "headline_B": "A Grown Man Gets Weird With A Young Girl For The Good Of The Planet",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "How Complimenting Yourself Creates Positive Change In Other People",
+            "headline_B": "Why Don't More Moms Talk To Their Daughters Like This Famous Actress Talks To Hers?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "Save About $10 A Day AND Not Feel Wrong For Scarfing A Blueberry Cake Donut? I'm In.",
+            "headline_B": "Why I’ll Never Flip Off Another Cyclist Who Runs A Red Light On Me Ever Again. Maybe.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "The Guts Of Pretty Much All Conversations I Have With People Who Shop At Walmart",
+            "headline_B": "The Downward Spiral Of The Walmart Economy In One Funny-But-Not-So-Funny Cartoon",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "Three people named Jenny, Victor, and Julie took a chance on a better life. They got the opposite.",
+            "headline_B": "Modern day human slavery takes many forms. Here are three of them.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "In the middle of a drought, they found water in the desert. So why'd they send it away?",
+            "headline_B": "How Nestlé is using a Native American tribe's land to get away with draining California dry.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.4851,
+          "validation_accuracy_of_average": 0.7766
+        }
+      }
+    },
+    {
+      "id": 11,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def toks(s):\n        return [w.lower() for w in str(s).split()]\n    def shared(a, b):\n        sa = set(toks(a))\n        sb = set(toks(b))\n        return ' '.join(sorted(sa & sb))\n    def unique(a, b):\n        sa = set(toks(a))\n        sb = set(toks(b))\n        return ' '.join(sorted(sa - sb))\n    def lendiff(a, b):\n        return abs(len(str(a).split()) - len(str(b).split()))\n    out['headline_A'] = [f'{a} [SHARED] {shared(a, b)} [UNIQUE] {unique(a, b)} [LEND] {lendiff(a, b)}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f'{b} [SHARED] {shared(a, b)} [UNIQUE] {unique(b, a)} [LEND] {lendiff(a, b)}' for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7606382978723404,
+        "f1_macro": 0.7599316230778923,
+        "balanced_accuracy": 0.7597846715493775
+      },
+      "runtime_seconds": 260.6,
+      "notes": "best epoch 2; validation score per epoch [0.61489, 0.76064, 0.74787]",
+      "error": null,
+      "reason": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not beaten exp7 (exp4 0.76596, exp8 0.74255, exp9 0.76064), and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. The most plausible remaining lever is representation: exp7's shared-word/length feature is the only non-noise-looking gain, while exp10's more complex numeric tags collapsed to 0.5. Candidate 1 adds actual unique words and length difference to exp7's representation, making the headline contrast more explicit without the disruptive numeric tags that collapsed exp10. The training candidate (batch_size 16) has a poor prior and is unlikely to help.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6952762747798938,
+              "mean_gradient_norm_before_clip": 1.3760053217411041,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 475,
+                "1": 465
+              },
+              "validation_mean_confidence": 0.5003358125686646,
+              "validation_score": 0.6148936170212767
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6498649058076592,
+              "mean_gradient_norm_before_clip": 5.16215870649026,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 430,
+                "1": 510
+              },
+              "validation_mean_confidence": 0.7378196120262146,
+              "validation_score": 0.7606382978723404
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.5202717164484453,
+              "mean_gradient_norm_before_clip": 10.739593867629651,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 440,
+                "1": 500
+              },
+              "validation_mean_confidence": 0.7799291610717773,
+              "validation_score": 0.747872340425532
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.7295,
+          "validation_accuracy": 0.7606,
+          "generalization_gap": -0.0311
+        },
+        "recall_per_class": {
+          "0": 0.7233,
+          "1": 0.7963
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              332,
+              127
+            ],
+            [
+              98,
+              383
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7569,
+          "mean_when_wrong": 0.677
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Jessica Biel Comes Out Of The Bathroom Closet",
+            "headline_B": "Jessica Biel Goes To Bathroom. Just Kidding. She Wouldn't Do That.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.908
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.903
+          },
+          {
+            "headline_A": "Most Pass Through Small Lil' Towns Like These. Here’s Why Some People Stay.",
+            "headline_B": "Where The Heck Is Central Appalachia And Why Should We Care About What’s Going On There?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.899
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.889
+          },
+          {
+            "headline_A": "How Do You Bring World Leaders To Tears? Like *This*",
+            "headline_B": "Her Country Is *Literally* Sinking Under Water. But It's Everyone Else In The Room That's Crying.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.889
+          },
+          {
+            "headline_A": "This Guy Wants Everyone To Pain Their Thumbnails Red So They'll Stop Texting While Driving",
+            "headline_B": "Who Knew A Bottle Of Red Nail Polish Might Be Responsible For Saving Lives?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.888
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.1223,
+          "validation_accuracy_of_average": 0.7702
+        }
+      }
+    },
+    {
+      "id": 12,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    def shared_words(a, b):\n        ta = set(str(a).lower().split())\n        tb = set(str(b).lower().split())\n        sw = ' '.join(sorted(ta & tb))\n        return sw if sw else 'none'\n    out['headline_A'] = [f'{a} Shared words: {shared_words(a, b)}. Length: {len(str(a).split())}.' for a, b in zip(df['headline_A'], df['headline_B'])]\n    out['headline_B'] = [f'{b} Shared words: {shared_words(a, b)}. Length: {len(str(b).split())}.' for a, b in zip(df['headline_A'], df['headline_B'])]\n    return out",
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7627659574468085,
+        "f1_macro": 0.7626238433829217,
+        "balanced_accuracy": 0.7626110273169098
+      },
+      "runtime_seconds": 203.0,
+      "notes": "best epoch 3; validation score per epoch [0.64681, 0.75957, 0.76277]",
+      "error": null,
+      "reason": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no confirmed improvement. Training tweaks have not beaten exp7: exp4 0.76596, exp8 0.74255, exp9 0.76064. The exp2+exp7 ensemble average is 0.7819, only +0.0053 over exp7, below one SE, so an ensemble is not justified. The only plausible remaining lever is a data refinement of exp7's shared-word/length representation. I choose a concise natural-language version of the review candidate: it keeps exp7's useful shared-word signal but replaces bracket tags with natural phrases and explicitly says 'none' when there is no overlap, while avoiding the verbose sentence that risks diluting the headlines.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6956101821899529,
+              "mean_gradient_norm_before_clip": 1.4271053049950242,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.09016393442623e-06,
+                7.09016393442623e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 473,
+                "1": 467
+              },
+              "validation_mean_confidence": 0.5006315112113953,
+              "validation_score": 0.6468085106382979
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6235492511903388,
+              "mean_gradient_norm_before_clip": 6.887408454445798,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.545081967213115e-06,
+                3.545081967213115e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 465,
+                "1": 475
+              },
+              "validation_mean_confidence": 0.759757936000824,
+              "validation_score": 0.7595744680851064
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.49130383274265405,
+              "mean_gradient_norm_before_clip": 12.50043612959757,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 458,
+                "1": 482
+              },
+              "validation_mean_confidence": 0.792721152305603,
+              "validation_score": 0.7627659574468085
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8095,
+          "validation_accuracy": 0.7628,
+          "generalization_gap": 0.0467
+        },
+        "recall_per_class": {
+          "0": 0.756,
+          "1": 0.7692
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              347,
+              112
+            ],
+            [
+              111,
+              370
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8215,
+          "mean_when_wrong": 0.7002
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.959
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.958
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.954
+          },
+          {
+            "headline_A": "I Guess We Shouldn't Be Surprised That An Evil Oil Company Acted Evilly",
+            "headline_B": "B.P. Didn't Actually Clean Up The Oil They Spilled, They Just Covered It Up For A Few Years",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.952
+          },
+          {
+            "headline_A": "Do you love stories about challenge, hope, and change? The stories have it all.",
+            "headline_B": "‘Women hold up half the sky’ are beautiful words, and they’ve inspired a beautiful movement.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.947
+          },
+          {
+            "headline_A": "This Guy Wants Everyone To Pain Their Thumbnails Red So They'll Stop Texting While Driving",
+            "headline_B": "Who Knew A Bottle Of Red Nail Polish Might Be Responsible For Saving Lives?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.944
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.0883,
+          "validation_accuracy_of_average": 0.7787
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 7,
+    "algorithm": "transformer_finetune",
+    "parameters": {
+      "model_name": "roberta-base",
+      "epochs": 3,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": true,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+    },
+    "validation_metrics": {
+      "accuracy": 0.776595744680851,
+      "f1_macro": 0.7762300545481752,
+      "balanced_accuracy": 0.7760747172511879
+    },
+    "searched_parameters": null,
+    "rule": "highest validation accuracy (0.7766); one standard error on 940 validation rows = 0.0136"
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261121-120449-headlines-2caf95\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7521658415841584,
+    "f1_macro": 0.7521400016371884,
+    "balanced_accuracy": 0.7522052286585308
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 25,
+    "input_tokens": 346834,
+    "output_tokens": 206219,
+    "cost_rmb": "8.563271807904",
+    "budget_rmb": "20",
+    "unresolved_calls": 0,
+    "calls_booked_at_upper_bound": 0,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "research_notes": [
+    {
+      "before_experiment": 1,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "No experiments yet. The validation SE is 0.0141, so only differences above about 0.014 are meaningful. Classes are balanced (0.503 majority), so chance is about 0.503. Headlines are short (mean ~15 words, max 195 chars), so max_length 128 is ample. The main initial hypothesis is that a pretrained transformer can capture the relation between the two headlines. I would start with a safe fine-tune at lr 1e-5 rather than the catalog default 2e-5, because base-size transformer runs at 2e-5 or above often collapse. I would not propose a data candidate now: raw pretrained text is the strong representation, and pair-swap augmentation is likely inappropriate because the examples suggest a symmetric same-story relation, so swapping would not flip the label. A training variation is only useful as a fallback if the first run overfits or is unstable.",
+          "bottleneck": "Unknown whether pretrained transformer semantics fit the headline-pair task; model choice is the main lever, not data noise.",
+          "fact_check": [
+            {
+              "claim": "Validation standard error is 0.0141, so differences below about 0.014 are noise.",
+              "evidence": "noise: validation_standard_error 0.0141",
+              "verified": true
+            },
+            {
+              "claim": "Classes are balanced: 4175 vs 4126, majority fraction 0.503.",
+              "evidence": "data profile: class_distribution {'1': 4175, '0': 4126}, majority_class_fraction 0.503",
+              "verified": true
+            },
+            {
+              "claim": "Headlines are short: mean words about 15 and max characters 195.",
+              "evidence": "data profile: headline_A mean_words 14.9777, headline_B max_characters 195",
+              "verified": true
+            },
+            {
+              "claim": "Training has 8301 rows and validation 940 rows.",
+              "evidence": "data profile: train_rows 8301, validation_rows 940",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "No experiments yet, so start with the strongest likely text baseline. A pretrained transformer fine-tuned on the headline pair should capture semantics and relation between the two inputs. Use distilroberta-base for speed on the available GPU, max_length 128 since headlines are short, and learning_rate 1e-5 instead of the default 2e-5 because base-size transformer runs at 2e-5 or above often collapse to chance. Pair-swap augmentation is not enabled because the task does not state that swapping the two headlines reverses the label."
+    },
+    {
+      "before_experiment": 2,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Experiment 1 fine-tuned distilroberta-base at lr 1e-5 without pair-swap and stayed near chance: validation accuracy 0.52234 vs the validation majority baseline 0.5117, with SE 0.0163. Training loss barely moved (0.6959 to 0.6931), so the model did not learn the headline relation. This matches the prior that text pairs whose label compares the two inputs need pair-swap augmentation; without it fine-tuning often stays near chance. The examples are consistent with an order-sensitive label, so swapping would flip the label. The top candidate is therefore a data change: enable pair_swap_augmentation. A larger model is the second candidate, keeping pair-swap on, because capacity may help once the task is learnable. A training search is third and lower priority; it should also keep pair-swap on. I would not propose a pure training tweak without pair-swap, because the first run did not learn at all.",
+          "bottleneck": "The model is not learning the relation between the two headlines; the most likely missing piece is pair-swap augmentation for an order-sensitive label, not model capacity or regularization.",
+          "fact_check": [
+            {
+              "claim": "Experiment 1 validation accuracy 0.52234 is near the validation majority baseline 0.5117.",
+              "evidence": "experiment 1: validation accuracy 0.52234; notes: COLLAPSED: no better than always predicting the majority class (0.5117)",
+              "verified": true
+            },
+            {
+              "claim": "Validation standard error is 0.0163.",
+              "evidence": "noise: validation_standard_error 0.0163",
+              "verified": true
+            },
+            {
+              "claim": "Training loss barely moved from 0.6959104825970409 to 0.6931075947483739.",
+              "evidence": "experiment 1: epoch 1 training_loss 0.6959104825970409, epoch 3 training_loss 0.6931075947483739",
+              "verified": true
+            },
+            {
+              "claim": "Classes are balanced with majority fraction 0.503.",
+              "evidence": "data profile: majority_class_fraction 0.503",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 1 runtime was 56.4 seconds for 3 epochs.",
+              "evidence": "experiment 1: runtime_seconds 56.4",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Experiment 1 fine-tuned distilroberta-base without pair-swap and stayed near chance (validation accuracy 0.52234 vs majority baseline 0.5117, SE 0.0163; training loss barely moved from 0.6959 to 0.6931). Its confident mistakes all have true label 0 for pairs where headline_A is the clickbait-style version and headline_B is the informative version, e.g. 'Dear Men...' vs 'To The Men...' and 'Talking Toys...' vs '41 Seconds...'. This implies the label is order-sensitive (which headline is clickbait), so swapping the two headlines flips the label. The prior says such two-column comparison tasks need pair-swap augmentation. I choose roberta-base with pair-swap rather than distilroberta with pair-swap because roberta-base is the strongest English model in the catalog and the prior says clear gains come from larger pretrained models; combining the likely missing augmentation with a stronger model gives the best expected validation score. Learning rate 1e-5 is safe for a base-size model, and runtime is cheap."
+    },
+    {
+      "before_experiment": 3,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Experiment 1 (distilroberta, no swap) collapsed near chance at 0.5223 vs majority 0.5117. Experiment 2 (roberta-base, pair-swap) reached 0.7670, confirming the order-sensitive label and the value of pair-swap augmentation. The train-vs-validation gap is 0.052 (0.819 vs 0.767), so there is mild overfitting but no severe instability. Validation SE is 0.0138, so only differences above about 0.014 are meaningful. The main remaining levers are an untried pretrained checkpoint and a slower training schedule. I do not propose a data candidate: raw pretrained text plus pair-swap is already the strong representation, and no feature-engineering hypothesis is supported by the error analysis.",
+          "bottleneck": "Pretrained checkpoint fit and mild overfitting; representation is adequate after pair-swap augmentation.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 validation accuracy is 0.76702 with pair-swap augmentation.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76702, parameters pair_swap_augmentation true",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 1 collapsed near the majority baseline: validation accuracy 0.52234 vs 0.5117.",
+              "evidence": "experiment 1: validation accuracy 0.52234; notes COLLAPSED: no better than always predicting the majority class (0.5117)",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 has a generalization gap of 0.052.",
+              "evidence": "experiment 2: fit train_accuracy_on_sample 0.819, validation_accuracy 0.767, generalization_gap 0.052",
+              "verified": true
+            },
+            {
+              "claim": "Validation standard error is 0.0138.",
+              "evidence": "noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Non-ASCII fraction is about 0.1 in both headline columns.",
+              "evidence": "data profile: headline_A non_ascii_fraction 0.0975, headline_B non_ascii_fraction 0.1",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Experiment 2 (roberta-base with pair-swap augmentation) is best at validation accuracy 0.76702, with SE 0.0138. The proposed training tweak (lr 5e-6, 5 epochs) is unlikely to beat this by more than one SE: prior evidence says training tweaks of a working model rarely do, while model changes are the more promising lever. The only untried pretrained checkpoint is bert-base-multilingual-cased; the data has non-ASCII fraction near 0.1, so a multilingual encoder may handle any non-English headlines better. An ensemble of experiments 1 and 2 gives only 0.7681, not a clear gain over 0.7670. Therefore try the multilingual model with the same safe learning rate and pair-swap augmentation."
+    },
+    {
+      "before_experiment": 4,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best is exp2 roberta-base with pair-swap at 0.7670. Exp3 multilingual is significantly lower (0.7085, -0.0585 > SE 0.0138). Exp2 has mild overfit gap 0.052. Data category: raw pretrained text plus pair-swap is already strong; no feature-engineering hypothesis is supported by the errors. Model category: all catalog checkpoints are tried; exp2+exp3 average is 0.7649, lower than best, and exp2+exp1 average 0.7681 is only +0.0011, so no ensemble gain. Training is the only plausible lever: lower encoder lr and longer schedule may reduce mild overfitting, though priors say training tweaks rarely beat by >1 SE.",
+          "bottleneck": "Mild overfitting of the best roberta-base model; representation and model diversity are adequate or limited.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 is best at validation accuracy 0.76702 with pair_swap_augmentation true.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76702, parameters pair_swap_augmentation true",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 3 validation accuracy 0.70851 is 0.0585 below experiment 2, larger than the validation standard error 0.0138.",
+              "evidence": "experiment 3: validation_metrics accuracy 0.70851; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 has a generalization gap of 0.052.",
+              "evidence": "experiment 2: fit generalization_gap 0.052",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 3 gives validation accuracy 0.7649, lower than the best single model.",
+              "evidence": "experiment 3: versus_best validation_accuracy_of_average 0.7649",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 1 collapsed near the majority baseline 0.5117 with validation accuracy 0.52234.",
+              "evidence": "experiment 1: validation_metrics accuracy 0.52234; notes COLLAPSED: no better than always predicting the majority class (0.5117)",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Experiment 2 (roberta-base, pair-swap) is best at validation accuracy 0.7670. Experiment 3 (multilingual) is significantly lower at 0.7085, and averaging experiments 2 and 1 gives only 0.7681 (+0.0011, below the validation SE 0.0138), so an ensemble is not worthwhile. All catalog pretrained checkpoints have been tried, and raw text with pair-swap is already a strong representation, so data/model changes are unpromising. The best remaining lever is a training change to reduce the mild overfitting of experiment 2 (generalization gap 0.052): keep roberta-base with pair-swap but lower the encoder learning rate and train longer."
+    },
+    {
+      "before_experiment": 5,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp4 training change (encoder_lr_scale 0.5, 5 epochs) is 0.76596, only 0.00106 away, below the validation SE 0.0138, so it is noise. Exp3 multilingual is significantly worse at 0.70851. Exp1 without pair-swap collapsed. Pair-swap and roberta-base are confirmed; training tweaks have not moved validation. The clearest remaining representation issue is truncation: headline_B max is 195 characters but max_length is 128. Model category is unpromising: all catalog checkpoints have been tried, and the exp2+exp4 average is 0.7745, only +0.0075 over best, below one SE. Training category is weak but a batch-size change is the only untried training lever.",
+          "bottleneck": "Input truncation of headline_B; model diversity is exhausted and training tweaks have not improved validation.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 is best at validation accuracy 0.76702 with roberta-base and pair_swap_augmentation true.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76702, parameters model_name roberta-base, pair_swap_augmentation true",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 4 validation accuracy 0.76596 is only 0.00106 below experiment 2, less than the validation standard error 0.0138.",
+              "evidence": "experiment 4: validation_metrics accuracy 0.76596; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 3 validation accuracy 0.70851 is 0.0585 below experiment 2.",
+              "evidence": "experiment 3: validation_metrics accuracy 0.70851; experiment 2: validation_metrics accuracy 0.76702",
+              "verified": true
+            },
+            {
+              "claim": "headline_B has max_characters 195 while experiment 2 used max_length 128.",
+              "evidence": "data profile: headline_B max_characters 195; experiment 2: parameters max_length 128",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 4 gives validation accuracy 0.7745, only 0.0075 above the best single model.",
+              "evidence": "experiment 4: versus_best validation_accuracy_of_average 0.7745; experiment 2: validation_metrics accuracy 0.76702",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp4's training tweak is only 0.00106 away, below the validation SE 0.0138, and exp3 multilingual is clearly worse. The review's fact-check confirms headline_B max is 195 characters while exp2 used max_length 128, so some discriminative suffix may be truncated. This is a data/representation change rather than another weak training tweak, and it is the most plausible remaining lever. Ensemble of exp2+exp4 gives only +0.0075, below one SE, so not worth it yet."
+    },
+    {
+      "before_experiment": 6,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best remains exp2 roberta-base pair-swap at 0.76702. Exp5 max_length 256 reproduced exp2 exactly (disagreement 0.0), so truncation is not the bottleneck. Exp4 training change is 0.76596, within noise (SE 0.0138). Exp3 multilingual is 0.70851, clearly worse. Ensemble exp2+exp4 gives 0.7745, only +0.0075 below one SE, so not worth. Model category is exhausted: all catalog checkpoints tried and ensemble gain not clear. Remaining candidates are weak; training batch size and explicit style features are the only untried levers.",
+          "bottleneck": "No strong bottleneck; best model has mild overfitting (gap 0.052) and remaining differences are within validation noise.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 is best at validation accuracy 0.76702 with roberta-base and pair_swap_augmentation true.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76702, parameters model_name roberta-base, pair_swap_augmentation true",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 5 with max_length 256 is identical to experiment 2 (validation accuracy 0.76702, prediction_disagreement 0.0).",
+              "evidence": "experiment 5: validation_metrics accuracy 0.76702, versus_best prediction_disagreement 0.0",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 4 validation accuracy 0.76596 is only 0.00106 below experiment 2, less than validation standard error 0.0138.",
+              "evidence": "experiment 4: validation_metrics accuracy 0.76596; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 4 gives validation accuracy 0.7745, only 0.0075 above best.",
+              "evidence": "experiment 4: versus_best validation_accuracy_of_average 0.7745; experiment 2: validation_metrics accuracy 0.76702",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 3 validation accuracy 0.70851 is 0.0585 below experiment 2.",
+              "evidence": "experiment 3: validation_metrics accuracy 0.70851; experiment 2: validation_metrics accuracy 0.76702",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp5 max_length 256 reproduced exp2 exactly (disagreement 0.0), so truncation is not the bottleneck. Exp4 training tweak is 0.76596, within the validation SE 0.0138, and exp3 multilingual is clearly worse at 0.70851. The exp2+exp4 ensemble is only +0.0075, below one SE, so not worth running. The last three experiments cover model, training, and data, so no category restriction applies. Given priors that training tweaks rarely beat a working model while representation changes can help, the most plausible remaining lever is explicit style markers for question/number/WH-start/length cues. I prepend the markers so they are not truncated for long headlines."
+    },
+    {
+      "before_experiment": 7,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best remains exp2/5 roberta-base with pair-swap at 0.76702. Exp5 max_length 256 is identical (disagreement 0.0), so truncation is not the bottleneck. Exp4 training tweak 0.76596 and exp6 style tags 0.75532 are within the validation SE 0.0138; exp3 multilingual is clearly worse. The exp2+exp4 ensemble average is 0.7745, only +0.0075 below one SE, so not worth. Model category is exhausted: all catalog checkpoints tried and no ensemble gain. Remaining plausible levers are weak: a training method not yet tried (freeze encoder first) and a data representation that adds explicit row-wise comparison cues without replacing the original sentence pair.",
+          "bottleneck": "No strong bottleneck; best model mildly overfits (gap 0.052) and remaining differences are within validation noise.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 is best at validation accuracy 0.76702 with roberta-base and pair_swap_augmentation true.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76702, parameters model_name roberta-base, pair_swap_augmentation true",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 5 with max_length 256 is identical to experiment 2 (validation accuracy 0.76702, prediction_disagreement 0.0).",
+              "evidence": "experiment 5: validation_metrics accuracy 0.76702, versus_best prediction_disagreement 0.0",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 4 validation accuracy 0.76596 is only 0.00106 below experiment 2, less than validation standard error 0.0138.",
+              "evidence": "experiment 4: validation_metrics accuracy 0.76596; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 6 style-tag feature_code validation accuracy 0.75532 is 0.0117 below experiment 2, within one standard error.",
+              "evidence": "experiment 6: validation_metrics accuracy 0.75532; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 4 gives validation accuracy 0.7745, only 0.0075 above best, below one standard error.",
+              "evidence": "experiment 4: versus_best validation_accuracy_of_average 0.7745; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0138",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best remains exp2/5 roberta-base with pair-swap at validation accuracy 0.76702. Exp4 training tweak (0.76596) and exp6 style tags (0.75532) are within the validation SE 0.0138, and the exp2+exp4 ensemble average is only +0.0075, below one SE, so an ensemble is not justified. Priors favor representation changes over further training tweaks. The proposed data change adds row-wise shared-word and length cues at the end of each headline; unlike exp6's prepended style tags, this is safe under pair-swap because each headline carries its own length and shared words are symmetric. max_length 256 avoids truncation after appending cues."
+    },
+    {
+      "before_experiment": 8,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best exp7 (0.7766) is only 0.0096 above exp2 (0.76702), below the validation SE 0.0136, so the shared-word/length feature is not confirmed. The last three experiments are all data changes and the best did not improve by more than one SE, so the next experiment must be model or training. Model category is exhausted: all three catalog checkpoints have been tried, and the exp2+exp7 average is 0.7819, only +0.0053 over exp7, below one SE with near-identical members (disagreement 0.0926), so an ensemble is not justified. Training is the only remaining allowed category. The best model mildly overfits (exp7 gap 0.0614), so a small Optuna search over learning rate and freeze_encoder_epochs on the reliable roberta-base pair-swap baseline is the most reasonable next step.",
+          "bottleneck": "No strong bottleneck; mild overfitting and validation noise dominate. Model family is exhausted and data changes are unconfirmed; training is the only untried allowed lever.",
+          "fact_check": [
+            {
+              "claim": "Experiment 7 is the best at validation accuracy 0.7766.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 is only 0.0096 above experiment 2 (0.76702), below the validation standard error 0.0136.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0136",
+              "verified": true
+            },
+            {
+              "claim": "The last three experiments (5, 6, 7) all have change_type data.",
+              "evidence": "experiment 5: change_type data; experiment 6: change_type data; experiment 7: change_type data",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 7 gives 0.7819, only 0.0053 above experiment 7.",
+              "evidence": "experiment 7: versus_best validation_accuracy_of_average 0.7819; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 has a train-validation gap of 0.0614.",
+              "evidence": "experiment 7: fit generalization_gap 0.0614",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best exp7 (0.7766) is only +0.0096 over exp2, below the validation SE 0.0136, and the last three experiments are all data changes, so the next must be model or training. All catalog checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. Training is the remaining allowed category; transformer_finetune does not support search, so I run a single training change on the exp7 representation: freeze the encoder for the first epoch and extend to 4 epochs to warm up the head and reduce the 0.0614 train-validation gap."
+    },
+    {
+      "before_experiment": 9,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no confirmed improvement. The last three experiments (6, 7, 8) all have change_type data, so the next experiment must be model or training. Model category is not promising: all three catalog checkpoints have been tried, and the exp2+exp7 ensemble average is 0.7819, only +0.0053 over exp7, below one SE. Training is the only viable category. Exp8 freeze_encoder_epochs=1 hurt (0.74255), and exp4 encoder_lr_scale=0.5 was within noise (0.76596). The best model mildly overfits (exp7 gap 0.0614), so a lower learning rate is the most plausible training lever; a larger batch is a weaker second option.",
+          "bottleneck": "Mild overfitting and validation noise dominate; model family is exhausted and data changes are unconfirmed. Training is the only remaining allowed lever.",
+          "fact_check": [
+            {
+              "claim": "Experiment 7 is the best at validation accuracy 0.7766.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 is only 0.0096 above experiment 2 (0.76702), below the validation standard error 0.0136.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0136",
+              "verified": true
+            },
+            {
+              "claim": "The last three experiments (6, 7, 8) all have change_type data.",
+              "evidence": "experiment 6: change_type data; experiment 7: change_type data; experiment 8: change_type data",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 7 gives 0.7819, only 0.0053 above experiment 7.",
+              "evidence": "experiment 7: versus_best validation_accuracy_of_average 0.7819; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 8 with freeze_encoder_epochs=1 and epochs=4 scored 0.74255, below experiment 7.",
+              "evidence": "experiment 8: validation_metrics accuracy 0.74255; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "The last three experiments (6,7,8) are all data changes and the best score has not improved by more than one standard error (exp7 0.7766 vs exp2 0.76702, +0.0096 < SE 0.0136), so the next experiment must be model or training. All catalog transformer checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. Training is the remaining category. Between the two training candidates, lowering the learning rate to 5e-6 for 5 epochs on the exp7 representation is more plausible than batch_size 64 because exp7 has a mild train-validation gap of 0.0614 and a lower learning rate directly targets overfitting; batch-size changes are weaker and training tweaks rarely beat the best, but this is the best allowed lever."
+    },
+    {
+      "before_experiment": 10,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Exp7's shared-word/length representation is unconfirmed. Training changes did not beat exp7: exp8 freeze_encoder_epochs=1 scored 0.74255, exp9 lr 5e-6 scored 0.76064, exp4 encoder_lr_scale=0.5 scored 0.76596. Model category is not proposed: all three catalog checkpoints have been tried, and the exp2+exp7 ensemble average is 0.7819, only +0.0053 over exp7, below one SE. Last three change types are data, data, training, so no forced category. Remaining plausible levers are a refined row-wise comparison representation and a minimal training extension of the best run.",
+          "bottleneck": "No confirmed bottleneck; validation noise dominates. Best model mildly overfits (exp7 gap 0.0614), and most differences are within noise. The likely real lever is representation of headline similarity, but it is unproven.",
+          "fact_check": [
+            {
+              "claim": "Experiment 7 is best at validation accuracy 0.7766.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 exceeds experiment 2 by 0.0096, below the validation standard error 0.0136.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0136",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 9 training change scored 0.76064, 0.01596 below experiment 7.",
+              "evidence": "experiment 9: validation_metrics accuracy 0.76064; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 7 gives 0.7819, only 0.0053 above experiment 7.",
+              "evidence": "experiment 7: versus_best validation_accuracy_of_average 0.7819; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "The last three change types are data, data, training.",
+              "evidence": "experiment 7: change_type data; experiment 8: change_type data; experiment 9: change_type training",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not helped: exp4 0.76596, exp8 0.74255, exp9 0.76064, and priors say training tweaks rarely beat the best. All catalog transformer checkpoints have been tried, and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE. The most plausible remaining lever is a refined row-wise comparison representation: candidate 1 builds on exp7's shared-word/length cue with symmetric content-word overlap ratio, shared content-word count, length difference, and both-question/both-number flags. Candidate 2 is just a training extension and is unlikely to help. Runner checks passed for candidate 1."
+    },
+    {
+      "before_experiment": 11,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best exp7 (0.7766) is unconfirmed: only +0.0096 over exp2 (0.76702), below the validation SE 0.0136. Training tweaks did not beat exp7 (exp4 0.76596, exp8 0.74255, exp9 0.76064). Model category is weak: all three catalog checkpoints have been tried, and the exp2+exp7 average is 0.7819, only +0.0053 over exp7, below one SE, so an ensemble is not justified. Last three change types are data, training, data, so no forced category. The most plausible lever remains representation: exp7's shared-word/length feature is the only non-noise-looking gain, while exp10's stopword/ratio tags collapsed to 0.5. A refined row-wise comparison adding actual unique words and length difference to exp7's shared words may make the contrast explicit without the disruptive numeric tags that collapsed exp10. A smaller-batch training run on exp7's representation is a fallback, but training tweaks have a poor prior.",
+          "bottleneck": "No confirmed bottleneck; validation noise dominates. Best model mildly overfits (exp7 gap 0.0614) and representation differences are unproven.",
+          "fact_check": [
+            {
+              "claim": "Experiment 7 is the best at validation accuracy 0.7766.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 exceeds experiment 2 by 0.0096, below the validation standard error 0.0136.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0136",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 7 gives 0.7819, only 0.0053 above experiment 7.",
+              "evidence": "experiment 7: versus_best validation_accuracy_of_average 0.7819; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Training changes exp4, exp8, exp9 scored 0.76596, 0.74255, 0.76064, all below experiment 7.",
+              "evidence": "experiment 4: validation_metrics accuracy 0.76596; experiment 8: validation_metrics accuracy 0.74255; experiment 9: validation_metrics accuracy 0.76064",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 10's stopword/ratio feature collapsed to validation accuracy 0.5.",
+              "evidence": "experiment 10: validation_metrics accuracy 0.5",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not beaten exp7 (exp4 0.76596, exp8 0.74255, exp9 0.76064), and the exp2+exp7 ensemble average is only +0.0053 over exp7, below one SE, so an ensemble is not justified. The most plausible remaining lever is representation: exp7's shared-word/length feature is the only non-noise-looking gain, while exp10's more complex numeric tags collapsed to 0.5. Candidate 1 adds actual unique words and length difference to exp7's representation, making the headline contrast more explicit without the disruptive numeric tags that collapsed exp10. The training candidate (batch_size 16) has a poor prior and is unlikely to help."
+    },
+    {
+      "before_experiment": 12,
+      "reviews": [
+        {
+          "focus": [
+            "data",
+            "model",
+            "training"
+          ],
+          "analysis": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not beaten exp7: exp4 0.76596, exp8 0.74255, exp9 0.76064. Model category is weak: all three catalog checkpoints have been tried, and the exp2+exp7 ensemble average is 0.7819, only +0.0053 over exp7, below one SE, so an ensemble is not justified. Last three change types are training, data, data, so no forced category. The only non-noise-looking lever is exp7's shared-word/length representation; exp10's numeric tags collapsed to 0.5 and exp11's unique-word addition scored 0.76064. A careful data refinement that keeps exp7's simple lexical overlap but expresses it as a natural-language comparison is the most plausible final experiment. A smaller-batch training run on exp7's representation is a fallback but has a poor prior.",
+          "bottleneck": "No confirmed bottleneck; validation noise dominates. Best model mildly overfits (exp7 gap 0.0614). The only plausible lever is representation of headline similarity, but it is unproven.",
+          "fact_check": [
+            {
+              "claim": "Experiment 7 is the best at validation accuracy 0.7766.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 7 exceeds experiment 2 by 0.0096, below the validation standard error 0.0136.",
+              "evidence": "experiment 7: validation_metrics accuracy 0.7766; experiment 2: validation_metrics accuracy 0.76702; noise: validation_standard_error 0.0136",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 7 gives 0.7819, only 0.0053 above experiment 7.",
+              "evidence": "experiment 7: versus_best validation_accuracy_of_average 0.7819; experiment 7: validation_metrics accuracy 0.7766",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 10 collapsed to 0.5 and experiment 11 scored 0.76064.",
+              "evidence": "experiment 10: validation_metrics accuracy 0.5; experiment 11: validation_metrics accuracy 0.76064",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no confirmed improvement. Training tweaks have not beaten exp7: exp4 0.76596, exp8 0.74255, exp9 0.76064. The exp2+exp7 ensemble average is 0.7819, only +0.0053 over exp7, below one SE, so an ensemble is not justified. The only plausible remaining lever is a data refinement of exp7's shared-word/length representation. I choose a concise natural-language version of the review candidate: it keeps exp7's useful shared-word signal but replaces bracket tags with natural phrases and explicitly says 'none' when there is no overlap, while avoiding the verbose sentence that risks diluting the headlines."
+    }
+  ]
+}
