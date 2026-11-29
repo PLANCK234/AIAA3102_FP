@@ -1,0 +1,626 @@
+{
+ "coupon_train": {
+  "value": 8117,
+  "shown": "8,117",
+  "statement": "Coupon training rows",
+  "evidence": "in_vehicle_coupon_recommendation/info.json"
+ },
+ "coupon_val": {
+  "value": 2030,
+  "shown": "2,030",
+  "statement": "Coupon validation rows",
+  "evidence": "info.json"
+ },
+ "coupon_test": {
+  "value": 2537,
+  "shown": "2,537",
+  "statement": "Coupon test rows",
+  "evidence": "info.json"
+ },
+ "head_train": {
+  "value": 8301,
+  "shown": "8,301",
+  "statement": "Headline training pairs",
+  "evidence": "headlines_ctr_clean/README.md"
+ },
+ "head_val": {
+  "value": 940,
+  "shown": "940",
+  "statement": "Headline validation pairs",
+  "evidence": "README.md"
+ },
+ "head_test": {
+  "value": 3232,
+  "shown": "3,232",
+  "statement": "Headline test pairs",
+  "evidence": "README.md"
+ },
+ "max_pair_tokens": {
+  "value": 86,
+  "shown": "86",
+  "statement": "Longest headline pair in train+val, roberta-base tokenizer, both headlines",
+  "evidence": "measured 2026-11-23 with transformers AutoTokenizer (also distilroberta-base)"
+ },
+ "c_test": {
+  "value": 0.7717776901852582,
+  "shown": "0.7718",
+  "statement": "coupon: test accuracy of the submitted run",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_test_lo": {
+  "value": 0.7550429623564646,
+  "shown": "0.755",
+  "statement": "coupon: lower end of the 95% Wilson interval",
+  "evidence": "computed"
+ },
+ "c_test_hi": {
+  "value": 0.7876906250461743,
+  "shown": "0.788",
+  "statement": "coupon: upper end of the 95% Wilson interval",
+  "evidence": "computed"
+ },
+ "c_val": {
+  "value": 0.765024630541872,
+  "shown": "0.7650",
+  "statement": "coupon: validation accuracy of the delivered model",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_cost": {
+  "value": 8.979199694784,
+  "shown": "8.98",
+  "statement": "coupon: LLM cost in RMB",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_calls": {
+  "value": 21,
+  "shown": "21",
+  "statement": "coupon: LLM calls",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_in": {
+  "value": 357366,
+  "shown": "357,366",
+  "statement": "coupon: input tokens",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_out": {
+  "value": 218340,
+  "shown": "218,340",
+  "statement": "coupon: output tokens",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_minutes": {
+  "value": 86.1,
+  "shown": "86",
+  "statement": "coupon: wall-clock minutes",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_exps": {
+  "value": 9,
+  "shown": "9",
+  "statement": "coupon: experiments run",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_sel": {
+  "value": 9,
+  "shown": "9",
+  "statement": "coupon: id of the delivered experiment",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_trunc": {
+  "value": 1,
+  "shown": "1",
+  "statement": "coupon: replies truncated at the output limit",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_unres": {
+  "value": 0,
+  "shown": "0",
+  "statement": "coupon: calls with unknown usage",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_seeds": {
+  "value": 0,
+  "shown": "0",
+  "statement": "coupon: experiments with a non-default seed",
+  "evidence": "outputs/20261121-120449-coupon-222314/events.jsonl, summary.json"
+ },
+ "c_se_test": {
+  "value": 0.008332300511632267,
+  "shown": "0.0083",
+  "statement": "coupon: test standard error",
+  "evidence": "computed"
+ },
+ "c_se_val": {
+  "value": 0.0094102434807798,
+  "shown": "0.0094",
+  "statement": "coupon: validation standard error at the best score",
+  "evidence": "computed"
+ },
+ "h_test": {
+  "value": 0.7521658415841584,
+  "shown": "0.7522",
+  "statement": "headlines: test accuracy of the submitted run",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_test_lo": {
+  "value": 0.7369872738109148,
+  "shown": "0.737",
+  "statement": "headlines: lower end of the 95% Wilson interval",
+  "evidence": "computed"
+ },
+ "h_test_hi": {
+  "value": 0.7667456873717781,
+  "shown": "0.767",
+  "statement": "headlines: upper end of the 95% Wilson interval",
+  "evidence": "computed"
+ },
+ "h_val": {
+  "value": 0.776595744680851,
+  "shown": "0.7766",
+  "statement": "headlines: validation accuracy of the delivered model",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_cost": {
+  "value": 8.563271807904,
+  "shown": "8.56",
+  "statement": "headlines: LLM cost in RMB",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_calls": {
+  "value": 25,
+  "shown": "25",
+  "statement": "headlines: LLM calls",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_in": {
+  "value": 346834,
+  "shown": "346,834",
+  "statement": "headlines: input tokens",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_out": {
+  "value": 206219,
+  "shown": "206,219",
+  "statement": "headlines: output tokens",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_minutes": {
+  "value": 136.1,
+  "shown": "136",
+  "statement": "headlines: wall-clock minutes",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_exps": {
+  "value": 12,
+  "shown": "12",
+  "statement": "headlines: experiments run",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_sel": {
+  "value": 7,
+  "shown": "7",
+  "statement": "headlines: id of the delivered experiment",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_trunc": {
+  "value": 0,
+  "shown": "0",
+  "statement": "headlines: replies truncated at the output limit",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_unres": {
+  "value": 0,
+  "shown": "0",
+  "statement": "headlines: calls with unknown usage",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_seeds": {
+  "value": 0,
+  "shown": "0",
+  "statement": "headlines: experiments with a non-default seed",
+  "evidence": "outputs/20261121-120449-headlines-2caf95/events.jsonl, summary.json"
+ },
+ "h_se_test": {
+  "value": 0.0075945441174669155,
+  "shown": "0.0076",
+  "statement": "headlines: test standard error",
+  "evidence": "computed"
+ },
+ "h_se_val": {
+  "value": 0.01358561481174996,
+  "shown": "0.0136",
+  "statement": "headlines: validation standard error at the best score",
+  "evidence": "computed"
+ },
+ "c_first": {
+  "value": 0.7497536945812808,
+  "shown": "0.7498",
+  "statement": "coupon exp 1 validation",
+  "evidence": "events.jsonl"
+ },
+ "c_two": {
+  "value": 0.7482758620689656,
+  "shown": "0.7483",
+  "statement": "coupon exp 2 validation",
+  "evidence": "events.jsonl"
+ },
+ "c_three": {
+  "value": 0.7630541871921183,
+  "shown": "0.7631",
+  "statement": "coupon exp 3 validation (venue feature)",
+  "evidence": "events.jsonl"
+ },
+ "h_first": {
+  "value": 0.5223404255319148,
+  "shown": "0.5223",
+  "statement": "headline exp 1 validation (pair-swap off)",
+  "evidence": "events.jsonl"
+ },
+ "h_two": {
+  "value": 0.7670212765957447,
+  "shown": "0.7670",
+  "statement": "headline exp 2 validation (pair-swap on, roberta-base)",
+  "evidence": "events.jsonl"
+ },
+ "h_three": {
+  "value": 0.7085106382978723,
+  "shown": "0.7085",
+  "statement": "headline exp 3 validation (multilingual model)",
+  "evidence": "events.jsonl"
+ },
+ "h_ten": {
+  "value": 0.5,
+  "shown": "0.5000",
+  "statement": "headline exp 10 validation",
+  "evidence": "events.jsonl"
+ },
+ "h_seven_gain": {
+  "value": 0.009574468085106314,
+  "shown": "0.0096",
+  "statement": "exp 7 minus exp 2 validation",
+  "evidence": "computed"
+ },
+ "h_five_same": {
+  "value": 1,
+  "shown": "1",
+  "statement": "exp 5 (max_length 256) scored exactly as exp 2",
+  "evidence": "events.jsonl"
+ },
+ "n_runs": {
+  "value": 25,
+  "shown": "25",
+  "statement": "formal-mode LLM runs, including aborted ones",
+  "evidence": "outputs/*/events.jsonl"
+ },
+ "n_done": {
+  "value": 20,
+  "shown": "20",
+  "statement": "formal runs that reached the test evaluation",
+  "evidence": "computed"
+ },
+ "n_exps": {
+  "value": 239,
+  "shown": "239",
+  "statement": "experiments across all formal runs",
+  "evidence": "computed"
+ },
+ "total_cost": {
+  "value": 168.64207805385595,
+  "shown": "168.64",
+  "statement": "LLM cost of all formal runs (RMB)",
+  "evidence": "computed"
+ },
+ "max_cost": {
+  "value": 18.874505061984,
+  "shown": "18.87",
+  "statement": "most expensive formal run (RMB)",
+  "evidence": "computed"
+ },
+ "replay_cost": {
+  "value": 13.826792874048,
+  "shown": "13.83",
+  "statement": "LLM cost of the three replays (RMB)",
+  "evidence": "outputs/replays"
+ },
+ "aborted": {
+  "value": 5,
+  "shown": "5",
+  "statement": "formal runs without a test result",
+  "evidence": "computed"
+ },
+ "c_gap_mean": {
+  "value": -0.013121555567833414,
+  "shown": "-0.0131",
+  "statement": "coupon: mean validation minus test of delivered models",
+  "evidence": "computed"
+ },
+ "c_gap_pos": {
+  "value": 1,
+  "shown": "1",
+  "statement": "coupon: runs whose validation exceeded test",
+  "evidence": "computed"
+ },
+ "c_ndone": {
+  "value": 11,
+  "shown": "11",
+  "statement": "coupon: completed runs",
+  "evidence": "computed"
+ },
+ "h_gap_mean": {
+  "value": 0.022930125459354453,
+  "shown": "+0.0229",
+  "statement": "headlines: mean validation minus test of delivered models",
+  "evidence": "computed"
+ },
+ "h_gap_pos": {
+  "value": 9,
+  "shown": "9",
+  "statement": "headlines: runs whose validation exceeded test",
+  "evidence": "computed"
+ },
+ "h_ndone": {
+  "value": 9,
+  "shown": "9",
+  "statement": "headlines: completed runs",
+  "evidence": "computed"
+ },
+ "v1_h_exps": {
+  "value": 41,
+  "shown": "41",
+  "statement": "v1 headline experiments",
+  "evidence": "events.jsonl"
+ },
+ "v1_h_seeds": {
+  "value": 14,
+  "shown": "14",
+  "statement": "v1 headline experiments with a changed seed",
+  "evidence": "events.jsonl"
+ },
+ "v1_h_val": {
+  "value": 0.7957446808510639,
+  "shown": "0.7957",
+  "statement": "v1 headline validation of the delivered ensemble",
+  "evidence": "events.jsonl"
+ },
+ "v1_h_test": {
+  "value": 0.7645420792079208,
+  "shown": "0.7645",
+  "statement": "v1 headline test",
+  "evidence": "events.jsonl"
+ },
+ "v1_c_test": {
+  "value": 0.7828143476547103,
+  "shown": "0.7828",
+  "statement": "v1 coupon test",
+  "evidence": "events.jsonl"
+ },
+ "v1_h_min": {
+  "value": 244.5,
+  "shown": "244",
+  "statement": "v1 headline wall-clock minutes",
+  "evidence": "events.jsonl"
+ },
+ "c_v1_diff": {
+  "value": -0.01103665746945211,
+  "shown": "-0.0110",
+  "statement": "coupon: submitted minus v1 test accuracy",
+  "evidence": "docs/report/data/paired.json"
+ },
+ "c_v1_lo": {
+  "value": -0.022591176097823004,
+  "shown": "-0.0226",
+  "statement": "coupon: 95% CI low of the paired difference",
+  "evidence": "computed"
+ },
+ "c_v1_hi": {
+  "value": 0.0005178611589187875,
+  "shown": "+0.0005",
+  "statement": "coupon: 95% CI high of the paired difference",
+  "evidence": "computed"
+ },
+ "c_v1_p": {
+  "value": 0.07099158684192666,
+  "shown": "0.071",
+  "statement": "coupon: exact McNemar p, submitted vs v1",
+  "evidence": "paired.json"
+ },
+ "c_v1_b": {
+  "value": 98,
+  "shown": "98",
+  "statement": "coupon: test rows only the submitted run got right",
+  "evidence": "paired.json"
+ },
+ "c_v1_c": {
+  "value": 126,
+  "shown": "126",
+  "statement": "coupon: test rows only v1 got right",
+  "evidence": "paired.json"
+ },
+ "h_v1_diff": {
+  "value": -0.012376237623762377,
+  "shown": "-0.0124",
+  "statement": "headlines: submitted minus v1 test accuracy",
+  "evidence": "docs/report/data/paired.json"
+ },
+ "h_v1_lo": {
+  "value": -0.02364831287894766,
+  "shown": "-0.0236",
+  "statement": "headlines: 95% CI low of the paired difference",
+  "evidence": "computed"
+ },
+ "h_v1_hi": {
+  "value": -0.0011041623685770947,
+  "shown": "-0.0011",
+  "statement": "headlines: 95% CI high of the paired difference",
+  "evidence": "computed"
+ },
+ "h_v1_p": {
+  "value": 0.03587208329060148,
+  "shown": "0.036",
+  "statement": "headlines: exact McNemar p, submitted vs v1",
+  "evidence": "paired.json"
+ },
+ "h_v1_b": {
+  "value": 153,
+  "shown": "153",
+  "statement": "headlines: test rows only the submitted run got right",
+  "evidence": "paired.json"
+ },
+ "h_v1_c": {
+  "value": 193,
+  "shown": "193",
+  "statement": "headlines: test rows only v1 got right",
+  "evidence": "paired.json"
+ },
+ "n_paired": {
+  "value": 18,
+  "shown": "18",
+  "statement": "paired comparisons (submitted vs every other completed run)",
+  "evidence": "paired.json"
+ },
+ "n_sig_better": {
+  "value": 2,
+  "shown": "2",
+  "statement": "comparisons where the submitted run was better, p<0.05",
+  "evidence": "paired.json"
+ },
+ "n_sig_worse": {
+  "value": 1,
+  "shown": "1",
+  "statement": "comparisons where the submitted run was worse, p<0.05",
+  "evidence": "paired.json"
+ },
+ "bonferroni": {
+  "value": 0.002777777777777778,
+  "shown": "0.0028",
+  "statement": "Bonferroni threshold for the paired comparisons",
+  "evidence": "computed"
+ },
+ "seed_n": {
+  "value": 19,
+  "shown": "19",
+  "statement": "seed re-runs across all formal runs",
+  "evidence": "change_type over events.jsonl"
+ },
+ "seed_gain": {
+  "value": 0,
+  "shown": "0",
+  "statement": "seed re-runs that beat the best by more than one validation SE",
+  "evidence": "computed"
+ },
+ "tweak_n": {
+  "value": 63,
+  "shown": "63",
+  "statement": "training-only changes in runs before the lessons were written",
+  "evidence": "computed"
+ },
+ "tweak_gain": {
+  "value": 1,
+  "shown": "1",
+  "statement": "of those, beating the best by more than one validation SE",
+  "evidence": "computed"
+ },
+ "tweak_all_n": {
+  "value": 73,
+  "shown": "73",
+  "statement": "training-only changes in all formal runs",
+  "evidence": "computed"
+ },
+ "tweak_all_gain": {
+  "value": 3,
+  "shown": "3",
+  "statement": "of those, beating the best by more than one SE",
+  "evidence": "computed"
+ },
+ "col_hi_n": {
+  "value": 8,
+  "shown": "8",
+  "statement": "base-size fine-tunes at learning rate >= 2e-5",
+  "evidence": "computed"
+ },
+ "col_hi": {
+  "value": 5,
+  "shown": "5",
+  "statement": "of those, validation accuracy below 0.6 (collapse)",
+  "evidence": "computed"
+ },
+ "col_lo_n": {
+  "value": 47,
+  "shown": "47",
+  "statement": "base-size fine-tunes at learning rate < 2e-5",
+  "evidence": "computed"
+ },
+ "col_lo": {
+  "value": 2,
+  "shown": "2",
+  "statement": "of those, collapsed",
+  "evidence": "computed"
+ },
+ "states_n": {
+  "value": 195,
+  "shown": "195",
+  "statement": "decision states recorded in runs before the replay tool",
+  "evidence": "load_decision_states"
+ },
+ "flag_seed": {
+  "value": 19,
+  "shown": "19",
+  "statement": "states flagged as seed re-runs (current checker)",
+  "evidence": "decision_flags"
+ },
+ "flag_streak": {
+  "value": 3,
+  "shown": "3",
+  "statement": "states flagged as fourth same-category change",
+  "evidence": "decision_flags"
+ },
+ "flag_len": {
+  "value": 1,
+  "shown": "1",
+  "statement": "states flagged as useless max_length",
+  "evidence": "decision_flags"
+ },
+ "replay_fixed": {
+  "value": 6,
+  "shown": "6",
+  "statement": "replayed mistakes our reading counts as fixed",
+  "evidence": "outputs/replays/*/replay.json, manual reading"
+ },
+ "replay_noop": {
+  "value": 2,
+  "shown": "2",
+  "statement": "replayed answers that raised max_length to no effect",
+  "evidence": "replay.json"
+ },
+ "replay_judge": {
+  "value": 1,
+  "shown": "1",
+  "statement": "replayed answer whose flag we judged wrong",
+  "evidence": "replay.json"
+ },
+ "pub_cov": {
+  "value": 0.6684078371991031,
+  "shown": "0.6684",
+  "statement": "public covtype: test f1_macro (rule-based planner)",
+  "evidence": "outputs/validation_runs"
+ },
+ "pub_news": {
+  "value": 0.8914742518069563,
+  "shown": "0.8915",
+  "statement": "public news: test f1_macro (rule-based planner)",
+  "evidence": "outputs/validation_runs"
+ },
+ "pub_cifar": {
+  "value": 0.8775,
+  "shown": "0.8775",
+  "statement": "public cifar: test accuracy (rule-based planner)",
+  "evidence": "outputs/validation_runs"
+ },
+ "n_claims": {
+  "value": 104,
+  "shown": "104",
+  "statement": "assertions in this registry",
+  "evidence": "assertions.py"
+ }
+}

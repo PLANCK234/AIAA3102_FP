@@ -639,7 +639,7 @@ def build():
     exe = next((b for b in BROWSERS if Path(b).exists()), None)
     if exe is None:
         sys.exit("Chrome or Edge is needed to print report.html to PDF")
-    pdf = ROOT / "report.pdf"
+    pdf = HERE / "report_story.pdf"  # the academic report.pdf is built by docs/paper/build.py
     pdf.unlink(missing_ok=True)
     subprocess.run([exe, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out.as_uri()],
                    check=True, capture_output=True, timeout=120)

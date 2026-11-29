@@ -1,0 +1,438 @@
+<title>Learning to Doubt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An auditable LLM-driven agent for general classification: interactive architecture, a replay of real runs, and results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one dark lab-instrument column; sections stack on phones, split into two columns on wide screens. */
+:root {
+  color-scheme: dark;
+  --ink: #0b1620;        /* page */
+  --panel: #12212d;      /* raised surfaces */
+  --line: #24384a;       /* hairlines, grid */
+  --text: #e8eef3;
+  --muted: #93a6b6;
+  --blue: #4a95f0;       /* coupon, engine */
+  --orange: #f07a45;     /* headlines, agent */
+  --grey: #b7c3cc;       /* runner */
+  --red: #ef5a52;        /* collapse, locked test split */
+  --green: #3fbf8a;      /* fixed / passed */
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--text); font: 16px/1.55 var(--body); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px 24px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.02; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.15; margin-bottom: 10px; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.eyebrow { font: 600 0.72rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: var(--blue); }
+button { font: 600 0.9rem var(--body); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* nav */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 18px; align-items: center; padding-block: 10px; overflow-x: auto; white-space: nowrap; }
+nav a { color: var(--muted); text-decoration: none; font: 500 0.85rem var(--body); }
+nav a:hover { color: var(--text); }
+nav .brand { color: var(--text); font: 700 0.95rem var(--display); margin-right: auto; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; padding-block: 40px 16px; }
+@media (min-width: 860px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
+.hero > div { min-width: 0; }
+.authors { color: var(--muted); font-size: 0.92rem; margin-top: 14px; }
+.ring { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; display: block; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+@media (min-width: 560px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { border-top: 2px solid var(--line); padding-top: 8px; }
+.stat b { display: block; font: 700 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.8rem; }
+
+/* architecture */
+.tier { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.tier header { display: flex; justify-content: space-between; gap: 8px; font: 600 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.tier header span:last-child { color: var(--muted); text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 500; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.chip { text-align: left; border-radius: 10px; padding: 10px; background: var(--panel); border: 1px solid var(--line); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.chip b { display: block; font-size: 0.9rem; }
+.chip small { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+.chip.active { transform: translateY(-2px); }
+.t-agent .chip.active { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange), 0 0 26px -6px var(--orange); }
+.t-runner .chip.active { border-color: var(--grey); box-shadow: 0 0 0 1px var(--grey), 0 0 26px -6px var(--grey); }
+.t-engine .chip.active { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 26px -6px var(--blue); }
+.t-agent header { color: var(--orange); } .t-runner header { color: var(--grey); } .t-engine header { color: var(--blue); }
+.flow { display: flex; justify-content: center; color: var(--muted); font: 500 0.75rem var(--mono); margin: -4px 0 6px; gap: 6px; }
+.explorer { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .explorer { grid-template-columns: 1.35fr 1fr; } }
+.explorer > div { min-width: 0; }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 56px); }
+.detail dl { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 0; }
+.detail dt { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.detail dd { margin: 2px 0 0; }
+.caption { color: var(--text); min-height: 3.1em; font-size: 0.95rem; }
+.meter { margin-top: 14px; }
+.meter .bar { position: relative; height: 12px; border-radius: 6px; background: var(--ink); border: 1px solid var(--line); overflow: hidden; }
+.meter .spent { position: absolute; inset: 0 auto 0 0; background: var(--orange); transition: width .6s; }
+.meter .held { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--orange) 55%, transparent) 0 4px, transparent 4px 8px); transition: left .6s, width .6s; }
+.meter .labels { display: flex; justify-content: space-between; font: 0.75rem var(--mono); color: var(--muted); margin-top: 4px; gap: 8px; }
+
+/* replay */
+.chart { width: 100%; height: auto; display: block; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.replay { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 900px) { .replay { grid-template-columns: 1.4fr 1fr; } }
+.replay > div { min-width: 0; }
+.exp-card h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.exp-card .acc { font: 700 2rem var(--display); font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font: 600 0.72rem var(--mono); padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.quote { font-size: 0.92rem; color: var(--text); border-left: 2px solid var(--orange); padding-left: 12px; margin: 10px 0 0; }
+.quote small { display: block; color: var(--muted); margin-top: 6px; font-size: 0.75rem; }
+input[type=range] { width: 100%; accent-color: var(--orange); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 0.78rem; margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* results */
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 820px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.grid2 > div { min-width: 0; }
+.big { font: 700 clamp(2.4rem, 8vw, 3.4rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.ci { color: var(--muted); font: 0.8rem var(--mono); }
+.findings { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 760px) { .findings { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.finding b { display: block; font: 700 1.8rem var(--display); }
+.note { color: var(--muted); font-size: 0.82rem; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding-block: 28px 40px; color: var(--muted); font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chip, .meter .spent, .meter .held { transition: none; } }
+</style>
+
+<script id="data" type="application/json">{"claims": {"coupon_train": "8,117", "coupon_val": "2,030", "coupon_test": "2,537", "head_train": "8,301", "head_val": "940", "head_test": "3,232", "max_pair_tokens": "86", "c_test": "0.7718", "c_test_lo": "0.755", "c_test_hi": "0.788", "c_val": "0.7650", "c_cost": "8.98", "c_calls": "21", "c_in": "357,366", "c_out": "218,340", "c_minutes": "86", "c_exps": "9", "c_sel": "9", "c_trunc": "1", "c_unres": "0", "c_seeds": "0", "c_se_test": "0.0083", "c_se_val": "0.0094", "h_test": "0.7522", "h_test_lo": "0.737", "h_test_hi": "0.767", "h_val": "0.7766", "h_cost": "8.56", "h_calls": "25", "h_in": "346,834", "h_out": "206,219", "h_minutes": "136", "h_exps": "12", "h_sel": "7", "h_trunc": "0", "h_unres": "0", "h_seeds": "0", "h_se_test": "0.0076", "h_se_val": "0.0136", "c_first": "0.7498", "c_two": "0.7483", "c_three": "0.7631", "h_first": "0.5223", "h_two": "0.7670", "h_three": "0.7085", "h_ten": "0.5000", "h_seven_gain": "0.0096", "h_five_same": "1", "n_runs": "25", "n_done": "20", "n_exps": "239", "total_cost": "168.64", "max_cost": "18.87", "replay_cost": "13.83", "aborted": "5", "c_gap_mean": "-0.0131", "c_gap_pos": "1", "c_ndone": "11", "h_gap_mean": "+0.0229", "h_gap_pos": "9", "h_ndone": "9", "v1_h_exps": "41", "v1_h_seeds": "14", "v1_h_val": "0.7957", "v1_h_test": "0.7645", "v1_c_test": "0.7828", "v1_h_min": "244", "c_v1_diff": "-0.0110", "c_v1_lo": "-0.0226", "c_v1_hi": "+0.0005", "c_v1_p": "0.071", "c_v1_b": "98", "c_v1_c": "126", "h_v1_diff": "-0.0124", "h_v1_lo": "-0.0236", "h_v1_hi": "-0.0011", "h_v1_p": "0.036", "h_v1_b": "153", "h_v1_c": "193", "n_paired": "18", "n_sig_better": "2", "n_sig_worse": "1", "bonferroni": "0.0028", "seed_n": "19", "seed_gain": "0", "tweak_n": "63", "tweak_gain": "1", "tweak_all_n": "73", "tweak_all_gain": "3", "col_hi_n": "8", "col_hi": "5", "col_lo_n": "47", "col_lo": "2", "states_n": "195", "flag_seed": "19", "flag_streak": "3", "flag_len": "1", "replay_fixed": "6", "replay_noop": "2", "replay_judge": "1", "pub_cov": "0.6684", "pub_news": "0.8915", "pub_cifar": "0.8775", "n_claims": "104"}, "runs": {"coupon": {"rows": 2030, "selected": 9, "test": 0.7717776901852582, "val": 0.765024630541872, "cost": 8.979199694784, "minutes": 86.1, "stop": "Best is experiment 9 at validation accuracy 0.76502. The validation standard error is 0.0094, so differences below about 0.0094 are noise.", "experiments": [{"id": 1, "model": "Gradient boosting", "acc": 0.7497536945812808, "detail": "Optuna search", "why": "No experiments yet, so the first priority is a strong, tuned baseline. Histogram gradient boosting is usually the strongest single model on tabular data and supports native categoricals, so it is the best first candidate."}, {"id": 2, "model": "Gradient boosting", "acc": 0.7482758620689656, "detail": "LLM-written features", "why": "Experiment 1 (hist gradient boosting) is the only model at validation accuracy 0.74975 with SE 0.0096."}, {"id": 3, "model": "Gradient boosting", "acc": 0.7630541871921183, "detail": "LLM-written features, Optuna search", "why": "Experiments 1 and 2 are tied within noise (0.74975 vs 0.74828, SE 0.0096), so exp2's ordinal/time interactions did not help and increased the train-validation gap (0.1507 vs 0.1202)."}, {"id": 4, "model": "Random forest", "acc": 0.7546798029556651, "detail": "LLM-written features, Optuna search", "why": "Best is experiment 3 (HGB with venue-match features) at validation accuracy 0.76305, about 1.4 SE above experiment 1 (0.74975, SE 0.0094). Only hist_gradient_boosting has been run, so the largest remaining gap is model diversity."}, {"id": 5, "model": "Gradient boosting", "acc": 0.7551724137931034, "detail": "LLM-written features, Optuna search", "why": "Best is experiment 3 (HGB with venue-match features) at validation accuracy 0.76305."}, {"id": 6, "model": "Gradient boosting", "acc": 0.7635467980295566, "detail": "LLM-written features, Optuna search", "why": "Best is exp3 HGB with venue-match features at 0.76305."}, {"id": 7, "model": "Gradient boosting", "acc": 0.7610837438423645, "detail": "LLM-written features, Optuna search", "why": "Best is exp6 at 0.76355, only +0.0005 over exp3 (0.76305) and far below the validation SE of 0.0094, so no real improvement yet. The exp6+exp3 average is 0.7675 (+0.00395 < 1 SE), so an ensemble is not supported."}, {"id": 8, "model": "Extra trees", "acc": 0.7458128078817734, "detail": "LLM-written features, Optuna search", "why": "The last three experiments (5, 6, 7) are all data changes and the best score improved only 0.0005 over experiment 3, far below the validation standard error of 0.0094, so the next experiment must be model or training."}, {"id": 9, "model": "Gradient boosting", "acc": 0.765024630541872, "detail": "LLM-written features, Optuna search", "why": "Best is experiment 6 (HGB, 0.76355). The only remaining ensemble signal, averaging experiments 8 and 6, gives 0.77, only +0.00645 over best, below the validation SE of 0.0094, so soft voting is not supported."}]}, "headlines": {"rows": 940, "selected": 7, "test": 0.7521658415841584, "val": 0.776595744680851, "cost": 8.563271807904, "minutes": 136.1, "stop": "Experiment limit reached", "experiments": [{"id": 1, "model": "Fine-tuned transformer", "acc": 0.5223404255319148, "detail": "distilroberta-base, lr 1e-05, 3 epochs, max_length 128, pair-swap off", "why": "No experiments yet, so start with the strongest likely text baseline. A pretrained transformer fine-tuned on the headline pair should capture semantics and relation between the two inputs."}, {"id": 2, "model": "Fine-tuned transformer", "acc": 0.7670212765957447, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 128, pair-swap on", "why": "Experiment 1 fine-tuned distilroberta-base without pair-swap and stayed near chance (validation accuracy 0.52234 vs majority baseline 0.5117, SE 0.0163; training loss barely moved from 0.6959 to 0.6931)."}, {"id": 3, "model": "Fine-tuned transformer", "acc": 0.7085106382978723, "detail": "bert-base-multilingual-cased, lr 1e-05, 3 epochs, max_length 128, pair-swap on", "why": "Experiment 2 (roberta-base with pair-swap augmentation) is best at validation accuracy 0.76702, with SE 0.0138."}, {"id": 4, "model": "Fine-tuned transformer", "acc": 0.7659574468085106, "detail": "roberta-base, lr 1e-05, 5 epochs, max_length 128, pair-swap on", "why": "Experiment 2 (roberta-base, pair-swap) is best at validation accuracy 0.7670."}, {"id": 5, "model": "Fine-tuned transformer", "acc": 0.7670212765957447, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 256, pair-swap on", "why": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp4's training tweak is only 0.00106 away, below the validation SE 0.0138, and exp3 multilingual is clearly worse."}, {"id": 6, "model": "Fine-tuned transformer", "acc": 0.7553191489361702, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 128, pair-swap on, LLM-written features", "why": "Best is exp2 roberta-base with pair-swap at validation accuracy 0.76702. Exp5 max_length 256 reproduced exp2 exactly (disagreement 0.0), so truncation is not the bottleneck."}, {"id": 7, "model": "Fine-tuned transformer", "acc": 0.776595744680851, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 256, pair-swap on, LLM-written features", "why": "Best remains exp2/5 roberta-base with pair-swap at validation accuracy 0.76702."}, {"id": 8, "model": "Fine-tuned transformer", "acc": 0.7425531914893617, "detail": "roberta-base, lr 1e-05, 4 epochs, max_length 256, pair-swap on, LLM-written features", "why": "Best exp7 (0.7766) is only +0.0096 over exp2, below the validation SE 0.0136, and the last three experiments are all data changes, so the next must be model or training."}, {"id": 9, "model": "Fine-tuned transformer", "acc": 0.7606382978723404, "detail": "roberta-base, lr 5e-06, 5 epochs, max_length 256, pair-swap on, LLM-written features", "why": "The last three experiments (6,7,8) are all data changes and the best score has not improved by more than one standard error (exp7 0.7766 vs exp2 0.76702, +0.0096 < SE 0.0136), so the next experiment must be model or training."}, {"id": 10, "model": "Fine-tuned transformer", "acc": 0.5, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 256, pair-swap on, LLM-written features", "why": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed. Training tweaks have not helped: exp4 0.76596, exp8 0.74255, exp9 0.76064, and priors say training tweaks rarely beat the best."}, {"id": 11, "model": "Fine-tuned transformer", "acc": 0.7606382978723404, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 256, pair-swap on, LLM-written features", "why": "Best is exp7 at 0.7766, only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no improvement is confirmed."}, {"id": 12, "model": "Fine-tuned transformer", "acc": 0.7627659574468085, "detail": "roberta-base, lr 1e-05, 3 epochs, max_length 256, pair-swap on, LLM-written features", "why": "Best exp7 (0.7766) is only +0.0096 over exp2 (0.76702), below the validation SE 0.0136, so no confirmed improvement. Training tweaks have not beaten exp7: exp4 0.76596, exp8 0.74255, exp9 0.76064."}]}}, "all": [{"v": "early", "task": "coupon", "val": null, "test": null, "cost": 0.02, "final": false}, {"v": "early", "task": "coupon", "val": 0.7512315270935961, "test": 0.7812376823019315, "cost": 0.08, "final": false}, {"v": "early", "task": "headlines", "val": 0.7489361702127659, "test": 0.7128712871287128, "cost": 1.37, "final": false}, {"v": "early", "task": "coupon", "val": 0.7546798029556651, "test": 0.7780843515963737, "cost": 1.46, "final": false}, {"v": "v1", "task": "coupon", "val": 0.7655172413793103, "test": 0.7828143476547103, "cost": 11.54, "final": false}, {"v": "v1", "task": "headlines", "val": 0.7957446808510639, "test": 0.7645420792079208, "cost": 10.41, "final": false}, {"v": "v2", "task": "coupon", "val": null, "test": null, "cost": 4.24, "final": false}, {"v": "v2", "task": "coupon", "val": null, "test": null, "cost": 1.43, "final": false}, {"v": "v2", "task": "coupon", "val": 0.7497536945812808, "test": 0.7765076862435948, "cost": 4.09, "final": false}, {"v": "v3", "task": "coupon", "val": 0.7630541871921183, "test": 0.7717776901852582, "cost": 18.87, "final": false}, {"v": "v3", "task": "headlines", "val": 0.7872340425531915, "test": 0.754950495049505, "cost": 17.09, "final": false}, {"v": "v4", "task": "coupon", "val": 0.7645320197044335, "test": 0.7713835238470634, "cost": 13.75, "final": false}, {"v": "v4", "task": "headlines", "val": 0.774468085106383, "test": 0.7524752475247525, "cost": 8.95, "final": false}, {"v": "v4b", "task": "coupon", "val": 0.7635467980295566, "test": 0.7796610169491526, "cost": 9.23, "final": false}, {"v": "v4b", "task": "headlines", "val": 0.7031914893617022, "test": 0.6998762376237624, "cost": 6.87, "final": false}, {"v": "v5", "task": "coupon", "val": 0.7640394088669951, "test": 0.7627118644067796, "cost": 7.82, "final": false}, {"v": "v5", "task": "headlines", "val": 0.774468085106383, "test": 0.7524752475247525, "cost": 9.41, "final": false}, {"v": "v6", "task": "coupon", "val": null, "test": null, "cost": 3.89, "final": false}, {"v": "v6", "task": "headlines", "val": null, "test": null, "cost": 2.96, "final": false}, {"v": "v6", "task": "coupon", "val": 0.7630541871921183, "test": 0.7709893575088688, "cost": 5.83, "final": false}, {"v": "v6", "task": "headlines", "val": 0.7638297872340426, "test": 0.755569306930693, "cost": 4.62, "final": false}, {"v": "v7", "task": "coupon", "val": 0.7620689655172413, "test": 0.7638943634213639, "cost": 4.0, "final": false}, {"v": "v7", "task": "headlines", "val": 0.7808510638297872, "test": 0.7540222772277227, "cost": 3.18, "final": false}, {"v": "v8", "task": "coupon", "val": 0.765024630541872, "test": 0.7717776901852582, "cost": 8.98, "final": true}, {"v": "v8", "task": "headlines", "val": 0.776595744680851, "test": 0.7521658415841584, "cost": 8.56, "final": true}]}</script>
+
+<nav><div class="wrap">
+  <span class="brand">Learning to Doubt</span>
+  <a href="#system">System</a><a href="#replay">Replay a run</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#more">Code &amp; report</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">AIAA 3102 · Final project</div>
+      <h1>Learning to Doubt</h1>
+      <p class="lead" style="margin-top:14px">One LLM-driven agent receives an unseen classification task, plans its own experiments, checks its own evidence, and decides when further work is only noise.</p>
+      <div class="authors">唐国富 Guofu Tang · 陈泳如 Yongru Chen · 侯伯咏</div>
+      <div class="stats" id="stats"></div>
+      <div class="row" style="margin-top:22px">
+        <button type="button" onclick="location.hash='system'">Explore the system</button>
+        <button type="button" onclick="location.hash='replay'">Replay a real run</button>
+      </div>
+    </div>
+    <div><svg class="ring" id="ring" viewBox="0 0 400 400" role="img" aria-label="The agent's decision loop: review, verify, decide, run, diagnose, repeated until it stops"></svg></div>
+  </div>
+</div>
+
+<section id="system"><div class="wrap">
+  <div class="eyebrow">01 · How it is built</div>
+  <h2>Three parts, one rule: nothing the LLM says runs unchecked</h2>
+  <p class="lead">Tap any part to see what it does and what guards it. Press play to follow one experiment through the system, including how the money is accounted.</p>
+  <div class="explorer">
+    <div id="tiers"></div>
+    <div><div class="detail" id="detail" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
+<section id="replay"><div class="wrap">
+  <div class="eyebrow">02 · Replay</div>
+  <h2>Watch the agent work, decision by decision</h2>
+  <p class="lead">These are the two submitted runs, exactly as logged. Each point is one experiment; the text is the agent's own reason for choosing it.</p>
+  <div class="row" style="margin:14px 0">
+    <button type="button" id="tab-coupon" aria-pressed="true">Coupon (tabular)</button>
+    <button type="button" id="tab-headlines" aria-pressed="false">Headlines (text pairs)</button>
+    <button type="button" id="play">▶ Play</button>
+  </div>
+  <div class="replay">
+    <div class="panel">
+      <svg class="chart" id="traj" viewBox="0 0 420 300" role="img" aria-label="Validation accuracy of each experiment"></svg>
+      <input type="range" id="scrub" min="1" max="9" value="9" aria-label="Experiment">
+      <div class="legend"><span><i id="lg-dot"></i>experiment</span><span><i style="background:var(--red)"></i>collapsed to chance</span><span><i style="background:transparent;border:2px solid var(--text)"></i>delivered</span><span>band: within one standard error of the best</span></div>
+    </div>
+    <div class="panel exp-card" id="card" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="eyebrow">03 · Results</div>
+  <h2>Submitted results on the released tasks</h2>
+  <div class="grid2" id="headline"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel">
+      <h3>Validation flatters, test decides</h3>
+      <p class="note">Every completed formal run (20). Points below the diagonal scored lower on test than on validation.</p>
+      <svg class="chart" id="scatter" viewBox="0 0 400 360" role="img" aria-label="Validation versus test accuracy of all completed runs"></svg>
+    </div>
+    <div class="panel">
+      <h3>Every run stayed inside 20 RMB</h3>
+      <p class="note">LLM cost of all 25 formal runs, in launch order. Outlined: runs that ended without a test result.</p>
+      <svg class="chart" id="cost" viewBox="0 0 400 360" role="img" aria-label="LLM cost per formal run"></svg>
+    </div>
+  </div>
+</div></section>
+
+<section id="findings"><div class="wrap">
+  <div class="eyebrow">04 · What we learned</div>
+  <h2>Doubt made the agent cheaper and auditable, not more accurate</h2>
+  <div class="findings" id="find"></div>
+</div></section>
+
+<footer id="more"><div class="wrap">
+  <p><b style="color:var(--text)">Code:</b> <span class="mono">github.com/PLANCK234/AIAA3102_FP</span> · <a href="report.pdf">Report (PDF)</a></p>
+  <p>All numbers on this page are generated from the run logs by the same script as the report. The agent's LLM is DeepSeek-V4-Pro; costs are booked at official peak prices.</p>
+  <p>唐国富 Guofu Tang · 陈泳如 Yongru Chen · 侯伯咏 · AIAA 3102, HKUST (Guangzhou), 2026</p>
+</div></footer>
+
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const C = D.claims;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COL = { coupon: css("--blue"), headlines: css("--orange") };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const svgEl = (tag, attrs, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+
+/* ---------- hero stats ---------- */
+document.getElementById("stats").innerHTML = [
+  [C.c_test, "test accuracy, coupon"], [C.h_test, "test accuracy, headlines"],
+  [C.n_exps, "experiments logged and audited"], [C.c_unres + " / " + C.h_unres, "calls with unknown usage"],
+].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+/* ---------- hero ring ---------- */
+(function ring() {
+  const s = document.getElementById("ring");
+  const names = ["Review", "Verify", "Decide", "Run", "Diagnose"];
+  const colors = [COL.headlines, css("--grey"), COL.headlines, COL.coupon, COL.coupon];
+  const R = 140, cx = 200, cy = 200;
+  s.append(svgEl("circle", { cx, cy, r: R, fill: "none", stroke: css("--line"), "stroke-width": 2, "stroke-dasharray": "3 7" }));
+  const pts = names.map((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  const nodes = pts.map(([x, y], i) => {
+    const g = svgEl("g", {});
+    const c = svgEl("circle", { cx: x, cy: y, r: 30, fill: css("--panel"), stroke: colors[i], "stroke-width": 2 });
+    g.append(c, svgEl("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 11.5, "font-family": "Inter, sans-serif", "font-weight": 600, fill: css("--text") }, names[i]));
+    s.append(g); return c;
+  });
+  const center = svgEl("text", { x: cx, y: cy - 6, "text-anchor": "middle", "font-size": 30, "font-family": "Sora, sans-serif", "font-weight": 700, fill: css("--text") }, "1");
+  const sub = svgEl("text", { x: cx, y: cy + 20, "text-anchor": "middle", "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: css("--muted") }, "experiment of 12");
+  const verdict = svgEl("text", { x: cx, y: cy + 42, "text-anchor": "middle", "font-size": 11, "font-family": "Inter, sans-serif", fill: css("--orange") }, "");
+  const dot = svgEl("circle", { r: 6, fill: css("--orange") });
+  s.append(center, sub, verdict, dot);
+  const exps = D.runs.coupon.experiments;
+  let t0 = performance.now();
+  function frame(now) {
+    const period = 5200, t = ((now - t0) % (period * exps.length)) / period;
+    const k = Math.floor(t) % exps.length, f = t - Math.floor(t);
+    const seg = f * 5, i = Math.floor(seg), u = seg - i;
+    const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % 5];
+    const a1 = Math.atan2(y1 - cy, x1 - cx), a2raw = Math.atan2(y2 - cy, x2 - cx);
+    const a2 = a2raw < a1 ? a2raw + 2 * Math.PI : a2raw, a = a1 + (a2 - a1) * u;
+    dot.setAttribute("cx", cx + R * Math.cos(a)); dot.setAttribute("cy", cy + R * Math.sin(a));
+    nodes.forEach((n, j) => n.setAttribute("stroke-width", j === i ? 4 : 2));
+    center.textContent = exps[k].id; sub.textContent = `coupon experiment of ${exps.length}`;
+    verdict.textContent = i >= 3 ? `validation ${exps[k].acc.toFixed(4)}` : "";
+    requestAnimationFrame(frame);
+  }
+  if (reduced) { center.textContent = exps.length; verdict.textContent = "stopped by itself"; dot.setAttribute("cx", pts[0][0]); dot.setAttribute("cy", pts[0][1]); }
+  else requestAnimationFrame(frame);
+})();
+
+/* ---------- architecture explorer ---------- */
+const PARTS = {
+  agent: { label: "Agent · decides", note: "agent/ · never trains, never reads files", items: [
+    ["review", "Research review", "LLM call", "Reads every result so far, names the bottleneck and proposes up to three experiments across data, model and training changes.", "Every factual claim must cite an experiment or the data profile.", "agent/planner.py"],
+    ["fact", "Fact check", "mechanical", "Checks that each cited experiment exists and that every quoted number appears in it, the profile or the noise estimate.", "Claims that fail are marked unverified, and the decision may not use them.", "agent/planner.py · verify_facts"],
+    ["code", "Code check", "sandbox", "Runs feature code written by the LLM on development data and reports the new columns and their information about the label.", "No imports or file access; isolated process with a time limit; must give the same answer on half the rows as on all of them, so nothing leaks between rows.", "runtime/feature_code.py"],
+    ["decide", "Decision", "LLM call", "Compares the candidates and returns exactly one experiment as JSON, or stop.", "Unknown algorithms, out-of-range parameters, duplicates and unsafe code are rejected with the reason.", "agent/prompts.py"],
+    ["control", "Controller", "hard rules", "Enforces the limits no matter what the LLM says.", "Stops at 12 experiments, 240 minutes or the budget; refuses to stop before one success; falls back to a rule-based planner if replies stay invalid.", "agent/controller.py"],
+    ["llm", "Metered LLM", "DeepSeek-V4-Pro", "Sends prompts and books the provider's token counts at official peak prices.", "Reserves the worst-case cost before sending; a call with unknown usage is booked at that worst case; three such calls block the client.", "agent/llm_client.py · runtime/budget.py"],
+  ]},
+  runner: { label: "Runner · connects", note: "runtime/ · the only module that knows both sides", items: [
+    ["loop", "Experiment loop", "≤12 experiments", "Builds the state, passes one validated experiment to the engine and records everything in events.jsonl.", "Failed training is logged with its error and fed back; the run continues.", "runtime/runner.py"],
+    ["select", "Selection", "1-SE rule", "Delivers the best validation score; prefers a single model over an ensemble when it is within one standard error.", "Uses validation only. The test split is still locked.", "agent/controller.py · select_final"],
+    ["deliver", "Delivery", "refit", "Refits tree models on train + validation; deep models keep their validated weights.", "A blind refit of a deep model can collapse without warning, so it is not done.", "tools/training.py"],
+    ["test", "Test evaluation", "once", "Opens the test split for the first time, predicts and scores once.", "Nothing earlier in the run can reach the test split.", "runtime/runner.py"],
+  ]},
+  engine: { label: "ML engine · executes", note: "tools/ + models/ · never calls an LLM", items: [
+    ["profile", "Profile", "training rows", "Column types, missing rates, cardinalities, text lengths, image sizes and four example rows without labels.", "Computed on training rows only.", "tools/data_profiler.py"],
+    ["catalog", "Catalogue", "6 families", "Gradient boosting, random forest, extra trees, fine-tuned transformers, pretrained ResNet and soft-voting ensembles, each with parameter ranges.", "The agent can only choose what is listed, within range.", "tools/algorithm_catalog.py"],
+    ["train", "Train / tune", "Optuna", "Trains the chosen experiment; tree models can tune inside one experiment.", "Tuning uses cross-validation on the training split, so validation stays a fair referee.", "tools/training.py · tools/tuning.py"],
+    ["diag", "Diagnose", "feedback", "Train–validation gap, per-class recall, weakest slices, most confident mistakes, per-epoch loss and collapse, and the value of averaging with the best model.", "This is the evidence the next review must cite.", "tools/diagnostics.py"],
+    ["predict", "Predict", "saved model", "Applies a saved model together with its feature code to new data.", "python main.py predict reproduces the delivered predictions.", "main.py · tools/training.py"],
+  ]},
+};
+const FLAT = {}; Object.entries(PARTS).forEach(([t, p]) => p.items.forEach((it) => (FLAT[it[0]] = { tier: t, it })));
+const tiersEl = document.getElementById("tiers");
+tiersEl.innerHTML = Object.entries(PARTS).map(([t, p], i) => `
+  ${i ? `<div class="flow" aria-hidden="true">${i === 1 ? "↓ one validated experiment &nbsp; ↑ state" : "↓ run &nbsp; ↑ results and diagnostics"}</div>` : ""}
+  <div class="tier t-${t}"><header><span>${p.label}</span><span>${p.note}</span></header>
+  <div class="chips">${p.items.map((it) => `<button type="button" class="chip" id="chip-${it[0]}" data-k="${it[0]}"><b>${it[1]}</b><small>${it[2]}</small></button>`).join("")}</div></div>`).join("");
+const detail = document.getElementById("detail");
+const avgCall = (parseFloat(C.c_cost) / parseInt(C.c_calls)).toFixed(2);
+const CYCLE = [
+  ["profile", "The engine profiles the training rows. The agent will see types, missing values and four example rows, never labels or test data.", 0],
+  ["catalog", "The catalogue lists what may be tried, with parameter ranges.", 0],
+  ["review", `The review is an LLM call. Before sending, the client reserves the worst case: about 0.8 RMB at 24,576 output tokens.`, 1],
+  ["llm", `After the reply it books the real token counts. In the submitted coupon run a call cost ${avgCall} RMB on average.`, 2],
+  ["fact", "Every number the review quotes is checked against the logged results.", 0],
+  ["code", "Feature code proposed by the LLM runs in a sandbox, on half the rows and on all of them.", 0],
+  ["decide", "A second LLM call picks exactly one experiment. The same reservation and booking apply.", 1],
+  ["control", "The controller validates it against the catalogue and the limits.", 2],
+  ["loop", "The runner hands that one experiment to the engine and logs it.", 0],
+  ["train", "The engine trains it; tree models tune on training folds only.", 0],
+  ["diag", "Diagnostics go back into the next review as evidence. The loop repeats until the agent stops or a limit is hit.", 0],
+  ["select", "After the last experiment the runner selects on validation, with the one-standard-error rule.", 0],
+  ["deliver", "Tree models are refit on train + validation; deep models keep their validated weights.", 0],
+  ["test", "Only now is the test split opened, once.", 0],
+];
+let spent = 0, active = null, playing = null, step = -1;
+function show(k, caption) {
+  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.k === k));
+  const { tier, it } = FLAT[k];
+  const col = { agent: "var(--orange)", runner: "var(--grey)", engine: "var(--blue)" }[tier];
+  detail.innerHTML = `
+    <div class="row" style="justify-content:space-between"><span class="pill" style="color:${col}">${PARTS[tier].label}</span>
+      <button type="button" id="cyc">${playing ? "❚❚ Pause" : step >= 0 ? "▶ Continue" : "▶ Play one cycle"}</button></div>
+    <h3 style="margin-top:12px;font-size:1.35rem">${it[1]}</h3>
+    ${caption ? `<p class="caption" style="margin-top:8px">${caption}</p>` : ""}
+    <dl><div><dt>What it does</dt><dd>${it[3]}</dd></div><div><dt>Guard</dt><dd>${it[4]}</dd></div><div><dt>Code</dt><dd class="mono" style="font-size:.82rem">${it[5]}</dd></div></dl>
+    <div class="meter"><div class="bar"><div class="spent" id="m-spent"></div><div class="held" id="m-held"></div></div>
+    <div class="labels"><span id="m-txt">LLM budget: ${spent.toFixed(2)} of 20 RMB booked</span><span>reserved ▨</span></div></div>`;
+  document.getElementById("cyc").onclick = toggleCycle;
+  document.getElementById("m-spent").style.width = (spent / 20 * 100) + "%";
+  active = k;
+}
+function setMeter(held) {
+  const s = document.getElementById("m-spent"), h = document.getElementById("m-held");
+  if (!s) return;
+  s.style.width = (spent / 20 * 100) + "%";
+  h.style.left = (spent / 20 * 100) + "%"; h.style.width = (held / 20 * 100) + "%";
+  document.getElementById("m-txt").textContent = `LLM budget: ${spent.toFixed(2)} of 20 RMB booked` + (held ? ` · ${held.toFixed(2)} reserved` : "");
+}
+function advance() {
+  step = (step + 1) % CYCLE.length;
+  if (step === 0) spent = 0;
+  const [k, cap, money] = CYCLE[step];
+  show(k, cap);
+  if (money === 1) setTimeout(() => setMeter(0.83), 30);
+  if (money === 2) { spent += parseFloat(avgCall); setTimeout(() => setMeter(0), 30); }
+}
+function toggleCycle() {
+  if (playing) { clearInterval(playing); playing = null; show(active, CYCLE[step] && CYCLE[step][0] === active ? CYCLE[step][1] : null); return; }
+  playing = setInterval(advance, reduced ? 4200 : 2600); advance();
+}
+tiersEl.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; if (playing) { clearInterval(playing); playing = null; } show(b.dataset.k); });
+show("review");
+
+/* ---------- replay ---------- */
+let task = "coupon", timer = null;
+const traj = document.getElementById("traj"), scrub = document.getElementById("scrub"), card = document.getElementById("card");
+function drawTraj(n) {
+  const r = D.runs[task], ex = r.experiments, col = COL[task];
+  const lo = task === "coupon" ? 0.735 : 0.69, hi = task === "coupon" ? 0.775 : 0.79;
+  const X = (i) => 62 + (i - 1) * (340 / (ex.length - 1)), Y = (a) => 262 - (a - lo) / (hi - lo) * 240;
+  traj.replaceChildren();
+  for (let v = lo + 0.005; v <= hi + 1e-9; v += task === "coupon" ? 0.01 : 0.02) {
+    const vv = Math.round(v * 100) / 100; if (vv < lo || vv > hi) continue;
+    traj.append(svgEl("line", { x1: 54, x2: 414, y1: Y(vv), y2: Y(vv), stroke: css("--line") }), svgEl("text", { x: 48, y: Y(vv) + 4, "text-anchor": "end", "font-size": 13, fill: css("--muted"), "font-family": "JetBrains Mono, monospace" }, vv.toFixed(2)));
+  }
+  const shown = ex.slice(0, n), best = Math.max(...ex.map((e) => e.acc)), se = Math.sqrt(best * (1 - best) / r.rows);
+  if (n === ex.length) traj.append(svgEl("rect", { x: 54, width: 360, y: Y(best), height: Y(best - se) - Y(best), fill: col, opacity: 0.14 }));
+  const ok = shown.filter((e) => e.acc >= lo);
+  if (ok.length > 1) traj.append(svgEl("polyline", { points: ok.map((e) => `${X(e.id)},${Y(e.acc)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": 0.45, "stroke-width": 1.6 }));
+  shown.forEach((e) => {
+    traj.append(svgEl("text", { x: X(e.id), y: 290, "text-anchor": "middle", "font-size": 13, fill: css("--muted"), "font-family": "JetBrains Mono, monospace" }, e.id));
+    if (e.acc < lo) {
+      traj.append(svgEl("path", { d: `M${X(e.id) - 7} 258 h14 l-7 12z`, fill: css("--red") }), svgEl("text", { x: X(e.id), y: 250, "text-anchor": "middle", "font-size": 13, fill: css("--red"), "font-weight": 600 }, e.acc.toFixed(3)));
+    } else {
+      if (n === ex.length && e.id === r.selected) traj.append(svgEl("circle", { cx: X(e.id), cy: Y(e.acc), r: 13, fill: "none", stroke: css("--text"), "stroke-width": 2 }));
+      traj.append(svgEl("circle", { cx: X(e.id), cy: Y(e.acc), r: e.id === n ? 8 : 6, fill: col, stroke: css("--ink"), "stroke-width": 2 }));
+    }
+  });
+  const e = ex[n - 1], prev = Math.max(-1, ...ex.slice(0, n - 1).map((x) => x.acc));
+  const s1 = Math.sqrt(Math.max(prev, 0.5) * (1 - Math.max(prev, 0.5)) / r.rows);
+  const tag = e.acc < 0.6 ? ["collapsed to chance", "var(--red)"] : prev < 0 ? ["baseline", "var(--muted)"] : e.acc > prev + s1 ? ["clear gain", "var(--green)"] : e.acc > prev ? ["new best, within noise", col] : ["no gain", "var(--muted)"];
+  card.innerHTML = `<h3><span>Experiment ${e.id} of ${ex.length}</span><span class="pill" style="color:${tag[1]}">${tag[0]}</span></h3>
+    <div class="acc" style="color:${col};margin-top:8px">${e.acc.toFixed(4)}</div><div class="note">validation accuracy · ${e.model}${e.detail ? " · " + e.detail : ""}</div>
+    <p class="quote">“${e.why}”<small>The agent's reason for choosing this experiment, from the event log.</small></p>
+    ${n === ex.length ? `<p class="note" style="margin-top:12px">Delivered experiment ${r.selected}: validation ${r.val.toFixed(4)}, <b style="color:var(--text)">test ${r.test.toFixed(4)}</b> · ${r.cost.toFixed(2)} RMB · ${Math.round(r.minutes)} minutes${r.stop ? `<br>Stop decision: “${r.stop}”` : ""}</p>` : ""}`;
+}
+function setTask(t) {
+  task = t; stop();
+  document.getElementById("tab-coupon").setAttribute("aria-pressed", t === "coupon");
+  document.getElementById("tab-headlines").setAttribute("aria-pressed", t === "headlines");
+  document.getElementById("lg-dot").style.background = COL[t];
+  scrub.max = D.runs[t].experiments.length; scrub.value = scrub.max; drawTraj(+scrub.value);
+}
+function stop() { if (timer) clearInterval(timer); timer = null; document.getElementById("play").textContent = "▶ Play"; }
+document.getElementById("tab-coupon").onclick = () => setTask("coupon");
+document.getElementById("tab-headlines").onclick = () => setTask("headlines");
+scrub.oninput = () => { stop(); drawTraj(+scrub.value); };
+document.getElementById("play").onclick = () => {
+  if (timer) return stop();
+  let n = 1; scrub.value = 1; drawTraj(1);
+  document.getElementById("play").textContent = "❚❚ Pause";
+  timer = setInterval(() => { n += 1; if (n > +scrub.max) return stop(); scrub.value = n; drawTraj(n); }, reduced ? 4000 : 2600);
+};
+setTask("coupon");
+
+/* ---------- results ---------- */
+document.getElementById("headline").innerHTML = [["coupon", "Coupon acceptance", "tabular · 21 categorical columns", C.c_test, C.c_test_lo, C.c_test_hi, C.c_cost, C.c_exps],
+  ["headlines", "Headline click-through", "text pairs · which headline won", C.h_test, C.h_test_lo, C.h_test_hi, C.h_cost, C.h_exps]]
+  .map(([t, n, s, a, lo, hi, c, e]) => `<div class="panel"><div class="note">${s}</div><h3>${n}</h3>
+    <div class="big" style="color:${COL[t]};margin-top:10px">${a}</div><div class="ci">test accuracy · 95% CI ${lo}–${hi}</div>
+    <p class="note" style="margin-top:10px">${e} experiments · ${c} RMB of LLM usage · no human input during the run</p></div>`).join("");
+(function scatter() {
+  const s = document.getElementById("scatter"), lo = 0.69, hi = 0.80;
+  const X = (v) => 52 + (v - lo) / (hi - lo) * 330, Y = (v) => 320 - (v - lo) / (hi - lo) * 300;
+  for (let v = 0.70; v <= 0.801; v += 0.02) {
+    s.append(svgEl("line", { x1: X(v), x2: X(v), y1: 20, y2: 320, stroke: css("--line") }), svgEl("line", { x1: 52, x2: 382, y1: Y(v), y2: Y(v), stroke: css("--line") }),
+      svgEl("text", { x: X(v), y: 338, "text-anchor": "middle", "font-size": 12, fill: css("--muted"), "font-family": "JetBrains Mono, monospace" }, v.toFixed(2)),
+      svgEl("text", { x: 46, y: Y(v) + 3, "text-anchor": "end", "font-size": 12, fill: css("--muted"), "font-family": "JetBrains Mono, monospace" }, v.toFixed(2)));
+  }
+  s.append(svgEl("line", { x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi), stroke: css("--muted"), "stroke-dasharray": "4 4" }),
+    svgEl("text", { x: X(0.735), y: Y(0.742), "font-size": 10, fill: css("--muted"), transform: `rotate(-42 ${X(0.735)} ${Y(0.742)})` }, "test = validation"),
+    svgEl("text", { x: 217, y: 356, "text-anchor": "middle", "font-size": 12.5, fill: css("--muted") }, "validation accuracy of the delivered model"));
+  D.all.filter((r) => r.test != null).forEach((r) => {
+    const c = svgEl("circle", { cx: X(r.val), cy: Y(r.test), r: r.final ? 8 : 5, fill: r.final ? COL[r.task] : css("--ink"), stroke: COL[r.task], "stroke-width": 2 });
+    c.append(svgEl("title", {}, `${r.task}, ${r.v}: validation ${r.val.toFixed(4)}, test ${r.test.toFixed(4)}`)); s.append(c);
+  });
+  s.append(svgEl("text", { x: 60, y: 34, "font-size": 12.5, fill: COL.coupon }, "● coupon"), svgEl("text", { x: 130, y: 34, "font-size": 12.5, fill: COL.headlines }, "● headlines"), svgEl("text", { x: 220, y: 34, "font-size": 12.5, fill: css("--muted") }, "filled: submitted"));
+})();
+(function cost() {
+  const s = document.getElementById("cost"), n = D.all.length, bw = 330 / n, Y = (v) => 320 - v / 22 * 290;
+  [0, 5, 10, 15, 20].forEach((v) => s.append(svgEl("line", { x1: 44, x2: 384, y1: Y(v), y2: Y(v), stroke: v === 20 ? css("--red") : css("--line"), "stroke-dasharray": v === 20 ? "5 4" : "" }),
+    svgEl("text", { x: 38, y: Y(v) + 3, "text-anchor": "end", "font-size": 12, fill: v === 20 ? css("--red") : css("--muted"), "font-family": "JetBrains Mono, monospace" }, v)));
+  s.append(svgEl("text", { x: 384, y: Y(20) - 6, "text-anchor": "end", "font-size": 12, fill: css("--red") }, "cap: 20 RMB per task"));
+  let last = null;
+  D.all.forEach((r, i) => {
+    const x = 50 + i * bw, h = Math.max(1, 320 - Y(r.cost)), done = r.test != null;
+    const b = svgEl("rect", { x, y: 320 - h, width: bw - 3, height: h, rx: 2, fill: done ? COL[r.task] : "none", stroke: COL[r.task], "stroke-width": done ? 0 : 1.2 });
+    b.append(svgEl("title", {}, `${r.task}, ${r.v}: ${r.cost.toFixed(2)} RMB${done ? "" : " (no test result)"}`)); s.append(b);
+    if (r.v !== last) { s.append(svgEl("text", { x, y: 338, "font-size": 11, fill: css("--muted"), "font-family": "JetBrains Mono, monospace" }, r.v)); last = r.v; }
+    if (r.final) s.append(svgEl("text", { x: x + bw / 2 - 1, y: 320 - h - 5, "text-anchor": "middle", "font-size": 9.5, fill: css("--text"), "font-weight": 600 }, r.cost.toFixed(1)));
+  });
+  s.append(svgEl("text", { x: 214, y: 356, "text-anchor": "middle", "font-size": 12.5, fill: css("--muted") }, "formal runs in launch order (development version)"));
+})();
+document.getElementById("find").innerHTML = [
+  [`${C.seed_gain} / ${C.seed_n}`, "seed re-runs that beat the best", "Our first agent re-ran finished models with new random seeds and took the wobble for progress. None of these re-runs cleared one standard error."],
+  [`${C.replay_fixed} / 9`, "recorded mistakes fixed in replay", "Rebuilding past decisions from the logs and asking again cost about 0.5 RMB each. Two answers changed nothing useful, and we adjusted our checker along the way."],
+  [`${C.h_v1_diff}`, "submitted minus first version (headline test)", `Our first, unconstrained version still scored higher on both tasks (p = ${C.c_v1_p} and ${C.h_v1_p}, uncorrected). Doubt bought cost control and a readable trail, not accuracy.`],
+].map(([b, l, t]) => `<div class="panel finding"><b>${b}</b><div class="note">${l}</div><p style="margin-top:10px;font-size:.93rem">${t}</p></div>`).join("");
+</script>
