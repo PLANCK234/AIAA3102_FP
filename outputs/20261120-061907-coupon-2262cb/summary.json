@@ -1,0 +1,1431 @@
+{
+  "run_id": "20261120-061907-coupon-2262cb",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 85.0,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 600,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.01,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 100,
+            "log": true
+          },
+          "l2_regularization": {
+            "low": 0.01,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7417484322644794,
+        "balanced_accuracy": 0.7388456272801374
+      },
+      "runtime_seconds": 58.9,
+      "notes": "searched 12 trials (18 pruned) in 58.1 s; chose {'learning_rate': 0.09769719544992438, 'max_leaf_nodes': 27, 'min_samples_leaf': 16, 'l2_regularization': 0.230211479600468}",
+      "error": null,
+      "reason": "No experiments have been run yet, so the first priority is a strong tuned baseline. Histogram gradient boosting is likely the strongest single tabular model and has native categorical support, which suits the many categorical columns. A cross-validation search over learning_rate, max_leaf_nodes, min_samples_leaf, and l2_regularization uses only the train split and should fit comfortably within the remaining time. Logistic regression is cheaper but likely weaker; feature engineering is speculative before any baseline. Validation SE is 0.0096, so I will treat small differences as noise.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 12,
+          "trials_pruned": 18,
+          "trials_failed": 0,
+          "search_seconds": 58.1,
+          "cv_accuracy_of_fixed_parameters": 0.73192,
+          "best_cv_accuracy": 0.73389,
+          "best_cv_fold_scores": [
+            0.73762,
+            0.72764,
+            0.73641
+          ],
+          "best_parameters": {
+            "learning_rate": 0.09769719544992438,
+            "max_leaf_nodes": 27,
+            "min_samples_leaf": 16,
+            "l2_regularization": 0.230211479600468
+          },
+          "top_trials": [
+            {
+              "cv": 0.73389,
+              "parameters": {
+                "learning_rate": 0.09769719544992438,
+                "max_leaf_nodes": 27,
+                "min_samples_leaf": 16,
+                "l2_regularization": 0.230211479600468
+              }
+            },
+            {
+              "cv": 0.73365,
+              "parameters": {
+                "learning_rate": 0.12106896936002161,
+                "max_leaf_nodes": 20,
+                "min_samples_leaf": 15,
+                "l2_regularization": 0.03549878832196503
+              }
+            },
+            {
+              "cv": 0.73315,
+              "parameters": {
+                "learning_rate": 0.08753891151281853,
+                "max_leaf_nodes": 25,
+                "min_samples_leaf": 14,
+                "l2_regularization": 0.07510260659844037
+              }
+            },
+            {
+              "cv": 0.73229,
+              "parameters": {
+                "learning_rate": 0.08572035764173333,
+                "max_leaf_nodes": 23,
+                "min_samples_leaf": 19,
+                "l2_regularization": 0.02376907189132777
+              }
+            },
+            {
+              "cv": 0.73192,
+              "parameters": {
+                "learning_rate": 0.06,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 20,
+                "l2_regularization": 0.01
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.503,
+            "learning_rate": 0.391,
+            "max_leaf_nodes": 0.075,
+            "l2_regularization": 0.03
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8455,
+          "validation_accuracy": 0.7512,
+          "generalization_gap": 0.0943
+        },
+        "recall_per_class": {
+          "0": 0.6484,
+          "1": 0.8293
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              568,
+              308
+            ],
+            [
+              197,
+              957
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7505,
+          "mean_when_wrong": 0.6629
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1265
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0528
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0363
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0348
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0247
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0192
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0172
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.015
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0127
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.009
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0067
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0065
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp",
+              "direction_same"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6,
+            "gap_to_overall": -0.1512
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6598,
+            "gap_to_overall": -0.0915
+          },
+          {
+            "column": "occupation",
+            "value": "Business & Financial",
+            "rows": 92,
+            "accuracy": 0.6739,
+            "gap_to_overall": -0.0773
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6957,
+            "gap_to_overall": -0.0556
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.704,
+            "gap_to_overall": -0.0472
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.7073,
+            "gap_to_overall": -0.0439
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.09769719544992438,
+        "max_iter": 600,
+        "max_leaf_nodes": 27,
+        "min_samples_leaf": 16,
+        "l2_regularization": 0.230211479600468,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    time_order = {\"7AM\": 0, \"10AM\": 1, \"2PM\": 2, \"6PM\": 3, \"10PM\": 4}\n    age_order = {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}\n    income_order = {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}\n    freq_order = {\"never\": 0, \"less1\": 1, \"1~3\": 2, \"4~8\": 3, \"gt8\": 4}\n    out[\"time_ordinal\"] = out[\"time\"].map(time_order)\n    out[\"age_ordinal\"] = out[\"age\"].map(age_order)\n    out[\"income_ordinal\"] = out[\"income\"].map(income_order)\n    out[\"expiration_2h\"] = (out[\"expiration\"] == \"2h\").astype(int)\n    freq_cols = [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"]\n    for c in freq_cols:\n        out[c + \"_ord\"] = out[c].map(freq_order).fillna(-1)\n    out[\"total_visit_freq\"] = out[[c + \"_ord\" for c in freq_cols]].sum(axis=1)\n    coupon = out[\"coupon\"]\n    out[\"coupon_venue_freq\"] = np.select(\n        [coupon == \"Coffee House\", coupon == \"Restaurant(<20)\", coupon == \"Restaurant(20-50)\", coupon == \"Carry out & Take away\", coupon == \"Bar\"],\n        [out[\"CoffeeHouse_ord\"], out[\"RestaurantLessThan20_ord\"], out[\"Restaurant20To50_ord\"], out[\"CarryAway_ord\"], out[\"Bar_ord\"]],\n        default=-1\n    )\n    out[\"coupon_venue_never\"] = (out[\"coupon_venue_freq\"] == 0).astype(int)\n    out[\"coupon_venue_regular\"] = (out[\"coupon_venue_freq\"] >= 3).astype(int)\n    out[\"coupon_time\"] = coupon + \"_\" + out[\"time\"]\n    out[\"coupon_expiration\"] = coupon + \"_\" + out[\"expiration\"]\n    out[\"coffee_morning\"] = ((coupon == \"Coffee House\") & (out[\"time\"].isin([\"7AM\", \"10AM\"]))).astype(int)\n    out[\"restaurant_20_50\"] = (coupon == \"Restaurant(20-50)\").astype(int)\n    out[\"retired\"] = (out[\"occupation\"] == \"Retired\").astype(int)\n    out = out.drop(columns=[\"toCoupon_GEQ5min\", \"direction_opp\"])\n    return out",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.01,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 100,
+            "log": true
+          },
+          "l2_regularization": {
+            "low": 0.01,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7630541871921183,
+        "f1_macro": 0.7528232444319223,
+        "balanced_accuracy": 0.749244240798335
+      },
+      "runtime_seconds": 173.2,
+      "notes": "searched 13 trials (17 pruned) in 164.4 s; chose {'learning_rate': 0.012982393418877265, 'max_leaf_nodes': 62, 'min_samples_leaf': 10, 'l2_regularization': 0.2829414663472106}",
+      "error": null,
+      "reason": "Experiment 1 (hist gradient boosting, validation accuracy 0.75123) overfits (gap 0.0943) and has weak class-0 recall (0.6484). Permutation importance shows coupon (0.1265) and CoffeeHouse (0.0528) dominate, and weakest slices are Retired and Restaurant(20-50). The runner's feature checks show strong new features: coupon_venue_freq MI 0.064, coupon_time MI 0.059, coupon_expiration MI 0.052, coupon_venue_never MI 0.048, and total_visit_freq MI 0.015. Combining these interactions with ordinal encodings targets the representation bottleneck directly. I use the tuned hist gradient boosting parameters from experiment 1 as fixed values and run a CV search to retune for the new feature space, which is affordable and more informative than a single hand-picked setting.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 13,
+          "trials_pruned": 17,
+          "trials_failed": 0,
+          "search_seconds": 164.4,
+          "cv_accuracy_of_fixed_parameters": 0.73993,
+          "best_cv_accuracy": 0.74227,
+          "best_cv_fold_scores": [
+            0.74427,
+            0.73873,
+            0.74381
+          ],
+          "best_parameters": {
+            "learning_rate": 0.012982393418877265,
+            "max_leaf_nodes": 62,
+            "min_samples_leaf": 10,
+            "l2_regularization": 0.2829414663472106
+          },
+          "top_trials": [
+            {
+              "cv": 0.74227,
+              "parameters": {
+                "learning_rate": 0.012982393418877265,
+                "max_leaf_nodes": 62,
+                "min_samples_leaf": 10,
+                "l2_regularization": 0.2829414663472106
+              }
+            },
+            {
+              "cv": 0.74227,
+              "parameters": {
+                "learning_rate": 0.024878734419814436,
+                "max_leaf_nodes": 37,
+                "min_samples_leaf": 26,
+                "l2_regularization": 0.07476312062252301
+              }
+            },
+            {
+              "cv": 0.74202,
+              "parameters": {
+                "learning_rate": 0.03920673972242137,
+                "max_leaf_nodes": 52,
+                "min_samples_leaf": 15,
+                "l2_regularization": 0.34890188454913873
+              }
+            },
+            {
+              "cv": 0.74165,
+              "parameters": {
+                "learning_rate": 0.01692874498783005,
+                "max_leaf_nodes": 50,
+                "min_samples_leaf": 15,
+                "l2_regularization": 0.7519637083358827
+              }
+            },
+            {
+              "cv": 0.74116,
+              "parameters": {
+                "learning_rate": 0.05014733253029854,
+                "max_leaf_nodes": 60,
+                "min_samples_leaf": 10,
+                "l2_regularization": 0.06740735822261444
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.44,
+            "l2_regularization": 0.28,
+            "learning_rate": 0.253,
+            "max_leaf_nodes": 0.027
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.889,
+          "validation_accuracy": 0.7631,
+          "generalization_gap": 0.1259
+        },
+        "recall_per_class": {
+          "0": 0.6484,
+          "1": 0.8501
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              568,
+              308
+            ],
+            [
+              173,
+              981
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7731,
+          "mean_when_wrong": 0.6807
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_time",
+            "score_drop": 0.076
+          },
+          {
+            "column": "coupon_venue_never",
+            "score_drop": 0.038
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0275
+          },
+          {
+            "column": "coupon_venue_freq",
+            "score_drop": 0.0255
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0162
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0123
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.012
+          },
+          {
+            "column": "education",
+            "score_drop": 0.011
+          },
+          {
+            "column": "coupon_expiration",
+            "score_drop": 0.0103
+          },
+          {
+            "column": "total_visit_freq",
+            "score_drop": 0.009
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0063
+          },
+          {
+            "column": "age",
+            "score_drop": 0.006
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "coupon",
+              "expiration_2h",
+              "coupon_venue_regular",
+              "restaurant_20_50",
+              "retired",
+              "income_ordinal",
+              "coffee_morning",
+              "age_ordinal"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6923,
+            "gap_to_overall": -0.0707
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6935,
+            "gap_to_overall": -0.0695
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.7065,
+            "gap_to_overall": -0.0565
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.7081,
+            "gap_to_overall": -0.055
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.7182,
+            "gap_to_overall": -0.0448
+          },
+          {
+            "column": "Bar",
+            "value": "less1",
+            "rows": 567,
+            "accuracy": 0.7213,
+            "gap_to_overall": -0.0417
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1133,
+          "validation_accuracy_of_average": 0.7621
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    time_order = {'7AM': 0, '10AM': 1, '2PM': 2, '6PM': 3, '10PM': 4}\n    age_order = {'below21': 0, '21': 1, '26': 2, '31': 3, '36': 4, '41': 5, '46': 6, '50plus': 7}\n    income_order = {'Less than $12500': 0, '$12500 - $24999': 1, '$25000 - $37499': 2, '$37500 - $49999': 3, '$50000 - $62499': 4, '$62500 - $74999': 5, '$75000 - $87499': 6, '$87500 - $99999': 7, '$100000 or More': 8}\n    freq_order = {'never': 0, 'less1': 1, '1~3': 2, '4~8': 3, 'gt8': 4}\n    out['time_ordinal'] = out['time'].map(time_order)\n    out['age_ordinal'] = out['age'].map(age_order)\n    out['income_ordinal'] = out['income'].map(income_order)\n    out['expiration_2h'] = (out['expiration'] == '2h').astype(int)\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for c in freq_cols:\n        out[c + '_ord'] = out[c].map(freq_order).fillna(-1)\n    out['total_visit_freq'] = out[[c + '_ord' for c in freq_cols]].sum(axis=1)\n    coupon = out['coupon']\n    out['coupon_venue_freq'] = np.select(\n        [coupon == 'Coffee House', coupon == 'Restaurant(<20)', coupon == 'Restaurant(20-50)', coupon == 'Carry out & Take away', coupon == 'Bar'],\n        [out['CoffeeHouse_ord'], out['RestaurantLessThan20_ord'], out['Restaurant20To50_ord'], out['CarryAway_ord'], out['Bar_ord']],\n        default=-1\n    )\n    out['coupon_venue_never'] = (out['coupon_venue_freq'] == 0).astype(int)\n    out['coupon_venue_regular'] = (out['coupon_venue_freq'] >= 3).astype(int)\n    out['coupon_time'] = coupon + '_' + out['time']\n    out['coupon_expiration'] = coupon + '_' + out['expiration']\n    out['coffee_morning'] = ((coupon == 'Coffee House') & (out['time'].isin(['7AM', '10AM']))).astype(int)\n    out['restaurant_20_50'] = (coupon == 'Restaurant(20-50)').astype(int)\n    out['retired'] = (out['occupation'] == 'Retired').astype(int)\n    out = out.drop(columns=['toCoupon_GEQ5min', 'direction_opp'])\n    return out",
+      "search": {
+        "parameters": {
+          "n_estimators": {
+            "low": 100,
+            "high": 800,
+            "log": false
+          },
+          "max_depth": {
+            "low": 0,
+            "high": 32,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 1,
+            "high": 50,
+            "log": true
+          },
+          "max_features": {
+            "low": 0.1,
+            "high": 0.8,
+            "log": false
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7586206896551724,
+        "f1_macro": 0.7487684679296522,
+        "balanced_accuracy": 0.7454822614214605
+      },
+      "runtime_seconds": 440.7,
+      "notes": "searched 14 trials (6 pruned) in 429.7 s; chose {'n_estimators': 344, 'max_depth': 23, 'min_samples_leaf': 1, 'max_features': 0.10852286612041004, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Only boosted trees have been tried; best is experiment 2 at validation accuracy 0.76305. The gain over experiment 1 is 0.01182, about 1.3 validation SE (0.0094), so real but modest. Averaging experiments 1 and 2 gives 0.7621, below the best single model, so an ensemble is not yet justified. The data-refinement candidate adds weak-slice indicators whose runner-checked mutual information is negligible (high_income 0.00018, age_36_41 8e-05, carryaway_less1 0.0008) and interactions that largely duplicate existing coupon_time/coupon_expiration, so it is riskier and less informative than model diversity. I choose a random forest search using experiment 2's engineered features, because raw features would discard the 0.0118 validation gain from those features; a strong bagged-tree model also provides a diverse future ensemble member if it lands within noise of the best.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 14,
+          "trials_pruned": 6,
+          "trials_failed": 0,
+          "search_seconds": 429.7,
+          "cv_accuracy_of_fixed_parameters": 0.74486,
+          "best_cv_accuracy": 0.74634,
+          "best_cv_fold_scores": [
+            0.74575,
+            0.74132,
+            0.75194
+          ],
+          "best_parameters": {
+            "n_estimators": 344,
+            "max_depth": 23,
+            "min_samples_leaf": 1,
+            "max_features": 0.10852286612041004,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.74634,
+              "parameters": {
+                "n_estimators": 344,
+                "max_depth": 23,
+                "min_samples_leaf": 1,
+                "max_features": 0.10852286612041004,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74597,
+              "parameters": {
+                "n_estimators": 190,
+                "max_depth": 22,
+                "min_samples_leaf": 1,
+                "max_features": 0.20312247350050544,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74535,
+              "parameters": {
+                "n_estimators": 323,
+                "max_depth": 24,
+                "min_samples_leaf": 1,
+                "max_features": 0.47731165087880445,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74523,
+              "parameters": {
+                "n_estimators": 356,
+                "max_depth": 30,
+                "min_samples_leaf": 2,
+                "max_features": 0.2698328504211206,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74523,
+              "parameters": {
+                "n_estimators": 419,
+                "max_depth": 25,
+                "min_samples_leaf": 1,
+                "max_features": 0.45996410688952816,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "max_depth": 0.594,
+            "max_features": 0.287,
+            "min_samples_leaf": 0.099,
+            "n_estimators": 0.018,
+            "class_weight": 0.002
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.991,
+          "validation_accuracy": 0.7586,
+          "generalization_gap": 0.2324
+        },
+        "recall_per_class": {
+          "0": 0.6495,
+          "1": 0.8414
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              569,
+              307
+            ],
+            [
+              183,
+              971
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7614,
+          "mean_when_wrong": 0.6643
+        },
+        "permutation_importance": [
+          {
+            "column": "occupation",
+            "score_drop": 0.01
+          },
+          {
+            "column": "coupon_venue_freq",
+            "score_drop": 0.008
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0077
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.007
+          },
+          {
+            "column": "income",
+            "score_drop": 0.007
+          },
+          {
+            "column": "gender",
+            "score_drop": 0.005
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0037
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0027
+          },
+          {
+            "column": "Restaurant20To50_ord",
+            "score_drop": 0.0027
+          },
+          {
+            "column": "coupon_venue_never",
+            "score_drop": 0.0027
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0025
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0025
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "RestaurantLessThan20_ord",
+              "CarryAway_ord",
+              "coffee_morning",
+              "coupon_time",
+              "restaurant_20_50",
+              "time_ordinal",
+              "Bar_ord",
+              "coupon_expiration",
+              "RestaurantLessThan20"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Office & Administrative Support",
+            "rows": 92,
+            "accuracy": 0.7065,
+            "gap_to_overall": -0.0521
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.7127,
+            "gap_to_overall": -0.0459
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.7148,
+            "gap_to_overall": -0.0439
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.7174,
+            "gap_to_overall": -0.0412
+          },
+          {
+            "column": "income",
+            "value": "Less than $12500",
+            "rows": 189,
+            "accuracy": 0.7196,
+            "gap_to_overall": -0.039
+          },
+          {
+            "column": "occupation",
+            "value": "Education&Training&Library",
+            "rows": 148,
+            "accuracy": 0.723,
+            "gap_to_overall": -0.0356
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.1246,
+          "validation_accuracy_of_average": 0.764
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.012982393418877265,
+        "max_iter": 600,
+        "max_leaf_nodes": 62,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.2829414663472106,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    out = df.copy()\n    time_order = {'7AM': 0, '10AM': 1, '2PM': 2, '6PM': 3, '10PM': 4}\n    age_order = {'below21': 0, '21': 1, '26': 2, '31': 3, '36': 4, '41': 5, '46': 6, '50plus': 7}\n    income_order = {'Less than $12500': 0, '$12500 - $24999': 1, '$25000 - $37499': 2, '$37500 - $49999': 3, '$50000 - $62499': 4, '$62500 - $74999': 5, '$75000 - $87499': 6, '$87500 - $99999': 7, '$100000 or More': 8}\n    freq_order = {'never': 0, 'less1': 1, '1~3': 2, '4~8': 3, 'gt8': 4}\n    out['time_ordinal'] = out['time'].map(time_order)\n    out['age_ordinal'] = out['age'].map(age_order)\n    out['income_ordinal'] = out['income'].map(income_order)\n    out['expiration_2h'] = (out['expiration'] == '2h').astype(int)\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for c in freq_cols:\n        out[c + '_ord'] = out[c].map(freq_order).fillna(-1)\n    out['total_visit_freq'] = out[[c + '_ord' for c in freq_cols]].sum(axis=1)\n    coupon = out['coupon']\n    out['coupon_venue_freq'] = np.select(\n        [coupon == 'Coffee House', coupon == 'Restaurant(<20)', coupon == 'Restaurant(20-50)', coupon == 'Carry out & Take away', coupon == 'Bar'],\n        [out['CoffeeHouse_ord'], out['RestaurantLessThan20_ord'], out['Restaurant20To50_ord'], out['CarryAway_ord'], out['Bar_ord']],\n        default=-1\n    )\n    out['coupon_venue_never'] = (out['coupon_venue_freq'] == 0).astype(int)\n    out['coupon_time'] = coupon + '_' + out['time']\n    out['coupon_expiration'] = coupon + '_' + out['expiration']\n    out = out.drop(columns=['toCoupon_GEQ5min', 'direction_opp'])\n    return out",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.01,
+            "high": 0.05,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 200,
+            "log": true
+          },
+          "l2_regularization": {
+            "low": 0.1,
+            "high": 20.0,
+            "log": true
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7640394088669951,
+        "f1_macro": 0.7539536520816532,
+        "balanced_accuracy": 0.7503857933097505
+      },
+      "runtime_seconds": 155.5,
+      "notes": "searched 16 trials (4 pruned) in 149.1 s; chose {'learning_rate': 0.010431982299823027, 'max_leaf_nodes': 64, 'min_samples_leaf': 11, 'l2_regularization': 0.34216427680345884, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Best is experiment 2 (hist GB, validation accuracy 0.76305); experiment 3 RF is 0.75862, within the 0.0094 validation SE, and the exp2+exp3 average is only 0.764 (+0.00095), so an ensemble is not justified yet. Experiment 2 still overfits (generalization gap 0.1259) and class 0 recall is 0.6484. The reviewed training search on hist GB with stronger regularization and a class_weight choice directly targets that overfitting/class-0 weakness, using the checked simplified feature set that drops no-effect columns from experiment 2. The MLP candidate is less promising and riskier on this small tabular data.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 16,
+          "trials_pruned": 4,
+          "trials_failed": 0,
+          "search_seconds": 149.1,
+          "cv_accuracy_of_fixed_parameters": 0.74165,
+          "best_cv_accuracy": 0.74264,
+          "best_cv_fold_scores": [
+            0.74612,
+            0.73651,
+            0.74529
+          ],
+          "best_parameters": {
+            "learning_rate": 0.010431982299823027,
+            "max_leaf_nodes": 64,
+            "min_samples_leaf": 11,
+            "l2_regularization": 0.34216427680345884,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.74264,
+              "parameters": {
+                "learning_rate": 0.010431982299823027,
+                "max_leaf_nodes": 64,
+                "min_samples_leaf": 11,
+                "l2_regularization": 0.34216427680345884,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74239,
+              "parameters": {
+                "learning_rate": 0.020834315611529482,
+                "max_leaf_nodes": 52,
+                "min_samples_leaf": 17,
+                "l2_regularization": 1.524996572521356,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74165,
+              "parameters": {
+                "learning_rate": 0.012982393418877265,
+                "max_leaf_nodes": 62,
+                "min_samples_leaf": 10,
+                "l2_regularization": 0.2829414663472106,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74153,
+              "parameters": {
+                "learning_rate": 0.04390097635218438,
+                "max_leaf_nodes": 64,
+                "min_samples_leaf": 12,
+                "l2_regularization": 2.0127970272735256,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74141,
+              "parameters": {
+                "learning_rate": 0.03684146151982157,
+                "max_leaf_nodes": 41,
+                "min_samples_leaf": 16,
+                "l2_regularization": 0.3999159064541028,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.683,
+            "max_leaf_nodes": 0.254,
+            "l2_regularization": 0.033,
+            "learning_rate": 0.029,
+            "class_weight": 0.001
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.876,
+          "validation_accuracy": 0.764,
+          "generalization_gap": 0.112
+        },
+        "recall_per_class": {
+          "0": 0.6507,
+          "1": 0.8501
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              570,
+              306
+            ],
+            [
+              173,
+              981
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7667,
+          "mean_when_wrong": 0.6793
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_time",
+            "score_drop": 0.0678
+          },
+          {
+            "column": "coupon_venue_never",
+            "score_drop": 0.0423
+          },
+          {
+            "column": "coupon_venue_freq",
+            "score_drop": 0.0325
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0255
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0247
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0175
+          },
+          {
+            "column": "age",
+            "score_drop": 0.012
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0113
+          },
+          {
+            "column": "coupon_expiration",
+            "score_drop": 0.0113
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0093
+          },
+          {
+            "column": "total_visit_freq",
+            "score_drop": 0.009
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.007
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "time_ordinal",
+              "expiration_2h",
+              "CarryAway_ord"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.6846,
+            "gap_to_overall": -0.0795
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6923,
+            "gap_to_overall": -0.0717
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6935,
+            "gap_to_overall": -0.0705
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.0664
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.7167,
+            "gap_to_overall": -0.0474
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.7174,
+            "gap_to_overall": -0.0466
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.0335,
+          "validation_accuracy_of_average": 0.7591
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "LLM call failed: 3 calls with unknown usage; client blocked for this run; keeping the best validated model",
+    "stop_condition": "llm_call_failed"
+  },
+  "selected": {
+    "experiment_id": 4,
+    "algorithm": "hist_gradient_boosting",
+    "parameters": {
+      "learning_rate": 0.012982393418877265,
+      "max_iter": 600,
+      "max_leaf_nodes": 62,
+      "min_samples_leaf": 10,
+      "l2_regularization": 0.2829414663472106,
+      "early_stopping": true,
+      "class_weight": "none"
+    },
+    "validation_metrics": {
+      "accuracy": 0.7640394088669951,
+      "f1_macro": 0.7539536520816532,
+      "balanced_accuracy": 0.7503857933097505
+    },
+    "searched_parameters": {
+      "learning_rate": 0.010431982299823027,
+      "max_leaf_nodes": 64,
+      "min_samples_leaf": 11,
+      "l2_regularization": 0.34216427680345884,
+      "class_weight": "none"
+    },
+    "rule": "highest validation accuracy (0.7640); one standard error on 2030 validation rows = 0.0094"
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261120-061907-coupon-2262cb\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7627118644067796,
+    "f1_macro": 0.7548258693050183,
+    "balanced_accuracy": 0.7522546057923103
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 14,
+    "input_tokens": 288016,
+    "output_tokens": 198038,
+    "cost_rmb": "7.823914422720",
+    "budget_rmb": "20",
+    "unresolved_calls": 3,
+    "calls_booked_at_upper_bound": 3,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "research_notes": [
+    {
+      "before_experiment": 1,
+      "reviews": [
+        {
+          "focus": [
+            "training",
+            "data",
+            "model"
+          ],
+          "analysis": "No experiments have been run, so all proposals are initial baselines. The validation standard error is 0.0096, so only differences above about 0.01 should be treated as real. The data are mostly complete (missing_cell_fraction 0.0029) and only mildly imbalanced (majority 0.5684). toCoupon_GEQ5min is constant and direction_same/direction_opp are complementary, so they can be dropped or ignored. A strong gradient-boosted model with native categorical support is the best first model candidate. A tuned logistic regression is a fast linear baseline that tests whether additive effects suffice. Ordinal feature engineering is speculative before any baseline but cheap and targets clearly ordered columns (time, expiration, age, income, visit frequencies).",
+          "bottleneck": "No fitted models yet; the main limitation is establishing a strong baseline and determining whether linear additive structure suffices or interactions require tree models.",
+          "fact_check": [
+            {
+              "claim": "Validation standard error is 0.0096",
+              "evidence": "noise: validation_standard_error 0.0096",
+              "verified": true
+            },
+            {
+              "claim": "Majority class fraction is 0.5684",
+              "evidence": "data profile: majority_class_fraction 0.5684",
+              "verified": true
+            },
+            {
+              "claim": "toCoupon_GEQ5min is constant with unique_values 1 and mean 1.0",
+              "evidence": "data profile: toCoupon_GEQ5min unique_values 1, mean 1.0",
+              "verified": true
+            },
+            {
+              "claim": "direction_same and direction_opp are complementary binary columns with means 0.2128 and 0.7872",
+              "evidence": "data profile: direction_same mean 0.2128, direction_opp mean 0.7872",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "focus": [
+            "training"
+          ],
+          "analysis": "No experiments have been run, so there is no evidence yet about over/under-fitting, weak classes, or model-family gaps. The data is small tabular with 21 columns, mild class imbalance (majority 0.5684), and validation SE 0.0096, so differences below about 0.01 are noise. Some columns are constant or redundant (toCoupon_GEQ5min, direction_same/direction_opp), but tree and linear models can mostly ignore them. The main need is a tuned strong baseline. As the training reviewer, I propose CV-based hyperparameter searches for three algorithms; these are training changes (capacity, regularization, class weighting) and use only the train split, keeping validation clean. Hist gradient boosting is likely the strongest single model; random forest and logistic regression provide robust comparisons and help detect whether non-linear interactions matter.",
+          "bottleneck": "No baseline yet; the main limitation is lack of tuned training for strong tabular models before diagnosing representation or variance.",
+          "fact_check": [
+            {
+              "claim": "No experiments have been run yet.",
+              "evidence": "observations: experiments_run 0",
+              "verified": true
+            },
+            {
+              "claim": "The validation standard error is 0.0096, so differences below about 0.01 are noise.",
+              "evidence": "noise: validation_standard_error 0.0096",
+              "verified": true
+            },
+            {
+              "claim": "The training set has 8117 rows and 21 input columns.",
+              "evidence": "data profile: train_rows 8117, input_columns 21",
+              "verified": true
+            },
+            {
+              "claim": "The majority class fraction is 0.5684, so imbalance is mild.",
+              "evidence": "data profile: majority_class_fraction 0.5684",
+              "verified": true
+            },
+            {
+              "claim": "toCoupon_GEQ5min is constant and direction_same/direction_opp are complementary.",
+              "evidence": "data profile: toCoupon_GEQ5min unique_values 1, mean 1.0, std 0.0; direction_same mean 0.2128, direction_opp mean 0.7872",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "No experiments have been run yet, so the first priority is a strong tuned baseline. Histogram gradient boosting is likely the strongest single tabular model and has native categorical support, which suits the many categorical columns. A cross-validation search over learning_rate, max_leaf_nodes, min_samples_leaf, and l2_regularization uses only the train split and should fit comfortably within the remaining time. Logistic regression is cheaper but likely weaker; feature engineering is speculative before any baseline. Validation SE is 0.0096, so I will treat small differences as noise."
+    },
+    {
+      "before_experiment": 2,
+      "reviews": [
+        {
+          "focus": [
+            "data"
+          ],
+          "analysis": "Only one strong baseline exists (hist GB validation accuracy 0.75123). It overfits (generalization gap 0.0943) and class 0 recall is 0.6484 versus class 1 recall 0.8293. Permutation importance shows coupon (0.1265) and CoffeeHouse (0.0528) dominate, followed by expiration, time, occupation, and income. Weakest slices are occupation Retired (accuracy 0.6, gap -0.1512) and coupon Restaurant(20-50) (accuracy 0.6598, gap -0.0915). This suggests representation is a bottleneck: ordered categories (time, age, income, visit frequencies) are treated as unordered, and the coupon-venue frequency interaction is not explicit. Constant/redundant columns (toCoupon_GEQ5min, direction_opp) add noise. Data candidates should encode these structures and target weak slices; differences below 0.0096 are noise.",
+          "bottleneck": "Representation: ordered categories and coupon-venue interactions are not explicit; the model overfits and class 0 is weak.",
+          "fact_check": [
+            {
+              "claim": "Experiment 1 validation accuracy is 0.75123 with generalization gap 0.0943.",
+              "evidence": "experiment 1: validation_accuracy 0.75123, generalization_gap 0.0943",
+              "verified": true
+            },
+            {
+              "claim": "Class 0 recall is 0.6484 and class 1 recall is 0.8293.",
+              "evidence": "experiment 1: recall_per_class 0 0.6484, 1 0.8293",
+              "verified": true
+            },
+            {
+              "claim": "Permutation importance top features are coupon 0.1265 and CoffeeHouse 0.0528.",
+              "evidence": "experiment 1: permutation_importance coupon score_drop 0.1265, CoffeeHouse score_drop 0.0528",
+              "verified": true
+            },
+            {
+              "claim": "Weakest slice is occupation Retired accuracy 0.6 gap -0.1512; coupon Restaurant(20-50) accuracy 0.6598 gap -0.0915.",
+              "evidence": "experiment 1: weakest_slices occupation Retired accuracy 0.6 gap_to_overall -0.1512; coupon Restaurant(20-50) accuracy 0.6598 gap_to_overall -0.0915",
+              "verified": false,
+              "problem": "number 0.1512 is not in the cited source"
+            },
+            {
+              "claim": "toCoupon_GEQ5min is constant and direction_opp is redundant with direction_same.",
+              "evidence": "data profile: toCoupon_GEQ5min unique_values 1 mean 1.0; direction_same mean 0.2128, direction_opp mean 0.7872",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "focus": [
+            "training",
+            "data",
+            "model"
+          ],
+          "analysis": "One tuned hist gradient boosting baseline exists: validation accuracy 0.75123, SE 0.0096. It moderately overfits (train sample 0.8455 vs validation 0.7512, gap 0.0943). Class 0 recall is much weaker than class 1 (0.6484 vs 0.8293). Coupon dominates permutation importance (0.1265), followed by CoffeeHouse, expiration, time, occupation, income. Weakest slices are Retired (0.6), Restaurant(20-50) (0.6598), and Business & Financial (0.6739). The evidence supports diversifying with another tree family, testing ordered feature encoding, and addressing class imbalance/regularization. A linear model is likely weaker but could be a diverse ensemble member later; no ensemble is justified yet.",
+          "bottleneck": "Moderate overfitting plus weak class-0 and weak-slice accuracy; coupon-context interactions dominate and ordered categorical structure may be underexploited.",
+          "fact_check": [
+            {
+              "claim": "Experiment 1 validation accuracy is 0.75123 with train accuracy on sample 0.8455 and generalization gap 0.0943.",
+              "evidence": "experiment 1: validation_metrics accuracy 0.75123; diagnostics fit train_accuracy_on_sample 0.8455, generalization_gap 0.0943",
+              "verified": true
+            },
+            {
+              "claim": "Class 0 recall is 0.6484 and class 1 recall is 0.8293.",
+              "evidence": "experiment 1: recall_per_class 0 0.6484, 1 0.8293",
+              "verified": true
+            },
+            {
+              "claim": "Coupon is the most important feature with permutation score drop 0.1265.",
+              "evidence": "experiment 1: permutation_importance coupon score_drop 0.1265",
+              "verified": true
+            },
+            {
+              "claim": "The weakest slice is occupation Retired with accuracy 0.6 and gap -0.1512.",
+              "evidence": "experiment 1: weakest_slices occupation Retired rows 65 accuracy 0.6 gap_to_overall -0.1512",
+              "verified": false,
+              "problem": "number 0.1512 is not in the cited source"
+            },
+            {
+              "claim": "Validation standard error is 0.0096, so differences below about 0.01 are noise.",
+              "evidence": "noise: validation_standard_error 0.0096",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Experiment 1 (hist gradient boosting, validation accuracy 0.75123) overfits (gap 0.0943) and has weak class-0 recall (0.6484). Permutation importance shows coupon (0.1265) and CoffeeHouse (0.0528) dominate, and weakest slices are Retired and Restaurant(20-50). The runner's feature checks show strong new features: coupon_venue_freq MI 0.064, coupon_time MI 0.059, coupon_expiration MI 0.052, coupon_venue_never MI 0.048, and total_visit_freq MI 0.015. Combining these interactions with ordinal encodings targets the representation bottleneck directly. I use the tuned hist gradient boosting parameters from experiment 1 as fixed values and run a CV search to retune for the new feature space, which is affordable and more informative than a single hand-picked setting."
+    },
+    {
+      "before_experiment": 3,
+      "reviews": [
+        {
+          "focus": [
+            "model",
+            "data"
+          ],
+          "analysis": "Experiment 2 improved to 0.76305 from 0.75123, about 1.3 standard errors (SE 0.0094), so the feature gain is modest but plausible. The model still overfits (gap 0.1259) and class 0 recall is unchanged at 0.6484 while class 1 recall rose to 0.8501, so the engineered features mainly helped the majority class. Remaining weak slices are high income, age 36/41, and low visit frequency. Averaging experiments 1 and 2 gives 0.7621, below the best single model, so an ensemble is not yet justified. Next steps should diversify the model family and refine features toward the weak slices.",
+          "bottleneck": "Overfitting plus weak class-0 recall; engineered features improved class 1 but not class 0, and weak slices remain in high income, age 36/41, and low visit frequency.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 validation accuracy is 0.76305 and experiment 1 is 0.75123.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76305; experiment 1: validation_metrics accuracy 0.75123",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 generalization gap is 0.1259, class 0 recall is 0.6484, and class 1 recall is 0.8501.",
+              "evidence": "experiment 2: fit generalization_gap 0.1259; recall_per_class 0 0.6484, 1 0.8501",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 weakest slices include income $87500-$99999 accuracy 0.6935 gap -0.0695 and age 36 accuracy 0.7065 gap -0.0565.",
+              "evidence": "experiment 2: weakest_slices income $87500-$99999 accuracy 0.6935 gap_to_overall -0.0695; age 36 accuracy 0.7065 gap_to_overall -0.0565",
+              "verified": false,
+              "problem": "number 0.0695 is not in the cited source"
+            },
+            {
+              "claim": "Averaging experiments 1 and 2 gives validation accuracy 0.7621, below experiment 2's 0.76305.",
+              "evidence": "experiment 2: versus_best validation_accuracy_of_average 0.7621; validation_metrics accuracy 0.76305",
+              "verified": true
+            },
+            {
+              "claim": "Validation standard error is 0.0094.",
+              "evidence": "noise: validation_standard_error 0.0094",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "focus": [
+            "model"
+          ],
+          "analysis": "Only hist_gradient_boosting has been run; best is experiment 2 at validation accuracy 0.76305. The gain over experiment 1 (0.75123) is 0.01182, about 1.3 validation SE (0.0094), so real but modest. Averaging experiments 1 and 2 gives 0.7621, below experiment 2 by 0.00095, so an ensemble is not yet justified. Experiment 2 still overfits (generalization gap 0.1259) and class 0 recall is 0.6484. The main missing evidence is model-family diversity: no bagged tree, neural net, or linear model has been tried. I propose three model searches; extra trees is omitted as redundant with random forest.",
+          "bottleneck": "Model-family diversity: only boosted trees have been tried, so there is no evidence whether another inductive bias improves weak class 0 or reduces overfitting.",
+          "fact_check": [
+            {
+              "claim": "Only hist_gradient_boosting has been run; best is experiment 2 with validation accuracy 0.76305.",
+              "evidence": "observations: best_per_algorithm hist_gradient_boosting score 0.76305 experiment_id 2",
+              "verified": false,
+              "problem": "number 0.76305 is not in the cited source"
+            },
+            {
+              "claim": "The spread between the top two experiments is 0.01182, about 1.3 validation standard errors of 0.0094.",
+              "evidence": "observations: spread_of_top_scores 0.01182; noise: validation_standard_error 0.0094",
+              "verified": false,
+              "problem": "number 0.01182 is not in the cited source"
+            },
+            {
+              "claim": "Averaging experiments 1 and 2 gives validation accuracy 0.7621, below experiment 2 by 0.00095.",
+              "evidence": "experiment 2: versus_best validation_accuracy_of_average 0.7621; validation_metrics accuracy 0.76305",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 has generalization gap 0.1259 and class 0 recall 0.6484.",
+              "evidence": "experiment 2: diagnostics fit generalization_gap 0.1259; recall_per_class 0 0.6484",
+              "verified": true
+            },
+            {
+              "claim": "Five experiments and 218.3 minutes remain.",
+              "evidence": "remaining: experiments 5, minutes 218.3",
+              "verified": false,
+              "problem": "cites experiment 5, which does not exist"
+            }
+          ]
+        }
+      ],
+      "decision": "Only boosted trees have been tried; best is experiment 2 at validation accuracy 0.76305. The gain over experiment 1 is 0.01182, about 1.3 validation SE (0.0094), so real but modest. Averaging experiments 1 and 2 gives 0.7621, below the best single model, so an ensemble is not yet justified. The data-refinement candidate adds weak-slice indicators whose runner-checked mutual information is negligible (high_income 0.00018, age_36_41 8e-05, carryaway_less1 0.0008) and interactions that largely duplicate existing coupon_time/coupon_expiration, so it is riskier and less informative than model diversity. I choose a random forest search using experiment 2's engineered features, because raw features would discard the 0.0118 validation gain from those features; a strong bagged-tree model also provides a diverse future ensemble member if it lands within noise of the best."
+    },
+    {
+      "before_experiment": 4,
+      "reviews": [
+        {
+          "focus": [
+            "training",
+            "model"
+          ],
+          "analysis": "Best is experiment 2 (hist GB, 0.76305). Experiment 3 (RF, 0.75862) is 0.00443 lower, within the 0.0094 validation SE, so it is not an improvement. Both tree models overfit: gaps 0.1259 (exp2) and 0.2324 (exp3), and class 0 recall is stuck near 0.648. The engineered features mainly improved class 1 (0.8501) while class 0 stayed 0.6484. Averaging exp2+exp3 gives 0.764, only 0.00095 above the best, so an ensemble is not justified. The main bottleneck is overfitting and weak class 0/slices. I propose a training search that adds class_weight and stronger regularization to hist GB, and a model search for an MLP as a diverse family. Expected gains are modest; the training candidate is the more promising.",
+          "bottleneck": "Overfitting and weak class 0 recall; engineered features improved class 1 only.",
+          "fact_check": [
+            {
+              "claim": "Experiment 2 validation accuracy is 0.76305 and experiment 3 is 0.75862.",
+              "evidence": "experiment 2: validation_metrics accuracy 0.76305; experiment 3: validation_metrics accuracy 0.75862",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 2 generalization gap is 0.1259 and class 0 recall is 0.6484.",
+              "evidence": "experiment 2: diagnostics fit generalization_gap 0.1259; recall_per_class 0 0.6484",
+              "verified": true
+            },
+            {
+              "claim": "Experiment 3 generalization gap is 0.2324 and class 0 recall is 0.6495.",
+              "evidence": "experiment 3: diagnostics fit generalization_gap 0.2324; recall_per_class 0 0.6495",
+              "verified": true
+            },
+            {
+              "claim": "Averaging experiments 2 and 3 gives validation accuracy 0.764, only 0.00095 above experiment 2's 0.76305.",
+              "evidence": "experiment 3: versus_best validation_accuracy_of_average 0.764; experiment 2: validation_metrics accuracy 0.76305",
+              "verified": true
+            },
+            {
+              "claim": "Validation standard error is 0.0094.",
+              "evidence": "noise: validation_standard_error 0.0094",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "decision": "Best is experiment 2 (hist GB, validation accuracy 0.76305); experiment 3 RF is 0.75862, within the 0.0094 validation SE, and the exp2+exp3 average is only 0.764 (+0.00095), so an ensemble is not justified yet. Experiment 2 still overfits (generalization gap 0.1259) and class 0 recall is 0.6484. The reviewed training search on hist GB with stronger regularization and a class_weight choice directly targets that overfitting/class-0 weakness, using the checked simplified feature set that drops no-effect columns from experiment 2. The MLP candidate is less promising and riskier on this small tabular data."
+    }
+  ]
+}

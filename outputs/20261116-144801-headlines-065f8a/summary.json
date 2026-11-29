@@ -1,0 +1,1827 @@
+{
+  "run_id": "20261116-144801-headlines-065f8a",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 221.3,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "tfidf_pair_difference",
+      "parameters": {
+        "analyzer": "word",
+        "max_ngram": 2,
+        "min_df": 2,
+        "C": 0.5
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "analyzer": {
+            "choices": [
+              "word",
+              "char_wb",
+              "word+char"
+            ]
+          },
+          "max_ngram": {
+            "low": 1,
+            "high": 3,
+            "log": false
+          },
+          "C": {
+            "low": 0.01,
+            "high": 100.0,
+            "log": true
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 12
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6968085106382979,
+        "f1_macro": 0.696519661651708,
+        "balanced_accuracy": 0.6964679611738436
+      },
+      "runtime_seconds": 151.8,
+      "notes": "searched 12 trials (8 pruned) in 146.1 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'C': 0.5470114710542611}",
+      "error": null,
+      "reason": "No experiments yet. The task has exactly two text headline columns, so the label likely depends on the relation between headline_A and headline_B. tfidf_pair_difference directly models this with shared TF-IDF difference vectors and antisymmetric training, making it the highest-value first test: it is fast, exploits the two-text structure, and its search over analyzer, n-gram range, and C should reveal whether lexical comparison signal exists. A plain concatenated logistic regression would miss this paired/comparative structure, and a transformer is slower and seed-sensitive before we have any baseline diagnostics.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 12,
+          "trials_pruned": 8,
+          "trials_failed": 0,
+          "search_seconds": 146.1,
+          "cv_accuracy_of_fixed_parameters": 0.67353,
+          "best_cv_accuracy": 0.70208,
+          "best_cv_fold_scores": [
+            0.70654,
+            0.70076,
+            0.69895
+          ],
+          "best_parameters": {
+            "analyzer": "word+char",
+            "max_ngram": 3,
+            "C": 0.5470114710542611
+          },
+          "top_trials": [
+            {
+              "cv": 0.70208,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "C": 0.5470114710542611
+              }
+            },
+            {
+              "cv": 0.69992,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "C": 0.2722508715278302
+              }
+            },
+            {
+              "cv": 0.69606,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "C": 5.004835890114277
+              }
+            },
+            {
+              "cv": 0.68931,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 2,
+                "C": 0.14618962793704965
+              }
+            },
+            {
+              "cv": 0.68582,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 1,
+                "C": 0.975017973443992
+              }
+            }
+          ],
+          "parameter_importance": {
+            "C": 0.556,
+            "max_ngram": 0.438,
+            "analyzer": 0.006
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.9535,
+          "validation_accuracy": 0.6968,
+          "generalization_gap": 0.2567
+        },
+        "recall_per_class": {
+          "0": 0.6819,
+          "1": 0.711
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              313,
+              146
+            ],
+            [
+              139,
+              342
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7153,
+          "mean_when_wrong": 0.6435
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "A Man Sings The Slow-Jam Of The Century About How Sex Should Really Go",
+            "headline_B": "A Man Serenades A Girl With The Most Respectful R&B Jam I've Ever Heard",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.948
+          },
+          {
+            "headline_A": "When You Approach A Depressed Person, You May Think You're Helping, But You Could Be Hurting Them",
+            "headline_B": "Let These Drawings With A Dog Show You What Should You Do When You Approach Someone With Depression",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.923
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.921
+          },
+          {
+            "headline_A": "He Thought He Would Be Eaten Alive. Instead, He Got A Winning Photograph That Made Me Care.",
+            "headline_B": "He Saw Something No One Had Seen (I Hope). It Changed Him And It Made Me Think.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.908
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.902
+          },
+          {
+            "headline_A": "Most Pass Through Small Lil' Towns Like These. Here’s Why Some People Stay.",
+            "headline_B": "Where The Heck Is Central Appalachia And Why Should We Care About What’s Going On There?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.896
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7489361702127659,
+        "f1_macro": 0.7486072770623404,
+        "balanced_accuracy": 0.748499630852572
+      },
+      "runtime_seconds": 99.6,
+      "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]",
+      "error": null,
+      "reason": "The only model is a lexical TF-IDF pair-difference with validation accuracy 0.697 and a large train-validation gap (train sample 0.954), and its confident mistakes are semantically similar headline pairs, indicating lexical overlap is insufficient. A transformer sentence-pair model should capture the semantic relation between headline_A and headline_B and is the highest expected gain. Use distilroberta-base first: it fits the GPU, is faster than roberta-base, and pair-swap augmentation exploits the two-text structure.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.77,
+          "validation_accuracy": 0.7489,
+          "generalization_gap": 0.0211
+        },
+        "recall_per_class": {
+          "0": 0.7298,
+          "1": 0.7672
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              335,
+              124
+            ],
+            [
+              112,
+              369
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.792,
+          "mean_when_wrong": 0.6976
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.964
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.958
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.955
+          },
+          {
+            "headline_A": "A Great Example Of How To Call Out Sexism In Front Of A Live Studio Audience",
+            "headline_B": "A Little Boy Asks A Big Boy A Question About A Superhero. A Woman Questions The Answer.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.945
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.939
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.939
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.2351,
+          "validation_accuracy_of_average": 0.7255
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 2e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7627659574468085,
+        "f1_macro": 0.7624732156313065,
+        "balanced_accuracy": 0.762361909420733
+      },
+      "runtime_seconds": 695.6,
+      "notes": "best epoch 5; validation score per epoch [0.55106, 0.65851, 0.74894, 0.74255, 0.76277]",
+      "error": null,
+      "reason": "Exp2 (distilroberta-base) is underfit: validation improved every epoch (0.641 -> 0.734 -> 0.749) and the train-validation gap is only 0.021, while train accuracy is just 0.77. The lexical pair-difference model is much weaker and averaging it with Exp2 lowers validation to 0.7255, so the next gain should come from a stronger transformer. RoBERTa-base has higher capacity than distilroberta and is the best candidate to capture the semantic relation between headline pairs that the current model still misclassifies. Longer training of distilroberta is lower risk but likely a smaller gain; a seed repeat alone would not improve the single model. Use 5 epochs because the model is underfitting, and batch_size 16 to fit the 7.9GB GPU safely.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.8955,
+          "validation_accuracy": 0.7628,
+          "generalization_gap": 0.1327
+        },
+        "recall_per_class": {
+          "0": 0.7451,
+          "1": 0.7796
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              342,
+              117
+            ],
+            [
+              106,
+              375
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8816,
+          "mean_when_wrong": 0.7964
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "A Great Example Of How To Call Out Sexism In Front Of A Live Studio Audience",
+            "headline_B": "A Little Boy Asks A Big Boy A Question About A Superhero. A Woman Questions The Answer.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.972
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.1691,
+          "validation_accuracy_of_average": 0.7649
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 2e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5095744680851064,
+        "f1_macro": 0.5057208133581077,
+        "balanced_accuracy": 0.5119214236861296
+      },
+      "runtime_seconds": 1831.0,
+      "notes": "best epoch 1; validation score per epoch [0.50957, 0.49681, 0.50851, 0.47979, 0.49574, 0.50319, 0.4734, 0.48936]",
+      "error": null,
+      "reason": "Exp3 roberta-base is best at 0.7628 and its validation per epoch was still rising at epoch 5 (0.749, 0.743, 0.763) with train accuracy 0.8955, so it is underfit rather than overfit. Increasing epochs to 8 with the same seed is the highest expected gain (+0.005 to +0.015) and low risk because the runner selects the best epoch. The soft-voting exp2+exp3 gain is only +0.002 and can be locked later; a seed-diversity run is valuable but does not improve the single model immediately.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.516,
+          "validation_accuracy": 0.5096,
+          "generalization_gap": 0.0064
+        },
+        "recall_per_class": {
+          "0": 0.6122,
+          "1": 0.4116
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              281,
+              178
+            ],
+            [
+              283,
+              198
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5,
+          "mean_when_wrong": 0.5
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Don’t Worry, The Girl Yelling Into Her Hat Is Totally Cool. She’s Just Doing Her Thing.",
+            "headline_B": "People Around Becca Didn’t Know What To Make Of Her, Which Is Pretty Much Everyone’s Fault But Hers",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "How Different Would The World Be With Men Doing This One Thing That Women Usually Do?",
+            "headline_B": "Sometimes A Joke About A Serious Topic Is So On Point You Have To Applaud It",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "Can We Just Stop With 'Manic Pixie Dream Girls' In Movies",
+            "headline_B": "Can We Just Stop With 'Manic Pixie Dream Girls' In Movies? I'm Bored Of The Lazy Writing Of Women.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "I Love It When Smart People Come Up With Solutions That Seem Obvious",
+            "headline_B": "I Love It When Smart People Come Up With Solutions That Seem Obvious Once They've Thought Of Them",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "For 3 Glorious Minutes, Obamacare Is Legit Freakin' Hilarious",
+            "headline_B": "Sing It With Me One More Time! With Insurance, We Spreeeaad The Risk Arroooound (Hand Claps).",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "Daily Show Contributor’s Epic Takedown Of The Blank White Page",
+            "headline_B": "What A Wonderful World It'd Be If More People Would Just Commit Narcissistic And Antisocial Behavior",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 3,
+          "prediction_disagreement": 0.4936,
+          "validation_accuracy_of_average": 0.7628
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 2e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 123,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5180851063829788,
+        "f1_macro": 0.5169781357229958,
+        "balanced_accuracy": 0.5194900783136077
+      },
+      "runtime_seconds": 350.9,
+      "notes": "best epoch 3; validation score per epoch [0.49043, 0.50851, 0.51809, 0.50319, 0.5]",
+      "error": null,
+      "reason": "Exp3 (roberta-base, 5 epochs, lr 2e-5, batch 16, seed 42) is the best single model at 0.7628, and Exp2+Exp3 averaging already gives 0.7649, showing ensemble diversity helps. Exp4 with the same seed but 8 epochs collapsed anomalously, so longer training is risky. The highest-value next step is a second roberta-base run with the same strong configuration but a different seed: it tests seed stability, gives a strong diverse ensemble member, and costs only about 12 minutes. The lower-lr 6-epoch candidate may underfit and lacks seed diversity; distilroberta has a lower ceiling.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.519,
+          "validation_accuracy": 0.5181,
+          "generalization_gap": 0.0009
+        },
+        "recall_per_class": {
+          "0": 0.5795,
+          "1": 0.4595
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              266,
+              193
+            ],
+            [
+              260,
+              221
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5,
+          "mean_when_wrong": 0.5
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Our Dept. of State Asked Maya Angelou To Say Some Things About Him.  What She Said Is Unforgettable.",
+            "headline_B": "Watch Maya Angelou Immortalize The Great Nelson Mandela In Less Than Five Minutes",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "If you think $15 is too much, this parody of McD's advertising might make you finally understand.",
+            "headline_B": "If you think minimum wage jobs are only for kids, here's the reality for you. And a clever spoof.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "This Beautiful Woman’s Day Is About To Get Crapped On… HARD.",
+            "headline_B": "This Beautiful Woman Is Going To Wish It Was Raining Cats And Dogs.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "What 1 Billion Women Really Want For Valentine's Day This Year",
+            "headline_B": "Why Are 193 Countries Joining A 'Feminist Tsunami' On Valentine's Day?",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "That Time A Canadian Doctor Understood The U.S. Health Care System Better Than An American Senator",
+            "headline_B": "A Senator Tries To Ignore Facts To Make A Political Point, So A Doctor Gives Him A Shot If Reality",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.5
+          },
+          {
+            "headline_A": "He Spent His Days Collecting Bones. After 1 Or 2 Beers, It Hit Him.",
+            "headline_B": "Step 1: Drink 1 Or 2 Beers. Step 2: Come Up With A Brilliant Idea. Step 3: Try Not To Make It Gross.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.5
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 3,
+          "prediction_disagreement": 0.4872,
+          "validation_accuracy_of_average": 0.7628
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7382978723404255,
+        "f1_macro": 0.7380310411238247,
+        "balanced_accuracy": 0.7379551497198555
+      },
+      "runtime_seconds": 132.3,
+      "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]",
+      "error": null,
+      "reason": "Exp2 (distilroberta-base, 3 epochs) was stable and underfit: validation improved every epoch (0.641->0.734->0.749) with a small train-val gap (0.77 vs 0.749). Exp3 roberta-base is the best single model at 0.7628, but roberta-base has collapsed in two later runs (Exp4 and Exp5), so further roberta training is risky. Soft voting Exp2+Exp3 already gives 0.7649 and can be locked later; a stronger distilroberta member should improve the ensemble. Longer distilroberta training is low-risk, cheap, and likely to improve over Exp2.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.86,
+          "validation_accuracy": 0.7383,
+          "generalization_gap": 0.1217
+        },
+        "recall_per_class": {
+          "0": 0.7233,
+          "1": 0.7526
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              332,
+              127
+            ],
+            [
+              119,
+              362
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8504,
+          "mean_when_wrong": 0.7698
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.981
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.981
+          },
+          {
+            "headline_A": "Do you love stories about challenge, hope, and change? The stories have it all.",
+            "headline_B": "‘Women hold up half the sky’ are beautiful words, and they’ve inspired a beautiful movement.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.98
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.979
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.979
+          },
+          {
+            "headline_A": "This Map Shows That Gay Marriage Is A Commitment Some States Find Hard To Make — At First",
+            "headline_B": "10 Years Of Progress (With Some Backsliding) In One Gif",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.979
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 3,
+          "prediction_disagreement": 0.1628,
+          "validation_accuracy_of_average": 0.7606
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7638297872340426,
+        "f1_macro": 0.7636757324829224,
+        "balanced_accuracy": 0.7636505283564108
+      },
+      "runtime_seconds": 540.3,
+      "notes": "best epoch 2; validation score per epoch [0.68298, 0.76383, 0.75426, 0.76064, 0.7617, 0.75532, 0.75, 0.75851]",
+      "error": null,
+      "reason": "Exp3 roberta-base is the best single model at 0.7628 and was still improving at epoch 5, but the 8-epoch run at lr 2e-5 collapsed and the seed-123 run also collapsed. Halving the learning rate to 1e-5 while extending to 8 epochs is the most promising way to stabilize continued RoBERTa training and beat 0.7628. Soft voting exp2+exp3 only adds about +0.002 and can be locked later if this fails.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.838,
+          "validation_accuracy": 0.7638,
+          "generalization_gap": 0.0742
+        },
+        "recall_per_class": {
+          "0": 0.756,
+          "1": 0.7713
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              347,
+              112
+            ],
+            [
+              110,
+              371
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8245,
+          "mean_when_wrong": 0.7114
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.954
+          },
+          {
+            "headline_A": "If I Didn't Know Any Better, I'd Say Obama Is Tired Of The Boy Scouts Banning Gays",
+            "headline_B": "Obama's Crystal Clear Stance On Gays In Boy Scouts",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.953
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.95
+          },
+          {
+            "headline_A": "These Guys Prove That I Don’t Have A Clue What Goes On In Teenage Boys’ Minds",
+            "headline_B": "These Teens Transform Crippling Insecurities Into A Hilarious Performance ",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.949
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.947
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.945
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 3,
+          "prediction_disagreement": 0.133,
+          "validation_accuracy_of_average": 0.766
+        }
+      }
+    },
+    {
+      "id": 8,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 7,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7776595744680851,
+        "f1_macro": 0.7775686988459523,
+        "balanced_accuracy": 0.7776124540830422
+      },
+      "runtime_seconds": 538.3,
+      "notes": "best epoch 3; validation score per epoch [0.74681, 0.76809, 0.77766, 0.75638, 0.77021, 0.76809, 0.75213, 0.75745]",
+      "error": null,
+      "reason": "Exp7 (roberta-base, lr 1e-5, 8 epochs, seed 42) is best at 0.76383 and stable, while Exp3+Exp7 soft vote is 0.766. A new seed with the same stable lower-lr config is the highest-value next step: it should add a diverse transformer member to push the ensemble above 0.766, and costs only ~9 minutes. Soft voting [3,7] can be locked later; seed 7 is preferred over seed 123 because seed 123 previously collapsed at lr 2e-5, so a fresh seed is lower risk.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9315,
+          "validation_accuracy": 0.7777,
+          "generalization_gap": 0.1538
+        },
+        "recall_per_class": {
+          "0": 0.7756,
+          "1": 0.7796
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              356,
+              103
+            ],
+            [
+              106,
+              375
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8983,
+          "mean_when_wrong": 0.8015
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "These Guys Prove That I Don’t Have A Clue What Goes On In Teenage Boys’ Minds",
+            "headline_B": "These Teens Transform Crippling Insecurities Into A Hilarious Performance ",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "This Guy Proved How Unfair It Is To Be A Woman Who Delivers The News On Television",
+            "headline_B": "An Australian TV Host Wore The Same Suit Every Day For A Year And No One Noticed",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "Watch 2 Fox News Ladies And Stephen Colbert Slam Bill O'Reilly For Amazingly Sexist Comments",
+            "headline_B": "2 Women On Fox News Call Out Bill O’Reilly's Sexism. Colbert Strikes Comedy Gold.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.987
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.987
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 7,
+          "prediction_disagreement": 0.1287,
+          "validation_accuracy_of_average": 0.7755
+        }
+      }
+    },
+    {
+      "id": 9,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 5e-06,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 7,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7627659574468085,
+        "f1_macro": 0.7626474960907379,
+        "balanced_accuracy": 0.762660850896145
+      },
+      "runtime_seconds": 534.3,
+      "notes": "best epoch 2; validation score per epoch [0.72447, 0.76277, 0.76064, 0.76277, 0.7617, 0.75638, 0.75851, 0.75638]",
+      "error": null,
+      "reason": "Best model exp8 (roberta-base, lr 1e-5, seed 7) reaches 0.7777 but overfits: train accuracy 0.9315 vs validation 0.7777 and best epoch is 3. Halving the learning rate to 5e-6 is the most direct way to reduce overfitting and may improve the best validation epoch. The max_length=256 candidate is less promising because 128 is token length, not characters, and headlines are short; soft-voting exp3+exp8 likely dilutes exp8 since exp7+exp8 already averaged only 0.7755.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.803,
+          "validation_accuracy": 0.7628,
+          "generalization_gap": 0.0402
+        },
+        "recall_per_class": {
+          "0": 0.7582,
+          "1": 0.7672
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              348,
+              111
+            ],
+            [
+              112,
+              369
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7863,
+          "mean_when_wrong": 0.6718
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.944
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.935
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.934
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.934
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.93
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.913
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 8,
+          "prediction_disagreement": 0.1064,
+          "validation_accuracy_of_average": 0.7809
+        }
+      }
+    },
+    {
+      "id": 10,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          8,
+          9
+        ]
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7808510638297872,
+        "f1_macro": 0.7806832751176771,
+        "balanced_accuracy": 0.7806313100430748
+      },
+      "runtime_seconds": 44.0,
+      "notes": "average of experiments [8, 9]",
+      "error": null,
+      "reason": "Exp9 diagnostics show that averaging exp8 and exp9 gives validation accuracy 0.7809, which beats the best single model exp8 at 0.77766. This is a no-training, low-risk way to lock in the best known score, and versus_best explicitly indicates the average beats the best single model.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9125,
+          "validation_accuracy": 0.7809,
+          "generalization_gap": 0.1316
+        },
+        "recall_per_class": {
+          "0": 0.7712,
+          "1": 0.79
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              354,
+              105
+            ],
+            [
+              101,
+              380
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8328,
+          "mean_when_wrong": 0.727
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.966
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.961
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.96
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.96
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.958
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.95
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 8,
+          "prediction_disagreement": 0.0351,
+          "validation_accuracy_of_average": 0.7766
+        }
+      }
+    },
+    {
+      "id": 11,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 2024,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.776595744680851,
+        "f1_macro": 0.7763030855215742,
+        "balanced_accuracy": 0.7761743644096586
+      },
+      "runtime_seconds": 533.7,
+      "notes": "best epoch 8; validation score per epoch [0.55106, 0.50106, 0.74043, 0.75851, 0.7734, 0.7734, 0.77128, 0.7766]",
+      "error": null,
+      "reason": "Best is soft vote exp8+exp9 at 0.78085. Single RoBERTa models vary with seed/lr, and the bottleneck is ensemble diversity. A fresh seed at the proven stable lr=1e-5 (roberta-base, 8 epochs, batch 16) is the highest-value next step: it should produce a new member around 0.76-0.78, and if its errors are not perfectly correlated with exp8/exp9, a 3-model soft vote can beat 0.78085. The cheap [8,9,3] ensemble risks dilution with an existing weaker model and can be tested later; intermediate lr 7.5e-6 is less proven. Runtime ~9 minutes, within budget.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.973,
+          "validation_accuracy": 0.7766,
+          "generalization_gap": 0.1964
+        },
+        "recall_per_class": {
+          "0": 0.7582,
+          "1": 0.7942
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              348,
+              111
+            ],
+            [
+              99,
+              382
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.9469,
+          "mean_when_wrong": 0.8825
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.998
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.998
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.998
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.998
+          },
+          {
+            "headline_A": "4 Years Ago, A TV Show Got Very, Very Daring. It Took A Ton Of Guts To Air This Scene.",
+            "headline_B": "A *Hugely* Controversial Subject Gets Broken Down By 2 Well-Known Characters In 8 Panels",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.997
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.997
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 10,
+          "prediction_disagreement": 0.1213,
+          "validation_accuracy_of_average": 0.783
+        }
+      }
+    },
+    {
+      "id": 12,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          8,
+          9,
+          11
+        ]
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7872340425531915,
+        "f1_macro": 0.7869553195443564,
+        "balanced_accuracy": 0.7868184927008457
+      },
+      "runtime_seconds": 65.0,
+      "notes": "average of experiments [8, 9, 11]",
+      "error": null,
+      "reason": "Exp11's diagnostics show that averaging it with the current best (exp10) reaches 0.783, but exp10 is itself an ensemble and cannot be used as a member. The closest valid no-training ensemble is to average exp10's base models, experiments 8 and 9, together with exp11. This should capture most of the known gain at near-zero cost and is the safest immediate improvement.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9575,
+          "validation_accuracy": 0.7872,
+          "generalization_gap": 0.1703
+        },
+        "recall_per_class": {
+          "0": 0.7691,
+          "1": 0.8046
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              353,
+              106
+            ],
+            [
+              94,
+              387
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8568,
+          "mean_when_wrong": 0.7519
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.976
+          },
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.973
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.972
+          },
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.972
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.971
+          },
+          {
+            "headline_A": "Just Like A Superhero, His Extraordinary Birth Left Him With Special Powers",
+            "headline_B": "It’s No Wonder I Love This Story About What A Dog With A Cleft Lip Has Been Doing For Kids",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.966
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 10,
+          "prediction_disagreement": 0.0596,
+          "validation_accuracy_of_average": 0.7766
+        }
+      }
+    },
+    {
+      "id": 13,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 1234,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7627659574468085,
+        "f1_macro": 0.7623978300467791,
+        "balanced_accuracy": 0.7622622622622622
+      },
+      "runtime_seconds": 531.4,
+      "notes": "best epoch 3; validation score per epoch [0.75319, 0.75638, 0.76277, 0.75957, 0.76064, 0.75213, 0.75957, 0.75532]",
+      "error": null,
+      "reason": "Current best is the soft-voting ensemble of RoBERTa seeds 8/9/11 at 0.7872. Single-model best is 0.7777 with roberta-base, lr=1e-5, batch 16, max_length 128. lr=1e-5 has been stable across seeds 7/42/2024, while lr=2e-5 collapses and lr=5e-6 is lower. Adding a new diverse seed at this proven stable configuration is the highest-value next step for a later ensemble; runtime ~9 minutes fits within the remaining 77 minutes.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.954,
+          "validation_accuracy": 0.7628,
+          "generalization_gap": 0.1912
+        },
+        "recall_per_class": {
+          "0": 0.7407,
+          "1": 0.7838
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              340,
+              119
+            ],
+            [
+              104,
+              377
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.9185,
+          "mean_when_wrong": 0.8219
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.992
+          },
+          {
+            "headline_A": "These Guys Prove That I Don’t Have A Clue What Goes On In Teenage Boys’ Minds",
+            "headline_B": "These Teens Transform Crippling Insecurities Into A Hilarious Performance ",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.991
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.991
+          },
+          {
+            "headline_A": "I Guess We Shouldn't Be Surprised That An Evil Oil Company Acted Evilly",
+            "headline_B": "B.P. Didn't Actually Clean Up The Oil They Spilled, They Just Covered It Up For A Few Years",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.991
+          },
+          {
+            "headline_A": "She Looks At A Group Of Strangers And Says, 'They Might As Well Be My Family.' That's Amazing.",
+            "headline_B": "She Watered And Cared For It Each And Every Day. Then It Hit Her: She Knew What She Had To Do Next.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.99
+          },
+          {
+            "headline_A": "If We Don't Teach This To Our Sons, Women Will Be Harmed. So Will Our Sons.",
+            "headline_B": "A Man And A Woman Speak At The Same Time, With Nearly The Same Words. The Differences Say It All.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.99
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 12,
+          "prediction_disagreement": 0.0947,
+          "validation_accuracy_of_average": 0.7745
+        }
+      }
+    },
+    {
+      "id": 14,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 777,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7691489361702127,
+        "f1_macro": 0.7691047744532397,
+        "balanced_accuracy": 0.7692466221877987
+      },
+      "runtime_seconds": 533.4,
+      "notes": "best epoch 6; validation score per epoch [0.74362, 0.76489, 0.75957, 0.75851, 0.75426, 0.76915, 0.76277, 0.76064]",
+      "error": null,
+      "reason": "Current best is soft-vote exp12 (experiments 8,9,11) at 0.78723. Single RoBERTa lr=1e-5 runs are the only strong, stable models: seed7 0.77766, seed2024 0.7766, seed42 0.76383, seed1234 0.76277. Adding seed1234 to the ensemble lowered the average to 0.7745, so a new member must be both accurate and diverse. A fresh seed at the proven stable configuration (roberta-base, lr=1e-5, batch 16, max_length 128, 8 epochs) is the highest-value next step: expected validation around 0.76-0.78, and if its errors are not too correlated with exp8/9/11, a later 4-model soft vote can improve on 0.78723. Runtime is about 9 minutes, leaving time for one final ensemble.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.984,
+          "validation_accuracy": 0.7691,
+          "generalization_gap": 0.2149
+        },
+        "recall_per_class": {
+          "0": 0.7734,
+          "1": 0.7651
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              355,
+              104
+            ],
+            [
+              113,
+              368
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.9667,
+          "mean_when_wrong": 0.9236
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Things Have Been Simmering In Mexico For A Long Time. Here's Why They're Boiling Over Now.",
+            "headline_B": "This Official Thought He Could Dismiss People By Saying, \"I'm Tired.\" Boy Was He Wrong.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.999
+          },
+          {
+            "headline_A": "It’s Time To End The Geek-On-Geek Hate. So Say We All.",
+            "headline_B": "D’ya Ever Think These Guys Are Just Doing It For The Attention?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.999
+          },
+          {
+            "headline_A": "Did You Realize That You Could Cut Your Entire Budget By 20% If You Just Changed How You Roll?",
+            "headline_B": "The Verdict Is Still Out On Whether Biking Is Sexy, But One Pump And It Just Feels So Damn Good",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.999
+          },
+          {
+            "headline_A": "These Guys Prove That I Don’t Have A Clue What Goes On In Teenage Boys’ Minds",
+            "headline_B": "These Teens Transform Crippling Insecurities Into A Hilarious Performance ",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.999
+          },
+          {
+            "headline_A": "She Looks At A Group Of Strangers And Says, 'They Might As Well Be My Family.' That's Amazing.",
+            "headline_B": "She Watered And Cared For It Each And Every Day. Then It Hit Her: She Knew What She Had To Do Next.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.999
+          },
+          {
+            "headline_A": "A Gorgeous Poem Honoring What We Are All Made Of But Losing A Drop At A Time",
+            "headline_B": "What The Entire World Can Agree We Need Is Being Destroyed Bit By Bit",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.999
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 12,
+          "prediction_disagreement": 0.1074,
+          "validation_accuracy_of_average": 0.7777
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "The current best is experiment 12, a soft-voting ensemble of RoBERTa experiments 8, 9, and 11, with validation accuracy 0.78723. All single models are at most 0.77766, and adding any existing model to the ensemble lowers the score: exp13 average is 0.7745 and exp14 average is 0.7777. With only one experiment left, no remaining experiment can plausibly beat 0.78723; a new single RoBERTa would need to exceed the best single model by about 0.01, which the seed history makes very unlikely. Stopping preserves the best validation score.",
+    "stop_condition": "no_plausible_improvement"
+  },
+  "selected": {
+    "experiment_id": 12,
+    "algorithm": "soft_voting_ensemble",
+    "parameters": {
+      "members": [
+        8,
+        9,
+        11
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.7872340425531915,
+      "f1_macro": 0.7869553195443564,
+      "balanced_accuracy": 0.7868184927008457
+    },
+    "searched_parameters": null
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-144801-headlines-065f8a\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.754950495049505,
+    "f1_macro": 0.7549129547585345,
+    "balanced_accuracy": 0.7549544628756665
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 50,
+    "input_tokens": 636490,
+    "output_tokens": 430002,
+    "cost_rmb": "17.086755738624",
+    "budget_rmb": "20",
+    "unresolved_calls": 2,
+    "calls_booked_at_upper_bound": 2,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "research_notes": [
+    {
+      "before_experiment": 1,
+      "reviews": [
+        {
+          "analysis": "No experiments yet. Balanced binary text task with two headline columns, so the label may depend on the relation between headline_A and headline_B rather than each text independently. Fast lexical baselines should be run first to get diagnostics and a strong reference. The tfidf_pair_difference model is specifically designed for two-text comparison and is a high-value early test. A transformer fine-tune is the likely accuracy ceiling but costs more and has seed variance. Main uncertainty is whether the signal is lexical/comparative or semantic.",
+          "bottleneck": "No evidence yet; likely bottleneck is whether the model captures the paired/comparative relation between the two headlines rather than treating them as independent texts."
+        },
+        {
+          "analysis": "No experiments yet. Balanced binary text task with two headline columns, so the label may depend on the relation between headline_A and headline_B rather than each text independently. Fast lexical baselines should be run first to get diagnostics and a strong reference. The tfidf_pair_difference model is specifically designed for two-text comparison and is a high-value early test. A transformer fine-tune is the likely accuracy ceiling but costs more and has seed variance. Main uncertainty is whether the signal is lexical/comparative or semantic.",
+          "bottleneck": "No evidence yet; likely bottleneck is whether the model captures the paired/comparative relation between the two headlines rather than treating them as independent texts."
+        }
+      ],
+      "decision": "No experiments yet. The task has exactly two text headline columns, so the label likely depends on the relation between headline_A and headline_B. tfidf_pair_difference directly models this with shared TF-IDF difference vectors and antisymmetric training, making it the highest-value first test: it is fast, exploits the two-text structure, and its search over analyzer, n-gram range, and C should reveal whether lexical comparison signal exists. A plain concatenated logistic regression would miss this paired/comparative structure, and a transformer is slower and seed-sensitive before we have any baseline diagnostics."
+    },
+    {
+      "before_experiment": 2,
+      "reviews": [
+        {
+          "analysis": "Only one lexical pair-difference model exists: validation accuracy 0.697, train-sample accuracy 0.954, gap 0.257. The model overfits and its confident mistakes are semantically similar headline pairs, so lexical overlap alone is insufficient. The task likely depends on semantic/paraphrase relation between the two headlines. A transformer sentence-pair model is the highest-value next step and should substantially raise accuracy. Seed variance is also likely, so a second transformer run or seed repeat is useful for later ensembling. A diverse linear SVM can add a cheap independent lexical signal for soft voting, but its ceiling is probably limited.",
+          "bottleneck": "Representation: TF-IDF pair-difference captures lexical comparison but misses semantic/paraphrase relations and overfits heavily."
+        },
+        {
+          "analysis": "Only one lexical pair-difference model exists: validation accuracy 0.697, train-sample accuracy 0.954, gap 0.257. The model overfits and its confident mistakes are semantically similar headline pairs, so lexical overlap alone is insufficient. The task likely depends on semantic/paraphrase relation between the two headlines. A transformer sentence-pair model is the highest-value next step and should substantially raise accuracy. Seed variance is also likely, so a second transformer run or seed repeat is useful for later ensembling. A diverse linear SVM can add a cheap independent lexical signal for soft voting, but its ceiling is probably limited.",
+          "bottleneck": "Representation: TF-IDF pair-difference captures lexical comparison but misses semantic/paraphrase relations and overfits heavily."
+        }
+      ],
+      "decision": "The only model is a lexical TF-IDF pair-difference with validation accuracy 0.697 and a large train-validation gap (train sample 0.954), and its confident mistakes are semantically similar headline pairs, indicating lexical overlap is insufficient. A transformer sentence-pair model should capture the semantic relation between headline_A and headline_B and is the highest expected gain. Use distilroberta-base first: it fits the GPU, is faster than roberta-base, and pair-swap augmentation exploits the two-text structure."
+    },
+    {
+      "before_experiment": 3,
+      "reviews": [
+        {
+          "analysis": "Exp1 (TF-IDF pair difference) is overfit: train sample 0.954 vs validation 0.697, and its confident mistakes are semantically similar pairs, so lexical overlap is insufficient. Exp2 (distilroberta-base) reaches 0.749 validation with a small gap (train 0.77) and validation improved every epoch, indicating underfitting rather than overfitting. Averaging exp2 with exp1 lowers validation to 0.7255, so the weak lexical model should not be ensembled now. The main opportunity is stronger transformer training: longer training, larger pretrained model, and seed variance for ensembling.",
+          "bottleneck": "Transformer underfitting/model capacity: train accuracy is only 0.77 and validation was still rising at epoch 3, while lexical models are too weak to help."
+        },
+        {
+          "analysis": "Exp1 (TF-IDF pair difference) is overfit: train sample 0.954 vs validation 0.697, and its confident mistakes are semantically similar pairs, so lexical overlap is insufficient. Exp2 (distilroberta-base) reaches 0.749 validation with a small gap (train 0.77) and validation improved every epoch, indicating underfitting rather than overfitting. Averaging exp2 with exp1 lowers validation to 0.7255, so the weak lexical model should not be ensembled now. The main opportunity is stronger transformer training: longer training, larger pretrained model, and seed variance for ensembling.",
+          "bottleneck": "Transformer underfitting/model capacity: train accuracy is only 0.77 and validation was still rising at epoch 3, while lexical models are too weak to help."
+        }
+      ],
+      "decision": "Exp2 (distilroberta-base) is underfit: validation improved every epoch (0.641 -> 0.734 -> 0.749) and the train-validation gap is only 0.021, while train accuracy is just 0.77. The lexical pair-difference model is much weaker and averaging it with Exp2 lowers validation to 0.7255, so the next gain should come from a stronger transformer. RoBERTa-base has higher capacity than distilroberta and is the best candidate to capture the semantic relation between headline pairs that the current model still misclassifies. Longer training of distilroberta is lower risk but likely a smaller gain; a seed repeat alone would not improve the single model. Use 5 epochs because the model is underfitting, and batch_size 16 to fit the 7.9GB GPU safely."
+    },
+    {
+      "before_experiment": 4,
+      "reviews": [
+        {
+          "analysis": "Exp1 lexical pair-difference overfits heavily (train 0.954 vs val 0.697) and is too weak. Exp2 distilroberta underfits (train 0.77 vs val 0.749, improving every epoch). Exp3 roberta-base is best at 0.7628, with train 0.8955 and validation still rising at epoch 5, so longer training may help. Exp2+Exp3 average is 0.7649 with disagreement 0.169, so ensembling diverse transformer runs adds a small but real gain. Lexical models are not competitive; the remaining bottleneck is transformer training length, seed variance, and the hard semantic relation between headline pairs.",
+          "bottleneck": "RoBERTa is still undertrained/underfit: validation improved through epoch 5, and seed/ensemble diversity adds gains; lexical models are too weak."
+        },
+        {
+          "analysis": "Exp1 lexical pair-difference overfits heavily (train 0.954 vs val 0.697) and is too weak. Exp2 distilroberta underfits (train 0.77 vs val 0.749, improving every epoch). Exp3 roberta-base is best at 0.7628, with train 0.8955 and validation still rising at epoch 5, so longer training may help. Exp2+Exp3 average is 0.7649 with disagreement 0.169, so ensembling diverse transformer runs adds a small but real gain. Lexical models are not competitive; the remaining bottleneck is transformer training length, seed variance, and the hard semantic relation between headline pairs.",
+          "bottleneck": "RoBERTa is still undertrained/underfit: validation improved through epoch 5, and seed/ensemble diversity adds gains; lexical models are too weak."
+        }
+      ],
+      "decision": "Exp3 roberta-base is best at 0.7628 and its validation per epoch was still rising at epoch 5 (0.749, 0.743, 0.763) with train accuracy 0.8955, so it is underfit rather than overfit. Increasing epochs to 8 with the same seed is the highest expected gain (+0.005 to +0.015) and low risk because the runner selects the best epoch. The soft-voting exp2+exp3 gain is only +0.002 and can be locked later; a seed-diversity run is valuable but does not improve the single model immediately."
+    },
+    {
+      "before_experiment": 5,
+      "reviews": [
+        {
+          "analysis": "Exp3 roberta-base 5 epochs is best at 0.7628, with validation still rising at epoch 5 and train accuracy 0.8955, so it is not overfit. Exp4 with 8 epochs and the same seed collapsed to 0.5096 with all confidences near 0.5 and train accuracy 0.516; this is inconsistent with Exp3's epoch-1 score and is likely a failed/unstable run rather than evidence that longer training hurts. Exp2+Exp3 average is 0.7649 with disagreement 0.169, so seed/model diversity adds a small but real ensemble gain. The lexical model is too weak to help. The main opportunity is robust transformer training and seed diversity for ensembling.",
+          "bottleneck": "Transformer training instability and seed variance; roberta-base was still improving at 5 epochs but an 8-epoch run collapsed anomalously."
+        },
+        {
+          "analysis": "Exp3 roberta-base 5 epochs is best at 0.7628, with validation still rising at epoch 5 and train accuracy 0.8955, so it is not overfit. Exp4 with 8 epochs and the same seed collapsed to 0.5096 with all confidences near 0.5 and train accuracy 0.516; this is inconsistent with Exp3's epoch-1 score and is likely a failed/unstable run rather than evidence that longer training hurts. Exp2+Exp3 average is 0.7649 with disagreement 0.169, so seed/model diversity adds a small but real ensemble gain. The lexical model is too weak to help. The main opportunity is robust transformer training and seed diversity for ensembling.",
+          "bottleneck": "Transformer training instability and seed variance; roberta-base was still improving at 5 epochs but an 8-epoch run collapsed anomalously."
+        }
+      ],
+      "decision": "Exp3 (roberta-base, 5 epochs, lr 2e-5, batch 16, seed 42) is the best single model at 0.7628, and Exp2+Exp3 averaging already gives 0.7649, showing ensemble diversity helps. Exp4 with the same seed but 8 epochs collapsed anomalously, so longer training is risky. The highest-value next step is a second roberta-base run with the same strong configuration but a different seed: it tests seed stability, gives a strong diverse ensemble member, and costs only about 12 minutes. The lower-lr 6-epoch candidate may underfit and lacks seed diversity; distilroberta has a lower ceiling."
+    },
+    {
+      "before_experiment": 6,
+      "reviews": [
+        {
+          "analysis": "Exp3 (roberta-base, 5 epochs, lr 2e-5, seed 42) is best at 0.7628 with train 0.8955 and validation still rising at epoch 5, suggesting underfitting. However roberta-base is unstable: exp4 (8 epochs, same seed) and exp5 (same config, seed 123) both collapsed to near 0.5. Exp2 (distilroberta-base) is stable but weaker at 0.7489. Averaging exp2+exp3 gives 0.7649 with disagreement 0.169, so ensemble diversity helps. Lexical exp1 is overfit and too weak. The main need is stable transformer training and a diverse ensemble member.",
+          "bottleneck": "Transformer training instability/seed variance combined with underfitting; roberta-base can improve but collapses unpredictably."
+        },
+        {
+          "analysis": "Exp3 (roberta-base, 5 epochs, lr 2e-5, seed 42) is best at 0.7628 with train 0.8955 and validation still rising at epoch 5, suggesting underfitting. However roberta-base is unstable: exp4 (8 epochs, same seed) and exp5 (same config, seed 123) both collapsed to near 0.5. Exp2 (distilroberta-base) is stable but weaker at 0.7489. Averaging exp2+exp3 gives 0.7649 with disagreement 0.169, so ensemble diversity helps. Lexical exp1 is overfit and too weak. The main need is stable transformer training and a diverse ensemble member.",
+          "bottleneck": "Transformer training instability/seed variance combined with underfitting; roberta-base can improve but collapses unpredictably."
+        }
+      ],
+      "decision": "Exp2 (distilroberta-base, 3 epochs) was stable and underfit: validation improved every epoch (0.641->0.734->0.749) with a small train-val gap (0.77 vs 0.749). Exp3 roberta-base is the best single model at 0.7628, but roberta-base has collapsed in two later runs (Exp4 and Exp5), so further roberta training is risky. Soft voting Exp2+Exp3 already gives 0.7649 and can be locked later; a stronger distilroberta member should improve the ensemble. Longer distilroberta training is low-risk, cheap, and likely to improve over Exp2."
+    },
+    {
+      "before_experiment": 7,
+      "reviews": [
+        {
+          "analysis": "Best is exp3 roberta-base 0.7628, train 0.8955 and validation still rising at epoch 5, so it is underfit. However RoBERTa is unstable: 8-epoch and seed-123 runs collapsed to near 0.51 with 0.5 confidence. DistilRoBERTa is stable but lower (0.738-0.749). Exp2+exp3 averaging gives 0.7649 with 0.169 disagreement, so ensemble diversity helps. Lexical model is too weak. The main limitation is RoBERTa training instability/seed variance preventing longer training.",
+          "bottleneck": "RoBERTa-base underfits but longer or seed-varied training collapses; need stable training and ensemble diversity."
+        },
+        {
+          "analysis": "Best is exp3 roberta-base 0.7628, train 0.8955 and validation still rising at epoch 5, so it is underfit. However RoBERTa is unstable: 8-epoch and seed-123 runs collapsed to near 0.51 with 0.5 confidence. DistilRoBERTa is stable but lower (0.738-0.749). Exp2+exp3 averaging gives 0.7649 with 0.169 disagreement, so ensemble diversity helps. Lexical model is too weak. The main limitation is RoBERTa training instability/seed variance preventing longer training.",
+          "bottleneck": "RoBERTa-base underfits but longer or seed-varied training collapses; need stable training and ensemble diversity."
+        }
+      ],
+      "decision": "Exp3 roberta-base is the best single model at 0.7628 and was still improving at epoch 5, but the 8-epoch run at lr 2e-5 collapsed and the seed-123 run also collapsed. Halving the learning rate to 1e-5 while extending to 8 epochs is the most promising way to stabilize continued RoBERTa training and beat 0.7628. Soft voting exp2+exp3 only adds about +0.002 and can be locked later if this fails."
+    },
+    {
+      "before_experiment": 8,
+      "reviews": [
+        {
+          "analysis": "Exp7 (roberta-base, lr 1e-5, 8 epochs, seed 42) is best at 0.76383, with train 0.838 and best epoch 2; Exp3 (lr 2e-5, 5 epochs) is 0.76277. Their soft vote is 0.766 with disagreement 0.133, so ensemble diversity helps. Exp4/5 collapsed to 0.51, showing RoBERTa instability at higher lr/other seed; lower lr stabilized. Lexical model is too weak (0.697). Main opportunity is locking the ensemble and adding stable diverse RoBERTa seeds.",
+          "bottleneck": "RoBERTa-base seed/training instability; single-model gains are small, but diverse stable models ensemble well."
+        },
+        {
+          "analysis": "Exp7 (roberta-base, lr 1e-5, 8 epochs, seed 42) is best at 0.76383, with train 0.838 and best epoch 2; Exp3 (lr 2e-5, 5 epochs) is 0.76277. Their soft vote is 0.766 with disagreement 0.133, so ensemble diversity helps. Exp4/5 collapsed to 0.51, showing RoBERTa instability at higher lr/other seed; lower lr stabilized. Lexical model is too weak (0.697). Main opportunity is locking the ensemble and adding stable diverse RoBERTa seeds.",
+          "bottleneck": "RoBERTa-base seed/training instability; single-model gains are small, but diverse stable models ensemble well."
+        }
+      ],
+      "decision": "Exp7 (roberta-base, lr 1e-5, 8 epochs, seed 42) is best at 0.76383 and stable, while Exp3+Exp7 soft vote is 0.766. A new seed with the same stable lower-lr config is the highest-value next step: it should add a diverse transformer member to push the ensemble above 0.766, and costs only ~9 minutes. Soft voting [3,7] can be locked later; seed 7 is preferred over seed 123 because seed 123 previously collapsed at lr 2e-5, so a fresh seed is lower risk."
+    },
+    {
+      "before_experiment": 9,
+      "reviews": [
+        {
+          "analysis": "Best is exp8: roberta-base, lr 1e-5, seed 7, val 0.7777. It is stable but overfits (train 0.9315 vs val 0.7777, gap 0.154) and best epoch is 3, so further regularisation may help. Exp7 same config seed 42 is 0.7638; their average is 0.7755, so adding exp7 to exp8 dilutes. Exp3 (lr 2e-5, seed 42) is 0.7628 and more diverse; soft voting exp3+exp8 is cheap and may beat 0.7777. Headlines max length 195 but max_length=128 truncates some inputs, a likely representation loss. Lower lr 5e-6 may reduce overfitting and improve stability.",
+          "bottleneck": "RoBERTa-base overfitting and possible truncation loss; single-model gains are small and seed/lr sensitive."
+        },
+        {
+          "analysis": "Best is exp8: roberta-base, lr 1e-5, seed 7, val 0.7777. It is stable but overfits (train 0.9315 vs val 0.7777, gap 0.154) and best epoch is 3, so further regularisation may help. Exp7 same config seed 42 is 0.7638; their average is 0.7755, so adding exp7 to exp8 dilutes. Exp3 (lr 2e-5, seed 42) is 0.7628 and more diverse; soft voting exp3+exp8 is cheap and may beat 0.7777. Headlines max length 195 but max_length=128 truncates some inputs, a likely representation loss. Lower lr 5e-6 may reduce overfitting and improve stability.",
+          "bottleneck": "RoBERTa-base overfitting and possible truncation loss; single-model gains are small and seed/lr sensitive."
+        }
+      ],
+      "decision": "Best model exp8 (roberta-base, lr 1e-5, seed 7) reaches 0.7777 but overfits: train accuracy 0.9315 vs validation 0.7777 and best epoch is 3. Halving the learning rate to 5e-6 is the most direct way to reduce overfitting and may improve the best validation epoch. The max_length=256 candidate is less promising because 128 is token length, not characters, and headlines are short; soft-voting exp3+exp8 likely dilutes exp8 since exp7+exp8 already averaged only 0.7755."
+    },
+    {
+      "before_experiment": 10,
+      "reviews": [
+        {
+          "analysis": "Best single model is exp8 (roberta-base, lr 1e-5, seed 7) at 0.7777, but it overfits (train 0.9315 vs val 0.7777). Exp9 (lr 5e-6, seed 7) is lower at 0.7628, yet soft voting exp8+exp9 reaches 0.7809, the best known score. This shows variance reduction across stable RoBERTa runs is more reliable than further single-model tuning. lr 2e-5 collapsed in exp4/5; lr 1e-5 was stable for seeds 42 and 7. Lexical model is too weak (0.6968). Main opportunity is locking/expanding the ensemble with diverse stable RoBERTa members.",
+          "bottleneck": "RoBERTa seed/lr variance and overfitting; single-model gains are small, but diverse stable models ensemble well."
+        },
+        {
+          "analysis": "Best single model is exp8 (roberta-base, lr 1e-5, seed 7) at 0.7777, but it overfits (train 0.9315 vs val 0.7777). Exp9 (lr 5e-6, seed 7) is lower at 0.7628, yet soft voting exp8+exp9 reaches 0.7809, the best known score. This shows variance reduction across stable RoBERTa runs is more reliable than further single-model tuning. lr 2e-5 collapsed in exp4/5; lr 1e-5 was stable for seeds 42 and 7. Lexical model is too weak (0.6968). Main opportunity is locking/expanding the ensemble with diverse stable RoBERTa members.",
+          "bottleneck": "RoBERTa seed/lr variance and overfitting; single-model gains are small, but diverse stable models ensemble well."
+        }
+      ],
+      "decision": "Exp9 diagnostics show that averaging exp8 and exp9 gives validation accuracy 0.7809, which beats the best single model exp8 at 0.77766. This is a no-training, low-risk way to lock in the best known score, and versus_best explicitly indicates the average beats the best single model."
+    },
+    {
+      "before_experiment": 11,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote exp8+exp9 at 0.7809. Single RoBERTa models vary strongly with seed/lr: lr1e-5 seed7 reaches 0.7777, seed42 0.7638; lr5e-6 seed7 0.7628; lr2e-5 can collapse. Exp8 overfits (train 0.9315 vs val 0.7777) but still best; lowering lr reduces gap but not score. Lexical model is far behind. Repeated confident mistakes suggest some label noise/ambiguity. Main opportunity is variance reduction through diverse stable RoBERTa members, not further single-model tuning.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting; single-model gains are small, but diverse stable models ensemble well."
+        },
+        {
+          "analysis": "Best is soft vote exp8+exp9 at 0.7809. Single RoBERTa models vary strongly with seed/lr: lr1e-5 seed7 reaches 0.7777, seed42 0.7638; lr5e-6 seed7 0.7628; lr2e-5 can collapse. Exp8 overfits (train 0.9315 vs val 0.7777) but still best; lowering lr reduces gap but not score. Lexical model is far behind. Repeated confident mistakes suggest some label noise/ambiguity. Main opportunity is variance reduction through diverse stable RoBERTa members, not further single-model tuning.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting; single-model gains are small, but diverse stable models ensemble well."
+        }
+      ],
+      "decision": "Best is soft vote exp8+exp9 at 0.78085. Single RoBERTa models vary with seed/lr, and the bottleneck is ensemble diversity. A fresh seed at the proven stable lr=1e-5 (roberta-base, 8 epochs, batch 16) is the highest-value next step: it should produce a new member around 0.76-0.78, and if its errors are not perfectly correlated with exp8/exp9, a 3-model soft vote can beat 0.78085. The cheap [8,9,3] ensemble risks dilution with an existing weaker model and can be tested later; intermediate lr 7.5e-6 is less proven. Runtime ~9 minutes, within budget."
+    },
+    {
+      "before_experiment": 12,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote exp8+exp9 at 0.7809. Exp11 (roberta lr1e-5 seed2024) reaches 0.7766 and its average with exp10 is 0.783, so an ensemble including exp11 is an immediate gain. RoBERTa lr1e-5 is stable across seeds 7/42/2024 (0.764-0.778); lr2e-5 collapses and lr5e-6 is lower. Lexical and distilroberta models are weaker. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Main opportunity is variance reduction by adding diverse stable RoBERTa members.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        },
+        {
+          "analysis": "Best is soft vote exp8+exp9 at 0.7809. Exp11 (roberta lr1e-5 seed2024) reaches 0.7766 and its average with exp10 is 0.783, so an ensemble including exp11 is an immediate gain. RoBERTa lr1e-5 is stable across seeds 7/42/2024 (0.764-0.778); lr2e-5 collapses and lr5e-6 is lower. Lexical and distilroberta models are weaker. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Main opportunity is variance reduction by adding diverse stable RoBERTa members.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        }
+      ],
+      "decision": "Exp11's diagnostics show that averaging it with the current best (exp10) reaches 0.783, but exp10 is itself an ensemble and cannot be used as a member. The closest valid no-training ensemble is to average exp10's base models, experiments 8 and 9, together with exp11. This should capture most of the known gain at near-zero cost and is the safest immediate improvement."
+    },
+    {
+      "before_experiment": 13,
+      "reviews": [
+        {
+          "analysis": "Best is exp12 soft vote of RoBERTa seeds 8/9/11 at 0.7872. Single-model best is 0.7777. lr=1e-5 is stable across seeds 7/42/2024 (0.764-0.778); lr=2e-5 collapses, lr=5e-6 is lower but adds diversity. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Ensembling diverse stable RoBERTa runs is the proven lever: adding exp11 to exp8+exp9 gained +0.0064. More diverse stable seeds should reduce variance further.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting and label noise; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        },
+        {
+          "analysis": "Best is exp12 soft vote of RoBERTa seeds 8/9/11 at 0.7872. Single-model best is 0.7777. lr=1e-5 is stable across seeds 7/42/2024 (0.764-0.778); lr=2e-5 collapses, lr=5e-6 is lower but adds diversity. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Ensembling diverse stable RoBERTa runs is the proven lever: adding exp11 to exp8+exp9 gained +0.0064. More diverse stable seeds should reduce variance further.",
+          "bottleneck": "RoBERTa fine-tuning variance/overfitting and label noise; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        }
+      ],
+      "decision": "Current best is the soft-voting ensemble of RoBERTa seeds 8/9/11 at 0.7872. Single-model best is 0.7777 with roberta-base, lr=1e-5, batch 16, max_length 128. lr=1e-5 has been stable across seeds 7/42/2024, while lr=2e-5 collapses and lr=5e-6 is lower. Adding a new diverse seed at this proven stable configuration is the highest-value next step for a later ensemble; runtime ~9 minutes fits within the remaining 77 minutes."
+    },
+    {
+      "before_experiment": 14,
+      "reviews": [
+        {
+          "analysis": "Best is exp12 soft-vote of RoBERTa seeds 8/9/11 at 0.7872. Single RoBERTa lr=1e-5 is stable but seed-dependent: seed7 0.7777, seed2024 0.7766, seed42 0.7638, seed1234 0.7628. Adding seed1234 to the ensemble lowered the average to 0.7745, so a new member must be both accurate and diverse. lr=2e-5 collapses; lr=5e-6 is lower but adds diversity. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Remaining budget allows one more RoBERTa run plus one ensemble.",
+          "bottleneck": "RoBERTa fine-tuning variance and ensemble diversity; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        },
+        {
+          "analysis": "Best is exp12 soft-vote of RoBERTa seeds 8/9/11 at 0.7872. Single RoBERTa lr=1e-5 is stable but seed-dependent: seed7 0.7777, seed2024 0.7766, seed42 0.7638, seed1234 0.7628. Adding seed1234 to the ensemble lowered the average to 0.7745, so a new member must be both accurate and diverse. lr=2e-5 collapses; lr=5e-6 is lower but adds diversity. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling. Remaining budget allows one more RoBERTa run plus one ensemble.",
+          "bottleneck": "RoBERTa fine-tuning variance and ensemble diversity; single-model gains are small, but diverse stable RoBERTa models ensemble well."
+        }
+      ],
+      "decision": "Current best is soft-vote exp12 (experiments 8,9,11) at 0.78723. Single RoBERTa lr=1e-5 runs are the only strong, stable models: seed7 0.77766, seed2024 0.7766, seed42 0.76383, seed1234 0.76277. Adding seed1234 to the ensemble lowered the average to 0.7745, so a new member must be both accurate and diverse. A fresh seed at the proven stable configuration (roberta-base, lr=1e-5, batch 16, max_length 128, 8 epochs) is the highest-value next step: expected validation around 0.76-0.78, and if its errors are not too correlated with exp8/9/11, a later 4-model soft vote can improve on 0.78723. Runtime is about 9 minutes, leaving time for one final ensemble."
+    },
+    {
+      "before_experiment": 15,
+      "reviews": [
+        {
+          "analysis": "Best is exp12, soft-vote of RoBERTa seeds 8/9/11, at 0.78723. Single RoBERTa lr=1e-5 runs are stable but seed-dependent: 0.7777, 0.7766, 0.7638, 0.7692. lr=2e-5 collapses and lr=5e-6 is lower. Existing models do not improve the ensemble: exp14 vs exp12 average is 0.7777, and exp13 vs exp12 average is 0.7745. Repeated high-confidence mistakes across models suggest label noise/ambiguity, limiting single-model ceiling near 0.78. With one experiment left, the main risk is degrading the current best. No existing member addition shows positive expected gain, so the safest final action is to lock in exp12.",
+          "bottleneck": "Label noise/ambiguity and RoBERTa seed variance; the 3-model RoBERTa ensemble is already the best variance-reduction lever."
+        }
+      ],
+      "decision": "The current best is experiment 12, a soft-voting ensemble of RoBERTa experiments 8, 9, and 11, with validation accuracy 0.78723. All single models are at most 0.77766, and adding any existing model to the ensemble lowers the score: exp13 average is 0.7745 and exp14 average is 0.7777. With only one experiment left, no remaining experiment can plausibly beat 0.78723; a new single RoBERTa would need to exceed the best single model by about 0.01, which the seed history makes very unlikely. Stopping preserves the best validation score."
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "run_id": "20261116-081641-headlines-eaf5bc",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 46.4,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "tfidf_linear_svm",
+      "parameters": {
+        "analyzer": "word+char",
+        "max_ngram": 2,
+        "min_df": 2,
+        "max_features": 200000,
+        "C": 0.5,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6585106382978724,
+        "f1_macro": 0.658138831390863,
+        "balanced_accuracy": 0.6580992757463345
+      },
+      "runtime_seconds": 7.3,
+      "notes": null,
+      "error": null,
+      "reason": "No experiments yet; start with a strong, fast lexical baseline. TF-IDF + linear SVM is often the best lexical model and will give a quick validation accuracy reference."
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7489361702127659,
+        "f1_macro": 0.7486072770623404,
+        "balanced_accuracy": 0.748499630852572
+      },
+      "runtime_seconds": 122.0,
+      "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]",
+      "error": null,
+      "reason": "The only baseline is a fast lexical SVM at 0.6585. A pretrained transformer sentence-pair model is likely much stronger on two-text classification, and GPU time is ample. Start with the default distilroberta-base to establish a strong baseline before tuning."
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5585106382978723,
+        "f1_macro": 0.558330191488374,
+        "balanced_accuracy": 0.5592900592900593
+      },
+      "runtime_seconds": 183.6,
+      "notes": "best epoch 1; validation score per epoch [0.55851, 0.49149, 0.50851]",
+      "error": null,
+      "reason": "The transformer fine-tune is the best model so far (0.74894 vs 0.65851 for SVM). Trying a larger pretrained encoder, roberta-base, with the same successful settings is a natural next step and may improve accuracy."
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.723404255319149,
+        "f1_macro": 0.7231924831582333,
+        "balanced_accuracy": 0.7231530172706644
+      },
+      "runtime_seconds": 320.8,
+      "notes": "best epoch 1; validation score per epoch [0.7234, 0.69787, 0.70213]",
+      "error": null,
+      "reason": "The best model so far is distilroberta-base at 0.7489, while roberta-base performed poorly (0.5585). The text columns have about 10% non-ASCII characters, suggesting non-English content, so a multilingual transformer may be more suitable than English-only models."
+    },
+    {
+      "id": 5,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7382978723404255,
+        "f1_macro": 0.7380310411238247,
+        "balanced_accuracy": 0.7379551497198555
+      },
+      "runtime_seconds": 166.6,
+      "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]",
+      "error": null,
+      "reason": "Best model so far is distilroberta-base with validation accuracy 0.74894 and per-epoch scores still increasing (0.64149, 0.73404, 0.74894), suggesting more epochs may improve before overfitting. Keep other settings fixed and extend to 5 epochs."
+    },
+    {
+      "id": 6,
+      "algorithm": "tfidf_pair_difference",
+      "parameters": {
+        "analyzer": "word+char",
+        "max_ngram": 2,
+        "min_df": 2,
+        "C": 0.5
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6968085106382979,
+        "f1_macro": 0.696519661651708,
+        "balanced_accuracy": 0.6964679611738436
+      },
+      "runtime_seconds": 7.2,
+      "notes": null,
+      "error": null,
+      "reason": "The task has exactly two text columns, and tfidf_pair_difference is designed for this structure but has not been tried. It is fast and could provide a diverse lexical baseline for later ensembling; word+char may capture both word overlap and subword differences."
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7489361702127659,
+        "f1_macro": 0.7486072770623404,
+        "balanced_accuracy": 0.748499630852572
+      },
+      "runtime_seconds": 149.0,
+      "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]",
+      "error": null,
+      "reason": "Best model is distilroberta-base at accuracy 0.74894 with max_length=128, but headline_B can reach 195 characters, so some text is truncated. Increasing max_length to 256 may capture the full headline pair and improve validation accuracy while keeping other best settings fixed."
+    },
+    {
+      "id": 8,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 4,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7372340425531915,
+        "f1_macro": 0.7369837067648135,
+        "balanced_accuracy": 0.7369156486803545
+      },
+      "runtime_seconds": 156.4,
+      "notes": "best epoch 4; validation score per epoch [0.5883, 0.67766, 0.72234, 0.73723]",
+      "error": null,
+      "reason": "Best model is transformer_finetune with distilroberta-base at lr 2e-05, accuracy 0.74894. Max_length 256 did not improve, and 5 epochs slightly overfit, so tune learning rate down to 1e-05 with 4 epochs to seek better generalization."
+    },
+    {
+      "id": 9,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          2,
+          4,
+          6
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7361702127659574,
+        "f1_macro": 0.7358245962350018,
+        "balanced_accuracy": 0.7357266769031474
+      },
+      "runtime_seconds": 47.0,
+      "notes": "average of experiments [2, 4, 6]",
+      "error": null,
+      "reason": "The best single model is distilroberta-base at 0.74894. We have diverse strong models: multilingual transformer (0.7234) and TF-IDF pair-difference (0.6968). Soft voting their probabilities may improve over the best single model."
+    },
+    {
+      "id": 10,
+      "algorithm": "tfidf_logistic_regression",
+      "parameters": {
+        "analyzer": "word+char",
+        "max_ngram": 2,
+        "min_df": 2,
+        "max_features": 200000,
+        "C": 4.0,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6680851063829787,
+        "f1_macro": 0.6677466863033874,
+        "balanced_accuracy": 0.6677039029980206
+      },
+      "runtime_seconds": 29.3,
+      "notes": null,
+      "error": null,
+      "reason": "Fallback after invalid LLM replies: Rule-based portfolio: tfidf_logistic_regression"
+    },
+    {
+      "id": 11,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 3e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7372340425531915,
+        "f1_macro": 0.7369837067648135,
+        "balanced_accuracy": 0.7369156486803545
+      },
+      "runtime_seconds": 111.0,
+      "notes": "best epoch 3; validation score per epoch [0.59149, 0.71596, 0.73723]",
+      "error": null,
+      "reason": "Best model family is transformer_finetune with distilroberta-base (val accuracy 0.74894 at lr=2e-05). Lower lr=1e-05 was worse, so tune the learning rate slightly upward to 3e-05 while keeping other strong settings fixed."
+    },
+    {
+      "id": 12,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7372340425531915,
+        "f1_macro": 0.736947948141879,
+        "balanced_accuracy": 0.7368658251011193
+      },
+      "runtime_seconds": 199.5,
+      "notes": "best epoch 3; validation score per epoch [0.6117, 0.73404, 0.73723]",
+      "error": null,
+      "reason": "Best model is distilroberta-base at lr 2e-05, batch_size 32, max_length 128 (0.74894). With one experiment left, try a smaller batch size (16) around the best transformer settings to see if finer updates improve validation accuracy."
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 2,
+    "algorithm": "transformer_finetune",
+    "parameters": {
+      "model_name": "distilroberta-base",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_length": 128,
+      "pair_swap_augmentation": true
+    },
+    "validation_metrics": {
+      "accuracy": 0.7489361702127659,
+      "f1_macro": 0.7486072770623404,
+      "balanced_accuracy": 0.748499630852572
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-081641-headlines-eaf5bc\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7128712871287128,
+    "f1_macro": 0.7128673288861997,
+    "balanced_accuracy": 0.7130082923262371
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 15,
+    "input_tokens": 45095,
+    "output_tokens": 36337,
+    "cost_rmb": "1.366819126464",
+    "budget_rmb": "20",
+    "unresolved_calls": 0,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  }
+}

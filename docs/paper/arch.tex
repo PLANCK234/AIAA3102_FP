@@ -1,0 +1,59 @@
+% Architecture figure (included by main.tex). Fixed coordinates in cm; three tiers.
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,
+  b/.style={draw,rounded corners=2pt,align=center,minimum height=11mm,text width=2.35cm,inner sep=2pt},
+  pl/.style={b,draw=hdl,fill=white}, en/.style={b,draw=cpn,fill=white}, ru/.style={b,draw=black!70,fill=white},
+  arr/.style={-{Stealth[length=4pt]},semithick}, lab/.style={font=\scriptsize\itshape,inner sep=1pt},
+  band/.style={font=\scriptsize\bfseries,anchor=west,inner sep=0pt}]
+% tier bands
+\fill[hdl!5,rounded corners=3pt] (-0.15,1.05) rectangle (14.55,-0.75);
+\fill[black!4,rounded corners=3pt] (-0.15,-1.55) rectangle (14.55,-3.35);
+\fill[cpn!5,rounded corners=3pt] (-0.15,-4.15) rectangle (14.55,-5.95);
+\node[band,text=hdl!75!black] at (0.0,0.82) {AGENT \textmd{(agent/) --- decides, never trains or reads files}};
+\node[band,text=black!75] at (0.0,-1.78) {RUNNER \textmd{(runtime/) --- the only module that imports both sides}};
+\node[band,text=cpn!75!black] at (0.0,-4.38) {ML ENGINE \textmd{(tools/, models/) --- executes, never calls an LLM}};
+% planner tier
+\node[pl] (rev) at (1.3,0) {\textbf{Research review}\\ \scriptsize evidence, bottleneck,\\ \scriptsize $\le$3 candidates};
+\node[pl] (fc) at (4.25,0) {\textbf{Fact check}\\ \scriptsize cited ids and quoted\\ \scriptsize numbers verified};
+\node[pl] (cc) at (7.2,0) {\textbf{Code check}\\ \scriptsize sandbox, row\\ \scriptsize independence};
+\node[pl] (dec) at (10.15,0) {\textbf{Decision}\\ \scriptsize exactly one\\ \scriptsize experiment (JSON)};
+\node[pl] (ctl) at (13.1,0) {\textbf{Controller}\\ \scriptsize caps, schema,\\ \scriptsize rule-based fallback};
+\node[b,draw=hdl,fill=hdl!8,text width=2.05cm] (llm) at (15.95,0) {\textbf{Metered LLM}\\ \scriptsize reserve worst case,\\ \scriptsize book real tokens};
+% runner tier
+\node[ru] (loop) at (1.3,-2.6) {\textbf{Experiment loop}\\ \scriptsize $\le$12 experiments,\\ \scriptsize 240 minutes};
+\node[ru] (sel) at (4.25,-2.6) {\textbf{Selection}\\ \scriptsize best validation;\\ \scriptsize 1-SE rule for ensembles};
+\node[ru] (del) at (7.2,-2.6) {\textbf{Delivery}\\ \scriptsize refit trees on\\ \scriptsize $D_{\mathrm{tr}}\cup D_{\mathrm{val}}$};
+\node[ru] (tst) at (10.15,-2.6) {\textbf{Test evaluation}\\ \scriptsize predictions and\\ \scriptsize metric, once};
+\node[b,draw=red!70!black,fill=red!6] (dte) at (13.1,-2.6) {\textbf{Test split} $D_{\mathrm{te}}$\\ \scriptsize locked until the\\ \scriptsize model is fixed};
+% engine tier
+\node[en] (trn) at (1.3,-5.2) {\textbf{Train / tune}\\ \scriptsize Optuna on\\ \scriptsize training folds only};
+\node[en] (dia) at (4.25,-5.2) {\textbf{Diagnose}\\ \scriptsize fit gap, slices,\\ \scriptsize collapse, averaging};
+\node[en] (prd) at (7.2,-5.2) {\textbf{Predict}\\ \scriptsize saved model with\\ \scriptsize its feature code};
+\node[en] (pro) at (10.15,-5.2) {\textbf{Profile}\\ \scriptsize training rows of\\ \scriptsize $D_{\mathrm{tr}}$, $D_{\mathrm{val}}$};
+\node[en] (cat) at (13.1,-5.2) {\textbf{Catalogue}\\ \scriptsize 6 families with\\ \scriptsize parameter ranges};
+% planner chain
+\foreach \a/\b in {rev/fc,fc/cc,cc/dec,dec/ctl} \draw[arr] (\a) -- (\b);
+% prompts lane above the planner tier
+\draw[semithick,hdl] (rev.north) -- (1.3,1.35) -- (15.95,1.35);
+\draw[semithick,hdl] (dec.north) -- (10.15,1.35);
+\draw[arr,hdl,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (15.95,1.35) -- (llm.north);
+\node[lab,text=hdl!80!black,fill=white] at (8.6,1.35) {prompts and replies, every token booked};
+% planner -> runner -> planner
+\draw[arr] (ctl.south) -- (13.1,-1.15) -- node[lab,above,pos=0.5]{one validated experiment} (1.7,-1.15) -- (1.7,-2.05);
+\draw[arr] (0.9,-2.05) -- node[lab,left,pos=0.5]{state} (0.9,-0.55);
+% runner chain
+\foreach \a/\b in {loop/sel,sel/del,del/tst} \draw[arr] (\a) -- (\b);
+\draw[arr,dashed,red!70!black] (dte) -- node[lab,below]{once} (tst);
+% runner <-> engine
+\draw[arr] (0.9,-3.15) -- node[lab,left]{run} (0.9,-4.65);
+\draw[arr] (dia.north) -- (4.25,-3.85) -- node[lab,above]{results, diagnostics} (1.7,-3.85) -- (1.7,-3.15);
+\draw[arr] (trn) -- (dia);
+\draw[arr] (prd.north) -- node[lab,right]{used by} (7.2,-3.85) -| (tst.south);
+\end{tikzpicture}}
+\caption{Architecture. Orange: LLM-driven planner; grey: runner; blue: deterministic engine. Each planner output is
+checked (claims, code, schema, caps) before the runner executes a single experiment; results and diagnostics return
+as evidence for the next review. The test split is opened once, after the model is fixed.}
+\label{fig:arch}
+\end{figure*}

@@ -1,0 +1,978 @@
+{
+  "run_id": "20261116-091200-headlines-ec4b1a",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 244.5,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "tfidf_linear_svm",
+      "parameters": {
+        "analyzer": "word+char",
+        "max_ngram": 2,
+        "min_df": 2,
+        "max_features": 200000,
+        "C": 0.5,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6585106382978724,
+        "f1_macro": 0.658138831390863,
+        "balanced_accuracy": 0.6580992757463345
+      },
+      "runtime_seconds": 20.1,
+      "notes": null,
+      "error": null,
+      "reason": "Start with a strong, fast lexical baseline. TF-IDF linear SVM often performs well on text classification and will establish a reference before exploring pair-specific or transformer models."
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7489361702127659,
+        "f1_macro": 0.7486072770623404,
+        "balanced_accuracy": 0.748499630852572
+      },
+      "runtime_seconds": 116.1,
+      "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]",
+      "error": null,
+      "reason": "Only a linear SVM baseline (val accuracy 0.6585) has been run. The task has two text columns and a GPU is available, so fine-tuning a pretrained transformer is the most promising next strong baseline; default distilroberta-base with pair-swap augmentation is a sensible starting point."
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5585106382978723,
+        "f1_macro": 0.558330191488374,
+        "balanced_accuracy": 0.5592900592900593
+      },
+      "runtime_seconds": 199.7,
+      "notes": "best epoch 1; validation score per epoch [0.55851, 0.49149, 0.50851]",
+      "error": null,
+      "reason": "The transformer fine-tune is the best model so far (0.74894 vs 0.65851 for TF-IDF SVM). Trying a stronger pretrained encoder, roberta-base, is a natural next step and should still fit in the available GPU/time."
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7489361702127659,
+        "f1_macro": 0.7486072770623404,
+        "balanced_accuracy": 0.748499630852572
+      },
+      "runtime_seconds": 102.4,
+      "notes": "best epoch 3; validation score per epoch [0.64149, 0.73404, 0.74894]",
+      "error": null,
+      "reason": "The best model is distilroberta-base at 0.74894 and was still improving at epoch 3. Headline_B has max 195 characters, so max_length 128 may truncate some examples; increasing to 256 while keeping the same strong configuration is a targeted improvement."
+    },
+    {
+      "id": 5,
+      "algorithm": "tfidf_pair_difference",
+      "parameters": {
+        "analyzer": "word",
+        "max_ngram": 2,
+        "min_df": 2,
+        "C": 0.5
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6819148936170213,
+        "f1_macro": 0.6816118555574058,
+        "balanced_accuracy": 0.6815661815661815
+      },
+      "runtime_seconds": 1.4,
+      "notes": null,
+      "error": null,
+      "reason": "The task has exactly two text columns and the catalog's pair-specific model is untried. It is fast and designed for directional text-pair tasks, so it provides a diverse baseline and potential ensemble member."
+    },
+    {
+      "id": 6,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7382978723404255,
+        "f1_macro": 0.7380310411238247,
+        "balanced_accuracy": 0.7379551497198555
+      },
+      "runtime_seconds": 161.0,
+      "notes": "best epoch 4; validation score per epoch [0.51596, 0.71277, 0.73511, 0.7383, 0.7383]",
+      "error": null,
+      "reason": "The best model is transformer_finetune with distilroberta-base at 0.74894, and its per-epoch validation scores were still improving at epoch 3 (0.64149 -> 0.73404 -> 0.74894). Max_length 256 gave identical results, so I will keep 128 and extend training to 5 epochs to see if more training improves accuracy."
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7425531914893617,
+        "f1_macro": 0.7423245614035088,
+        "balanced_accuracy": 0.7422626246155658
+      },
+      "runtime_seconds": 124.2,
+      "notes": "best epoch 3; validation score per epoch [0.69787, 0.74043, 0.74255]",
+      "error": null,
+      "reason": "The best validation accuracy so far is 0.74894 from transformer_finetune with distilroberta-base (experiment 2). The catalog notes that transformer results vary with random_seed, so re-running the strongest configuration with a new seed is a reasonable next step to seek improvement and assess stability."
+    },
+    {
+      "id": 8,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.723404255319149,
+        "f1_macro": 0.7231924831582333,
+        "balanced_accuracy": 0.7231530172706644
+      },
+      "runtime_seconds": 205.1,
+      "notes": "best epoch 1; validation score per epoch [0.7234, 0.69787, 0.70213]",
+      "error": null,
+      "reason": "Best model is distilroberta-base at 0.7489, while English roberta-base underperforms and text has ~10% non-ASCII, suggesting multilingual content. Trying bert-base-multilingual-cased with the same strong settings could improve."
+    },
+    {
+      "id": 9,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7563829787234042,
+        "f1_macro": 0.7561508860289161,
+        "balanced_accuracy": 0.7560750796044914
+      },
+      "runtime_seconds": 201.1,
+      "notes": "best epoch 5; validation score per epoch [0.62447, 0.66596, 0.74468, 0.75, 0.75638]",
+      "error": null,
+      "reason": "Best model is distilroberta-base at lr 2e-05, 3 epochs (val acc 0.74894). Experiment 6 with 5 epochs at lr 2e-05 overfit/plateaued at 0.7383, so try a lower learning rate with more epochs to improve generalization."
+    },
+    {
+      "id": 10,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.752127659574468,
+        "f1_macro": 0.7517835387448648,
+        "balanced_accuracy": 0.7516679575503105
+      },
+      "runtime_seconds": 280.1,
+      "notes": "best epoch 7; validation score per epoch [0.61489, 0.72979, 0.74681, 0.74894, 0.75, 0.74255, 0.75213, 0.74894]",
+      "error": null,
+      "reason": "Best model exp9 (distilroberta-base, lr=1e-05, epochs=5) improved through its final epoch: [0.624, 0.666, 0.745, 0.750, 0.756]. Extending training to 8 epochs may continue improving before overfitting, while keeping other settings fixed."
+    },
+    {
+      "id": 11,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          9,
+          10,
+          2,
+          7,
+          8
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7627659574468085,
+        "f1_macro": 0.7623978300467791,
+        "balanced_accuracy": 0.7622622622622622
+      },
+      "runtime_seconds": 125.4,
+      "notes": "average of experiments [9, 10, 2, 7, 8]",
+      "error": null,
+      "reason": "The best single model is a transformer (exp9, accuracy 0.75638). Top experiments are strong but differ in learning rate, epochs, seed, and architecture (exp10 0.75213, exp2 0.74894, exp7 0.74255, exp8 multilingual 0.7234). Averaging their predicted probabilities may reduce variance and improve validation accuracy."
+    },
+    {
+      "id": 12,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 8,
+        "learning_rate": 5e-06,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.752127659574468,
+        "f1_macro": 0.7517835387448648,
+        "balanced_accuracy": 0.7516679575503105
+      },
+      "runtime_seconds": 240.6,
+      "notes": "best epoch 6; validation score per epoch [0.60745, 0.64468, 0.73298, 0.74149, 0.73936, 0.75213, 0.75, 0.75213]",
+      "error": null,
+      "reason": "Best single model is distilroberta-base with lr=1e-05, epochs=5 (val acc 0.75638). Lowering the learning rate further to 5e-06 with more epochs may improve generalization; exp10 showed lr=1e-05 can train longer without collapsing."
+    },
+    {
+      "id": 13,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": false
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7095744680851064,
+        "f1_macro": 0.7080914696778905,
+        "balanced_accuracy": 0.7082942671177965
+      },
+      "runtime_seconds": 75.3,
+      "notes": "best epoch 5; validation score per epoch [0.51489, 0.53191, 0.68085, 0.69468, 0.70957]",
+      "error": null,
+      "reason": "Current best single transformer uses pair_swap_augmentation=true, which assumes label flips when headline order flips. Testing pair_swap_augmentation=false with the best distilroberta learning-rate/epoch settings will reveal whether the task is symmetric and may improve accuracy."
+    },
+    {
+      "id": 14,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.752127659574468,
+        "f1_macro": 0.7517002445359202,
+        "balanced_accuracy": 0.7515683103918398
+      },
+      "runtime_seconds": 131.3,
+      "notes": "best epoch 5; validation score per epoch [0.58617, 0.68191, 0.73298, 0.74787, 0.75213]",
+      "error": null,
+      "reason": "Best single model is experiment 9 (distilroberta-base, lr=1e-05, epochs=5, max_length=128, pair_swap=true) at 0.75638. Deep transformer results vary with random seed, so re-running this best configuration with a new seed may find a stronger single model and add a diverse member for later ensembling."
+    },
+    {
+      "id": 15,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          9,
+          10,
+          12,
+          14,
+          8
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7648936170212766,
+        "f1_macro": 0.764637637811155,
+        "balanced_accuracy": 0.7645405586582057
+      },
+      "runtime_seconds": 80.1,
+      "notes": "average of experiments [9, 10, 12, 14, 8]",
+      "error": null,
+      "reason": "Current best is soft voting ensemble 0.76277. New strong transformer runs 12 and 14 (0.75213) are available; replacing weaker members 2 (0.74894) and 7 (0.74255) with 12 and 14 while keeping multilingual exp8 for diversity may improve the ensemble."
+    },
+    {
+      "id": 16,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.752127659574468,
+        "f1_macro": 0.7520645252582425,
+        "balanced_accuracy": 0.752166193342664
+      },
+      "runtime_seconds": 133.4,
+      "notes": "best epoch 4; validation score per epoch [0.65851, 0.74043, 0.73511, 0.75213, 0.74787]",
+      "error": null,
+      "reason": "The best single transformer configuration (distilroberta-base, lr=1e-05, epochs=5, batch_size=32, max_length=128, pair_swap_augmentation=true) reached 0.75638 in experiment 9, while the same settings in experiment 14 reached 0.75213, showing seed variation. Running another seed of this strong configuration may yield a high-scoring model and add diversity for a later soft_voting_ensemble."
+    },
+    {
+      "id": 17,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          9,
+          10,
+          12,
+          14,
+          16
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7574468085106383,
+        "f1_macro": 0.7571653885897645,
+        "balanced_accuracy": 0.7570647570647571
+      },
+      "runtime_seconds": 65.1,
+      "notes": "average of experiments [9, 10, 12, 14, 16]",
+      "error": null,
+      "reason": "Current best ensemble 15 uses multilingual exp8 (0.7234). Exp16 is a stronger distilroberta seed (0.75213) not yet in the ensemble. Replacing exp8 with exp16 may improve the soft voting average."
+    },
+    {
+      "id": 18,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.752127659574468,
+        "f1_macro": 0.7520645252582425,
+        "balanced_accuracy": 0.752166193342664
+      },
+      "runtime_seconds": 131.2,
+      "notes": "best epoch 4; validation score per epoch [0.65851, 0.74043, 0.73511, 0.75213, 0.74787]",
+      "error": null,
+      "reason": "Best single transformer (exp 9) used distilroberta-base, lr 1e-5, epochs 5, max_length 128 and reached 0.75638. Headline_B max length is 195, so max_length 128 may truncate some inputs. Trying max_length 256 with the same otherwise best settings and a new seed is a one-parameter change that could improve or add a strong diverse member for ensembling."
+    },
+    {
+      "id": 19,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "bert-base-multilingual-cased",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7170212765957447,
+        "f1_macro": 0.7166056143914116,
+        "balanced_accuracy": 0.7165174223997753
+      },
+      "runtime_seconds": 272.7,
+      "notes": "best epoch 3; validation score per epoch [0.71064, 0.70957, 0.71702, 0.70426, 0.7]",
+      "error": null,
+      "reason": "Best single model is distilroberta at lr 1e-5, but the best ensemble includes the multilingual model for diversity. Exp 8 (multilingual, lr 2e-5, 3 epochs) peaked at epoch 1 then declined, suggesting overfitting; a lower learning rate with more epochs may improve it and provide a stronger diverse ensemble member."
+    },
+    {
+      "id": 20,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7468085106382979,
+        "f1_macro": 0.7463492063492063,
+        "balanced_accuracy": 0.7462213344566286
+      },
+      "runtime_seconds": 208.2,
+      "notes": "best epoch 3; validation score per epoch [0.70319, 0.73191, 0.74681, 0.74681, 0.74255]",
+      "error": null,
+      "reason": "Best single transformer is distilroberta-base with lr=1e-5, epochs=5, max_length=128, pair_swap_augmentation=true (exp9 val acc 0.75638). Trying a smaller batch_size=16 with a new random seed to see if it improves generalization and adds a diverse member for soft voting."
+    },
+    {
+      "id": 21,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7723404255319148,
+        "f1_macro": 0.7723033178788756,
+        "balanced_accuracy": 0.7724647724647724
+      },
+      "runtime_seconds": 220.7,
+      "notes": "best epoch 4; validation score per epoch [0.72979, 0.76489, 0.7617, 0.77234, 0.76915]",
+      "error": null,
+      "reason": "RoBERTa-base at lr 2e-05 overfit badly (0.55851); a lower learning rate may unlock a stronger and diverse model. Current best ensemble 0.76489 uses only distilroberta/multilingual members, so a good RoBERTa model could improve the ensemble."
+    },
+    {
+      "id": 22,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5053191489361702,
+        "f1_macro": 0.504281821058326,
+        "balanced_accuracy": 0.5066673007849478
+      },
+      "runtime_seconds": 220.7,
+      "notes": "best epoch 4; validation score per epoch [0.48085, 0.50106, 0.49787, 0.50532, 0.45957]",
+      "error": null,
+      "reason": "Best model is roberta-base with lr=1e-05, epochs=5, batch_size=32, max_length=128, pair_swap_augmentation=true (exp 21, accuracy 0.77234). Transformer results vary with random seed, so re-run this strong configuration with a different seed to assess variance and potentially build a seed ensemble later."
+    },
+    {
+      "id": 23,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          21,
+          9,
+          10,
+          12,
+          14
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7723404255319148,
+        "f1_macro": 0.772076285781621,
+        "balanced_accuracy": 0.7719665366724191
+      },
+      "runtime_seconds": 73.6,
+      "notes": "average of experiments [21, 9, 10, 12, 14]",
+      "error": null,
+      "reason": "Best single model is roberta-base experiment 21 (0.77234). Previous strong ensemble 15 used distilroberta variants plus multilingual and reached 0.76489; replacing the weaker multilingual member with the best roberta model may improve the ensemble."
+    },
+    {
+      "id": 24,
+      "algorithm": "tfidf_logistic_regression",
+      "parameters": {
+        "analyzer": "word+char",
+        "max_ngram": 2,
+        "min_df": 2,
+        "max_features": 200000,
+        "C": 4.0,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6680851063829787,
+        "f1_macro": 0.6677466863033874,
+        "balanced_accuracy": 0.6677039029980206
+      },
+      "runtime_seconds": 3.8,
+      "notes": null,
+      "error": null,
+      "reason": "Fallback after invalid LLM replies: Rule-based portfolio: tfidf_logistic_regression"
+    },
+    {
+      "id": 25,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7723404255319148,
+        "f1_macro": 0.7723033178788756,
+        "balanced_accuracy": 0.7724647724647724
+      },
+      "runtime_seconds": 221.1,
+      "notes": "best epoch 4; validation score per epoch [0.72979, 0.76489, 0.7617, 0.77234, 0.76915]",
+      "error": null,
+      "reason": "Best model is roberta-base with lr=1e-05, epochs=5, batch_size=32, max_length=128 (exp 21, accuracy 0.77234). Headline_B reaches 195 chars, so max_length=128 may truncate some inputs. Try roberta-base with max_length=256 while keeping other best settings."
+    },
+    {
+      "id": 26,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 6,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.774468085106383,
+        "f1_macro": 0.7742954093444057,
+        "balanced_accuracy": 0.7742448330683624
+      },
+      "runtime_seconds": 261.0,
+      "notes": "best epoch 6; validation score per epoch [0.55319, 0.63085, 0.75532, 0.76915, 0.76383, 0.77447]",
+      "error": null,
+      "reason": "Best single model is roberta-base with lr=1e-05, epochs=5, batch_size=32, max_length=128 (experiment 21, accuracy 0.77234). Extending to 6 epochs may improve or reveal a better epoch, while changing epochs avoids repeating experiment 22."
+    },
+    {
+      "id": 27,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7787234042553192,
+        "f1_macro": 0.7786592765672263,
+        "balanced_accuracy": 0.7787516022810141
+      },
+      "runtime_seconds": 341.0,
+      "notes": "best epoch 4; validation score per epoch [0.67128, 0.77447, 0.77766, 0.77872, 0.7617, 0.76489, 0.76277, 0.76596]",
+      "error": null,
+      "reason": "Best model is roberta-base with lr 1e-05; experiment 26 improved to 0.77447 at epoch 6 and was still improving at the final epoch, so extending to 8 epochs may yield further gains."
+    },
+    {
+      "id": 28,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7702127659574468,
+        "f1_macro": 0.7701284762633651,
+        "balanced_accuracy": 0.7701864760688291
+      },
+      "runtime_seconds": 349.1,
+      "notes": "best epoch 4; validation score per epoch [0.64894, 0.74681, 0.75851, 0.77021, 0.76064, 0.76383, 0.75851, 0.75957]",
+      "error": null,
+      "reason": "Best single model is roberta-base with lr=1e-05, epochs=8, batch_size=32, max_length=128, pair_swap_augmentation=true (exp 27, accuracy 0.77872). RoBERTa runs show large seed variance (exp 21 vs exp 22), so re-running this strong configuration with a new seed may find a better model or provide a strong ensemble member."
+    },
+    {
+      "id": 29,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          27,
+          26,
+          21,
+          25,
+          28
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7840425531914894,
+        "f1_macro": 0.7839542864388914,
+        "balanced_accuracy": 0.7839989310577546
+      },
+      "runtime_seconds": 120.9,
+      "notes": "average of experiments [27, 26, 21, 25, 28]",
+      "error": null,
+      "reason": "Top roberta-base runs vary by seed and ensembling strong different roberta-base checkpoints may reduce variance and improve over the best single accuracy 0.77872. Members 27, 26, 21, 25, and 28 are the strongest transformer experiments."
+    },
+    {
+      "id": 30,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7702127659574468,
+        "f1_macro": 0.7701284762633651,
+        "balanced_accuracy": 0.7701864760688291
+      },
+      "runtime_seconds": 360.5,
+      "notes": "best epoch 4; validation score per epoch [0.64894, 0.74681, 0.75851, 0.77021, 0.76064, 0.76383, 0.75851, 0.75957]",
+      "error": null,
+      "reason": "Roberta-base with lr=1e-05 and 8 epochs is the best single model (exp27 0.77872). Max_length 256 has not been tried with 8 epochs for roberta; headlines can exceed 128 chars, so longer context may add signal. Try new seed 123 for diversity."
+    },
+    {
+      "id": 31,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7659574468085106,
+        "f1_macro": 0.7657496012759171,
+        "balanced_accuracy": 0.7656797068561775
+      },
+      "runtime_seconds": 354.4,
+      "notes": "best epoch 7; validation score per epoch [0.70957, 0.76383, 0.7617, 0.75957, 0.7617, 0.75745, 0.76596, 0.7617]",
+      "error": null,
+      "reason": "Best single model is roberta-base with lr 1e-5 and 8 epochs (exp27, 0.77872), and the best ensemble of five such roberta runs reaches 0.78404. Another seed of this strong configuration can add diversity for an improved ensemble."
+    },
+    {
+      "id": 32,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7861702127659574,
+        "f1_macro": 0.7859936502614764,
+        "balanced_accuracy": 0.7859284623990506
+      },
+      "runtime_seconds": 378.3,
+      "notes": "best epoch 3; validation score per epoch [0.75106, 0.78404, 0.78617, 0.76489, 0.76489, 0.76383, 0.76064, 0.75957]",
+      "error": null,
+      "reason": "Best single model is roberta-base with lr=1e-05, epochs=8, batch_size=32, max_length=128, pair_swap_augmentation=true (experiment 27: 0.77872). Re-running this strong configuration with a new random seed adds useful seed diversity for a future soft_voting_ensemble, since deep transformer results vary across seeds (e.g., experiments 27/28/31 ranged 0.76596-0.77872)."
+    },
+    {
+      "id": 33,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7755319148936171,
+        "f1_macro": 0.7754198281396668,
+        "balanced_accuracy": 0.7754338048455696
+      },
+      "runtime_seconds": 579.4,
+      "notes": "best epoch 3; validation score per epoch [0.7383, 0.75319, 0.77553, 0.76596, 0.76702, 0.76596, 0.76915, 0.7617]",
+      "error": null,
+      "reason": "Best single model is roberta-base 8 epochs lr=1e-05 batch=32 max_length=128 with pair swap (exp32, 0.78617). Transformer results vary by seed, so re-running this strong configuration with a new seed may improve or provide a strong member for ensembling."
+    },
+    {
+      "id": 34,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          32,
+          27,
+          26,
+          33,
+          21
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7861702127659574,
+        "f1_macro": 0.7859373990952133,
+        "balanced_accuracy": 0.7858288152405799
+      },
+      "runtime_seconds": 604.0,
+      "notes": "average of experiments [32, 27, 26, 33, 21]",
+      "error": null,
+      "reason": "Best single model is experiment 32 (0.78617). Ensembling strong roberta-base runs has improved over individual members before (experiment 29 reached 0.78404 from members <=0.77872). Include the new best with other top roberta-base runs to reduce variance and likely improve validation accuracy."
+    },
+    {
+      "id": 35,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 16,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7702127659574468,
+        "f1_macro": 0.7700868289103583,
+        "balanced_accuracy": 0.7700868289103583
+      },
+      "runtime_seconds": 572.7,
+      "notes": "best epoch 3; validation score per epoch [0.62128, 0.76064, 0.77021, 0.76915, 0.75957, 0.76277, 0.75319, 0.75426]",
+      "error": null,
+      "reason": "Best single model is roberta-base 8 epochs lr 1e-05 batch32 max128 (exp32, 0.78617). Exploring a smaller batch size and a new random seed around this configuration may improve generalization; batch16 is within catalog and should fit GPU."
+    },
+    {
+      "id": 36,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 4,
+        "learning_rate": 1.5e-05,
+        "batch_size": 32,
+        "max_length": 96,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7734042553191489,
+        "f1_macro": 0.773243863076531,
+        "balanced_accuracy": 0.7732053320288614
+      },
+      "runtime_seconds": 183.8,
+      "notes": "best epoch 4; validation score per epoch [0.6883, 0.77021, 0.77128, 0.7734]",
+      "error": null,
+      "reason": "Fallback after invalid LLM replies: Rule-based portfolio: transformer_finetune"
+    },
+    {
+      "id": 37,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.776595744680851,
+        "f1_macro": 0.7763679619349723,
+        "balanced_accuracy": 0.7762740115681293
+      },
+      "runtime_seconds": 344.0,
+      "notes": "best epoch 3; validation score per epoch [0.73723, 0.77021, 0.7766, 0.76489, 0.7734, 0.76915, 0.7617, 0.76809]",
+      "error": null,
+      "reason": "The best single model is roberta-base with lr=1e-05, epochs=8, batch_size=32, max_length=128, pair_swap_augmentation=true (experiment 32, accuracy 0.78617). Repeated runs of this configuration vary substantially with seed (0.76596-0.78617), so another seed is a strong candidate to find a better model and to improve a later ensemble."
+    },
+    {
+      "id": 38,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 1.5e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.776595744680851,
+        "f1_macro": 0.7763365421221515,
+        "balanced_accuracy": 0.7762241879888938
+      },
+      "runtime_seconds": 343.7,
+      "notes": "best epoch 6; validation score per epoch [0.49574, 0.4883, 0.55851, 0.65213, 0.76489, 0.7766, 0.75957, 0.76064]",
+      "error": null,
+      "reason": "Best individual is roberta-base with lr 1e-5, max_length 128, 8 epochs (exp32, 0.78617). Exp36 with lr 1.5e-5 and max_length 96 reached 0.7734, so trying lr 1.5e-5 with max_length 128 and 8 epochs may improve."
+    },
+    {
+      "id": 39,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 8,
+        "learning_rate": 7.5e-06,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": true
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7808510638297872,
+        "f1_macro": 0.7807706764363573,
+        "balanced_accuracy": 0.7808306043600162
+      },
+      "runtime_seconds": 343.8,
+      "notes": "best epoch 5; validation score per epoch [0.65426, 0.76809, 0.77021, 0.77766, 0.78085, 0.77553, 0.77234, 0.77234]",
+      "error": null,
+      "reason": "Best model is roberta-base with lr=1e-05, 8 epochs, max_length=128. Exploring a slightly lower learning rate (7.5e-06) in the same strong configuration may improve stability and validation accuracy, and adds a new seed for later ensembling."
+    },
+    {
+      "id": 40,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          32,
+          39,
+          27,
+          26,
+          21
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7893617021276595,
+        "f1_macro": 0.7891469355386881,
+        "balanced_accuracy": 0.7890469655175538
+      },
+      "runtime_seconds": 113.2,
+      "notes": "average of experiments [32, 39, 27, 26, 21]",
+      "error": null,
+      "reason": "Best individual is roberta-base exp32 at 0.78617; ensemble 34 tied but did not include exp39 (0.78085, lower LR). Trying a new soft-voting ensemble of strong diverse roberta runs may reduce variance and improve accuracy."
+    },
+    {
+      "id": 41,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          32,
+          39,
+          27,
+          26,
+          38
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7957446808510639,
+        "f1_macro": 0.7955364223405461,
+        "balanced_accuracy": 0.795433442492266
+      },
+      "runtime_seconds": 114.1,
+      "notes": "average of experiments [32, 39, 27, 26, 38]",
+      "error": null,
+      "reason": "Current best is soft_voting_ensemble exp40 (0.78936) using members [32,39,27,26,21]. Exp21 is the weakest member (0.77234). Exp38 is a stronger roberta-base run (0.7766) with a different learning rate (1.5e-05), so replacing exp21 with exp38 may improve the ensemble. Soft voting fits within the remaining ~2 minutes."
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Time limit reached",
+    "stop_condition": "time_limit_reached"
+  },
+  "selected": {
+    "experiment_id": 41,
+    "algorithm": "soft_voting_ensemble",
+    "parameters": {
+      "members": [
+        32,
+        39,
+        27,
+        26,
+        38
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.7957446808510639,
+      "f1_macro": 0.7955364223405461,
+      "balanced_accuracy": 0.795433442492266
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-091200-headlines-ec4b1a\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7645420792079208,
+    "f1_macro": 0.7645279903235926,
+    "balanced_accuracy": 0.7646262899184786
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 68,
+    "input_tokens": 432454,
+    "output_tokens": 246979,
+    "cost_rmb": "10.407208425504",
+    "budget_rmb": "20",
+    "unresolved_calls": 0,
+    "calls_booked_at_upper_bound": 0,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  }
+}

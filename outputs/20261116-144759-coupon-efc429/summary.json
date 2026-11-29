@@ -1,0 +1,3557 @@
+{
+  "run_id": "20261116-144759-coupon-efc429",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 128.4,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 500,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.02,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 100,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.001,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7536945812807881,
+        "f1_macro": 0.744154368431825,
+        "balanced_accuracy": 0.7411495057888781
+      },
+      "runtime_seconds": 63.4,
+      "notes": "searched 24 trials (6 pruned) in 62.9 s; chose {'learning_rate': 0.10652969374061308, 'max_leaf_nodes': 24, 'min_samples_leaf': 40, 'l2_regularization': 0.0013034020041485695}",
+      "error": null,
+      "reason": "No experiments have been run yet, so the first action should establish the strongest likely single-model baseline. Histogram gradient boosting has native categorical support, captures interactions among coupon/time/demographics, and is usually the best tabular model. A well-designed search over learning_rate, max_leaf_nodes, min_samples_leaf, and l2_regularization should find a strong setting while staying well within the 240-minute budget. The ordinal logistic regression candidate is a useful later diversity baseline but is unlikely to match boosting initially.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 24,
+          "trials_pruned": 6,
+          "trials_failed": 0,
+          "search_seconds": 62.9,
+          "cv_accuracy_of_fixed_parameters": 0.7302,
+          "best_cv_accuracy": 0.7313,
+          "best_cv_fold_scores": [
+            0.73688,
+            0.73023,
+            0.7268
+          ],
+          "best_parameters": {
+            "learning_rate": 0.10652969374061308,
+            "max_leaf_nodes": 24,
+            "min_samples_leaf": 40,
+            "l2_regularization": 0.0013034020041485695
+          },
+          "top_trials": [
+            {
+              "cv": 0.7313,
+              "parameters": {
+                "learning_rate": 0.10652969374061308,
+                "max_leaf_nodes": 24,
+                "min_samples_leaf": 40,
+                "l2_regularization": 0.0013034020041485695
+              }
+            },
+            {
+              "cv": 0.73093,
+              "parameters": {
+                "learning_rate": 0.10252007196445359,
+                "max_leaf_nodes": 37,
+                "min_samples_leaf": 38,
+                "l2_regularization": 0.0013701766285579722
+              }
+            },
+            {
+              "cv": 0.73032,
+              "parameters": {
+                "learning_rate": 0.12063255801336384,
+                "max_leaf_nodes": 37,
+                "min_samples_leaf": 31,
+                "l2_regularization": 0.001084996010350269
+              }
+            },
+            {
+              "cv": 0.7302,
+              "parameters": {
+                "learning_rate": 0.06,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 20,
+                "l2_regularization": 0.001
+              }
+            },
+            {
+              "cv": 0.72983,
+              "parameters": {
+                "learning_rate": 0.07421919869382551,
+                "max_leaf_nodes": 20,
+                "min_samples_leaf": 22,
+                "l2_regularization": 0.0013636976141186618
+              }
+            }
+          ],
+          "parameter_importance": {
+            "l2_regularization": 0.448,
+            "learning_rate": 0.383,
+            "min_samples_leaf": 0.159,
+            "max_leaf_nodes": 0.01
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.878,
+          "validation_accuracy": 0.7537,
+          "generalization_gap": 0.1243
+        },
+        "recall_per_class": {
+          "0": 0.6495,
+          "1": 0.8328
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              569,
+              307
+            ],
+            [
+              193,
+              961
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7756,
+          "mean_when_wrong": 0.6805
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1218
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0518
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0385
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0343
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0292
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.025
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0227
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0152
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.012
+          },
+          {
+            "column": "age",
+            "score_drop": 0.011
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0082
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.006
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6308,
+            "gap_to_overall": -0.1229
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6774,
+            "gap_to_overall": -0.0763
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.7012,
+            "gap_to_overall": -0.0524
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.7065,
+            "gap_to_overall": -0.0472
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.708,
+            "gap_to_overall": -0.0457
+          },
+          {
+            "column": "income",
+            "value": "$50000 - $62499",
+            "rows": 269,
+            "accuracy": 0.7138,
+            "gap_to_overall": -0.0399
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.1065,
+        "max_iter": 800,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 40,
+        "l2_regularization": 0.0013,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    df = df.copy()\n    age_map = {'below21': 18, '21': 21, '26': 26, '31': 31, '36': 36, '41': 41, '46': 46, '50plus': 55}\n    income_map = {'Less than $12500': 10000, '$12500 - $24999': 18750, '$25000 - $37499': 31250, '$37500 - $49999': 43750, '$50000 - $62499': 56250, '$62500 - $74999': 68750, '$75000 - $87499': 81250, '$87500 - $99999': 93750, '$100000 or More': 110000}\n    freq_map = {'never': 0, 'less1': 0.5, '1~3': 2, '4~8': 6, 'gt8': 10}\n    time_map = {'7AM': 7, '10AM': 10, '2PM': 14, '6PM': 18, '10PM': 22}\n    df['age_ord'] = df['age'].map(age_map).astype(float)\n    df['income_ord'] = df['income'].map(income_map).astype(float)\n    df['time_hour'] = df['time'].map(time_map).astype(float)\n    for col in ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']:\n        df[col + '_ord'] = df[col].map(freq_map).astype(float)\n    df['expiration_hours'] = df['expiration'].map({'1d': 24, '2h': 2}).astype(float)\n    df['is_retired'] = (df['occupation'] == 'Retired').astype(int)\n    df['is_student'] = (df['occupation'] == 'Student').astype(int)\n    df['is_high_income'] = df['income'].isin(['$87500 - $99999', '$100000 or More']).astype(int)\n    df['is_rest20_50'] = (df['coupon'] == 'Restaurant(20-50)').astype(int)\n    df['coupon_time'] = df['coupon'] + '_' + df['time']\n    df = df.drop(columns=['toCoupon_GEQ5min'])\n    return df",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.02,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 100,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.0005,
+            "high": 5.0,
+            "log": true
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7408866995073892,
+        "f1_macro": 0.7311667150062036,
+        "balanced_accuracy": 0.7285093342196687
+      },
+      "runtime_seconds": 59.1,
+      "notes": "searched 17 trials (13 pruned) in 57.9 s; chose {'learning_rate': 0.04865218834723861, 'max_leaf_nodes': 44, 'min_samples_leaf': 19, 'l2_regularization': 0.6744652361408652, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Current best histGB 0.7537 has overfitting and weak slices. The proposed feature engineering is promising but drops original categoricals; I keep them and add ordinal encodings, expiration_hours, weak-slice flags, and coupon_time interaction (MI 0.059 vs coupon 0.037). Searching histGB with these features directly targets the best model and known errors; extra_trees/MLP are diversity plays for later ensembling, lower immediate expected gain.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 17,
+          "trials_pruned": 13,
+          "trials_failed": 0,
+          "search_seconds": 57.9,
+          "cv_accuracy_of_fixed_parameters": 0.72699,
+          "best_cv_accuracy": 0.73167,
+          "best_cv_fold_scores": [
+            0.72875,
+            0.7306,
+            0.73567
+          ],
+          "best_parameters": {
+            "learning_rate": 0.04865218834723861,
+            "max_leaf_nodes": 44,
+            "min_samples_leaf": 19,
+            "l2_regularization": 0.6744652361408652,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.73167,
+              "parameters": {
+                "learning_rate": 0.04865218834723861,
+                "max_leaf_nodes": 44,
+                "min_samples_leaf": 19,
+                "l2_regularization": 0.6744652361408652,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73032,
+              "parameters": {
+                "learning_rate": 0.030786445488712316,
+                "max_leaf_nodes": 51,
+                "min_samples_leaf": 19,
+                "l2_regularization": 0.011935225635850562,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.7297,
+              "parameters": {
+                "learning_rate": 0.0370207925252794,
+                "max_leaf_nodes": 52,
+                "min_samples_leaf": 30,
+                "l2_regularization": 0.10179019070718474,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.72909,
+              "parameters": {
+                "learning_rate": 0.02352257287323083,
+                "max_leaf_nodes": 41,
+                "min_samples_leaf": 15,
+                "l2_regularization": 0.06334672560325497,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.72884,
+              "parameters": {
+                "learning_rate": 0.03715999648145394,
+                "max_leaf_nodes": 51,
+                "min_samples_leaf": 33,
+                "l2_regularization": 0.0012665763551409136,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.975,
+            "max_leaf_nodes": 0.014,
+            "l2_regularization": 0.009,
+            "learning_rate": 0.001,
+            "class_weight": 0.0
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8695,
+          "validation_accuracy": 0.7409,
+          "generalization_gap": 0.1286
+        },
+        "recall_per_class": {
+          "0": 0.6381,
+          "1": 0.8189
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              559,
+              317
+            ],
+            [
+              209,
+              945
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7558,
+          "mean_when_wrong": 0.6633
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_time",
+            "score_drop": 0.141
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0388
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0205
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.019
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0135
+          },
+          {
+            "column": "income",
+            "score_drop": 0.009
+          },
+          {
+            "column": "education",
+            "score_drop": 0.007
+          },
+          {
+            "column": "coupon",
+            "score_drop": 0.0063
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0053
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.005
+          },
+          {
+            "column": "CoffeeHouse_ord",
+            "score_drop": 0.004
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.004
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ15min",
+              "is_retired",
+              "is_student",
+              "is_high_income",
+              "is_rest20_50",
+              "direction_opp",
+              "has_children",
+              "toCoupon_GEQ25min",
+              "gender",
+              "time",
+              "CarryAway_ord",
+              "Restaurant20To50_ord",
+              "expiration_hours"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6615,
+            "gap_to_overall": -0.0793
+          },
+          {
+            "column": "occupation",
+            "value": "Business & Financial",
+            "rows": 92,
+            "accuracy": 0.6739,
+            "gap_to_overall": -0.067
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6805,
+            "gap_to_overall": -0.0604
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6848,
+            "gap_to_overall": -0.0561
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6921,
+            "gap_to_overall": -0.0488
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6935,
+            "gap_to_overall": -0.0473
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0956,
+          "validation_accuracy_of_average": 0.7493
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "max_depth": {
+            "low": 0,
+            "high": 32,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 1,
+            "high": 50,
+            "log": false
+          },
+          "max_features": {
+            "low": 0.1,
+            "high": 0.8,
+            "log": false
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7398278038969361,
+        "balanced_accuracy": 0.7363706148160458
+      },
+      "runtime_seconds": 115.6,
+      "notes": "searched 16 trials (14 pruned) in 110.6 s; chose {'max_depth': 25, 'min_samples_leaf': 2, 'max_features': 0.167237034465234, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Exp1 histGB is best at 0.7537; Exp2's hand-crafted ordinal/interaction features lowered validation to 0.7409, so I will not reuse that feature code. The next highest-value move is a strong, diverse tree model for later soft voting. Random forest on the original features is likely to reach ~0.73-0.75 and can disagree with boosting in useful ways. A 30-trial search over max_depth, min_samples_leaf, max_features, and class_weight is well within the remaining time and should find a solid RF setting.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 16,
+          "trials_pruned": 14,
+          "trials_failed": 0,
+          "search_seconds": 110.6,
+          "cv_accuracy_of_fixed_parameters": 0.74141,
+          "best_cv_accuracy": 0.74165,
+          "best_cv_fold_scores": [
+            0.73984,
+            0.73503,
+            0.75009
+          ],
+          "best_parameters": {
+            "max_depth": 25,
+            "min_samples_leaf": 2,
+            "max_features": 0.167237034465234,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.74165,
+              "parameters": {
+                "max_depth": 25,
+                "min_samples_leaf": 2,
+                "max_features": 0.167237034465234,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.74141,
+              "parameters": {
+                "max_depth": 0,
+                "min_samples_leaf": 1,
+                "max_features": 0.3,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.735,
+              "parameters": {
+                "max_depth": 12,
+                "min_samples_leaf": 2,
+                "max_features": 0.24620499587678094,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73167,
+              "parameters": {
+                "max_depth": 27,
+                "min_samples_leaf": 6,
+                "max_features": 0.4790485782016501,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.7302,
+              "parameters": {
+                "max_depth": 12,
+                "min_samples_leaf": 2,
+                "max_features": 0.1596719366090097,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.948,
+            "max_features": 0.041,
+            "max_depth": 0.008,
+            "class_weight": 0.003
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.962,
+          "validation_accuracy": 0.7512,
+          "generalization_gap": 0.2108
+        },
+        "recall_per_class": {
+          "0": 0.6279,
+          "1": 0.8449
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              550,
+              326
+            ],
+            [
+              179,
+              975
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7238,
+          "mean_when_wrong": 0.6344
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1352
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0618
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0345
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0302
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0182
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.009
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0085
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0082
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0075
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0062
+          },
+          {
+            "column": "has_children",
+            "score_drop": 0.0052
+          },
+          {
+            "column": "direction_same",
+            "score_drop": 0.0047
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6902,
+            "gap_to_overall": -0.061
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.7016,
+            "gap_to_overall": -0.0496
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.7073,
+            "gap_to_overall": -0.0439
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.7119,
+            "gap_to_overall": -0.0394
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.7133,
+            "gap_to_overall": -0.0379
+          },
+          {
+            "column": "age",
+            "value": "21",
+            "rows": 451,
+            "accuracy": 0.714,
+            "gap_to_overall": -0.0373
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1207,
+          "validation_accuracy_of_average": 0.7576
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          1,
+          3
+        ]
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7576354679802956,
+        "f1_macro": 0.7474330094101915,
+        "balanced_accuracy": 0.7440657075251458
+      },
+      "runtime_seconds": 1.5,
+      "notes": "average of experiments [1, 3]",
+      "error": null,
+      "reason": "The versus_best diagnostic for experiment 3 shows that averaging the predictions of experiments 1 and 3 yields validation accuracy 0.7576, beating the current best single model (0.7537), with 12.1% prediction disagreement. This is a low-risk, no-training improvement and directly follows the soft_voting_ensemble guidance.",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.923,
+          "validation_accuracy": 0.7576,
+          "generalization_gap": 0.1654
+        },
+        "recall_per_class": {
+          "0": 0.645,
+          "1": 0.8432
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              565,
+              311
+            ],
+            [
+              181,
+              973
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7447,
+          "mean_when_wrong": 0.6504
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1322
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0585
+          },
+          {
+            "column": "time",
+            "score_drop": 0.036
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.034
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0235
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.019
+          },
+          {
+            "column": "income",
+            "score_drop": 0.014
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0125
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0117
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0092
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0072
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0072
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp",
+              "toCoupon_GEQ25min"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6769,
+            "gap_to_overall": -0.0807
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6935,
+            "gap_to_overall": -0.0641
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6957,
+            "gap_to_overall": -0.062
+          },
+          {
+            "column": "occupation",
+            "value": "Arts Design Entertainment Sports & Media",
+            "rows": 110,
+            "accuracy": 0.7091,
+            "gap_to_overall": -0.0485
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.7137,
+            "gap_to_overall": -0.0439
+          },
+          {
+            "column": "income",
+            "value": "$50000 - $62499",
+            "rows": 269,
+            "accuracy": 0.7175,
+            "gap_to_overall": -0.0402
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0463,
+          "validation_accuracy_of_average": 0.7557
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "mlp",
+      "parameters": {
+        "hidden_units": 128,
+        "hidden_layers": 2,
+        "alpha": 0.0001,
+        "learning_rate": 0.001,
+        "max_epochs": 100
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "hidden_units": {
+            "low": 32,
+            "high": 256,
+            "log": false
+          },
+          "hidden_layers": {
+            "low": 1,
+            "high": 3,
+            "log": false
+          },
+          "alpha": {
+            "low": 1e-06,
+            "high": 1.0,
+            "log": true
+          },
+          "learning_rate": {
+            "low": 0.0001,
+            "high": 0.01,
+            "log": true
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7187192118226601,
+        "f1_macro": 0.7072977215973641,
+        "balanced_accuracy": 0.7048869130995623
+      },
+      "runtime_seconds": 45.3,
+      "notes": "searched 9 trials (11 pruned) in 44.6 s; chose {'hidden_units': 45, 'hidden_layers': 1, 'alpha': 9.030268830961623e-06, 'learning_rate': 0.009165807417749104}",
+      "error": null,
+      "reason": "Current best is soft voting of histGB and RF at 0.7576; single models plateau around 0.75 and Exp2 feature engineering hurt, so the main lever is adding a diverse model for later ensembling. Among candidates, ExtraTrees is likely too correlated with RF, logistic may be too weak, while MLP learns non-linear boundaries differently from trees and should be strong enough to lift a 3-member soft vote. Search over hidden_units, hidden_layers, alpha, and learning_rate; original features only.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 9,
+          "trials_pruned": 11,
+          "trials_failed": 0,
+          "search_seconds": 44.6,
+          "cv_accuracy_of_fixed_parameters": 0.71332,
+          "best_cv_accuracy": 0.71578,
+          "best_cv_fold_scores": [
+            0.71988,
+            0.70916,
+            0.7183
+          ],
+          "best_parameters": {
+            "hidden_units": 45,
+            "hidden_layers": 1,
+            "alpha": 9.030268830961623e-06,
+            "learning_rate": 0.009165807417749104
+          },
+          "top_trials": [
+            {
+              "cv": 0.71578,
+              "parameters": {
+                "hidden_units": 45,
+                "hidden_layers": 1,
+                "alpha": 9.030268830961623e-06,
+                "learning_rate": 0.009165807417749104
+              }
+            },
+            {
+              "cv": 0.71393,
+              "parameters": {
+                "hidden_units": 94,
+                "hidden_layers": 1,
+                "alpha": 1.6036349190911817e-06,
+                "learning_rate": 0.0014822416892437927
+              }
+            },
+            {
+              "cv": 0.71332,
+              "parameters": {
+                "hidden_units": 128,
+                "hidden_layers": 2,
+                "alpha": 0.0001,
+                "learning_rate": 0.001
+              }
+            },
+            {
+              "cv": 0.7074,
+              "parameters": {
+                "hidden_units": 67,
+                "hidden_layers": 1,
+                "alpha": 2.231010801867921e-06,
+                "learning_rate": 0.005399484409787433
+              }
+            },
+            {
+              "cv": 0.70666,
+              "parameters": {
+                "hidden_units": 167,
+                "hidden_layers": 3,
+                "alpha": 1.3289448722869189e-06,
+                "learning_rate": 0.008706020878304856
+              }
+            }
+          ],
+          "parameter_importance": {
+            "hidden_units": 0.361,
+            "learning_rate": 0.346,
+            "alpha": 0.284,
+            "hidden_layers": 0.009
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.845,
+          "validation_accuracy": 0.7187,
+          "generalization_gap": 0.1263
+        },
+        "recall_per_class": {
+          "0": 0.6039,
+          "1": 0.8059
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              529,
+              347
+            ],
+            [
+              224,
+              930
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8347,
+          "mean_when_wrong": 0.7389
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1125
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0508
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0255
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0223
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0203
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0195
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0115
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.011
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0085
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0078
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0065
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.005
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_same"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6154,
+            "gap_to_overall": -0.1033
+          },
+          {
+            "column": "occupation",
+            "value": "Business & Financial",
+            "rows": 92,
+            "accuracy": 0.6196,
+            "gap_to_overall": -0.0992
+          },
+          {
+            "column": "occupation",
+            "value": "Office & Administrative Support",
+            "rows": 92,
+            "accuracy": 0.6413,
+            "gap_to_overall": -0.0774
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6556,
+            "gap_to_overall": -0.0631
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.6685,
+            "gap_to_overall": -0.0502
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.67,
+            "gap_to_overall": -0.0487
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.1522,
+          "validation_accuracy_of_average": 0.7419
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "max_depth": {
+            "low": 0,
+            "high": 32,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 1,
+            "high": 50,
+            "log": false
+          },
+          "max_features": {
+            "low": 0.1,
+            "high": 0.8,
+            "log": false
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7482758620689656,
+        "f1_macro": 0.7375163177739559,
+        "balanced_accuracy": 0.7343209642062947
+      },
+      "runtime_seconds": 181.4,
+      "notes": "searched 22 trials (8 pruned) in 175.5 s; chose {'max_depth': 17, 'min_samples_leaf': 2, 'max_features': 0.18209526068141219, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Current best is soft_voting_ensemble of histGB (exp1) and RF (exp3) at 0.7576. MLP was weak (0.7187) and averaging it with the best lowered accuracy to 0.7419, so weak diverse models can hurt. ExtraTrees is the strongest untried model family: it should reach roughly RF-level accuracy (~0.75) while adding tree diversity beyond RF/histGB, and a later 3-member soft vote may improve on 0.7576. A search over max_depth, min_samples_leaf, max_features, and class_weight is cheap (~2 min) and uses original features only, since exp2's feature engineering hurt.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 22,
+          "trials_pruned": 8,
+          "trials_failed": 0,
+          "search_seconds": 175.5,
+          "cv_accuracy_of_fixed_parameters": 0.73229,
+          "best_cv_accuracy": 0.74239,
+          "best_cv_fold_scores": [
+            0.73984,
+            0.73614,
+            0.7512
+          ],
+          "best_parameters": {
+            "max_depth": 17,
+            "min_samples_leaf": 2,
+            "max_features": 0.18209526068141219,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.74239,
+              "parameters": {
+                "max_depth": 17,
+                "min_samples_leaf": 2,
+                "max_features": 0.18209526068141219,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73845,
+              "parameters": {
+                "max_depth": 27,
+                "min_samples_leaf": 1,
+                "max_features": 0.175887268662817,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73845,
+              "parameters": {
+                "max_depth": 15,
+                "min_samples_leaf": 3,
+                "max_features": 0.26073136479617526,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73808,
+              "parameters": {
+                "max_depth": 18,
+                "min_samples_leaf": 1,
+                "max_features": 0.2124541464973414,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.73771,
+              "parameters": {
+                "max_depth": 12,
+                "min_samples_leaf": 2,
+                "max_features": 0.24620499587678094,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.812,
+            "max_features": 0.159,
+            "max_depth": 0.028,
+            "class_weight": 0.001
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.978,
+          "validation_accuracy": 0.7483,
+          "generalization_gap": 0.2297
+        },
+        "recall_per_class": {
+          "0": 0.6324,
+          "1": 0.8362
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              554,
+              322
+            ],
+            [
+              189,
+              965
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7461,
+          "mean_when_wrong": 0.6496
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1337
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0565
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0335
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0287
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0217
+          },
+          {
+            "column": "income",
+            "score_drop": 0.012
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0097
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0065
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0052
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0047
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0042
+          },
+          {
+            "column": "education",
+            "score_drop": 0.004
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_same"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6793,
+            "gap_to_overall": -0.0689
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6829,
+            "gap_to_overall": -0.0653
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6923,
+            "gap_to_overall": -0.056
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6935,
+            "gap_to_overall": -0.0547
+          },
+          {
+            "column": "income",
+            "value": "$50000 - $62499",
+            "rows": 269,
+            "accuracy": 0.6952,
+            "gap_to_overall": -0.0531
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.0506
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.0764,
+          "validation_accuracy_of_average": 0.7507
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 800,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.02,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 20,
+            "high": 200,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.001,
+            "high": 20.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7472906403940887,
+        "f1_macro": 0.7420628581067074,
+        "balanced_accuracy": 0.7417044546267499
+      },
+      "runtime_seconds": 21.4,
+      "notes": "searched 14 trials (16 pruned) in 20.9 s; chose {'learning_rate': 0.06106013349764769, 'max_leaf_nodes': 40, 'min_samples_leaf': 37, 'l2_regularization': 0.004650710619165515}",
+      "error": null,
+      "reason": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576, but both under-predict class 0: exp1 recall 0.6495 vs 0.8328 for class 1, and exp3 recall 0.6279 vs 0.8449. ExtraTrees and MLP did not improve the ensemble, so diversity gains are exhausted. The strongest single model is histGB (0.7537), and balanced class weights with stronger regularization directly target the class-0 under-recall while the search tunes regularization to avoid overcorrecting. This is more promising than balanced RF because histGB is stronger and less overfit, and more promising than logistic regression, which is likely too weak.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 14,
+          "trials_pruned": 16,
+          "trials_failed": 0,
+          "search_seconds": 20.9,
+          "cv_accuracy_of_fixed_parameters": 0.72441,
+          "best_cv_accuracy": 0.72822,
+          "best_cv_fold_scores": [
+            0.73947,
+            0.72616,
+            0.71904
+          ],
+          "best_parameters": {
+            "learning_rate": 0.06106013349764769,
+            "max_leaf_nodes": 40,
+            "min_samples_leaf": 37,
+            "l2_regularization": 0.004650710619165515
+          },
+          "top_trials": [
+            {
+              "cv": 0.72822,
+              "parameters": {
+                "learning_rate": 0.06106013349764769,
+                "max_leaf_nodes": 40,
+                "min_samples_leaf": 37,
+                "l2_regularization": 0.004650710619165515
+              }
+            },
+            {
+              "cv": 0.72712,
+              "parameters": {
+                "learning_rate": 0.13501139270492016,
+                "max_leaf_nodes": 38,
+                "min_samples_leaf": 44,
+                "l2_regularization": 0.05916849831599749
+              }
+            },
+            {
+              "cv": 0.72687,
+              "parameters": {
+                "learning_rate": 0.0798261175712336,
+                "max_leaf_nodes": 48,
+                "min_samples_leaf": 23,
+                "l2_regularization": 14.846065326863522
+              }
+            },
+            {
+              "cv": 0.72662,
+              "parameters": {
+                "learning_rate": 0.07212780762572556,
+                "max_leaf_nodes": 28,
+                "min_samples_leaf": 24,
+                "l2_regularization": 0.0018501202629601994
+              }
+            },
+            {
+              "cv": 0.72441,
+              "parameters": {
+                "learning_rate": 0.06,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 40,
+                "l2_regularization": 0.001
+              }
+            }
+          ],
+          "parameter_importance": {
+            "max_leaf_nodes": 0.687,
+            "min_samples_leaf": 0.217,
+            "learning_rate": 0.053,
+            "l2_regularization": 0.043
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.864,
+          "validation_accuracy": 0.7473,
+          "generalization_gap": 0.1167
+        },
+        "recall_per_class": {
+          "0": 0.7009,
+          "1": 0.7825
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              614,
+              262
+            ],
+            [
+              251,
+              903
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7459,
+          "mean_when_wrong": 0.6608
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1375
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0513
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0445
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0425
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0263
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0253
+          },
+          {
+            "column": "income",
+            "score_drop": 0.015
+          },
+          {
+            "column": "age",
+            "score_drop": 0.014
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.014
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0088
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.007
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.007
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.629,
+            "gap_to_overall": -0.1183
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6462,
+            "gap_to_overall": -0.1011
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6739,
+            "gap_to_overall": -0.0734
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6805,
+            "gap_to_overall": -0.0668
+          },
+          {
+            "column": "occupation",
+            "value": "Legal",
+            "rows": 44,
+            "accuracy": 0.6818,
+            "gap_to_overall": -0.0655
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.684,
+            "gap_to_overall": -0.0633
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.0803,
+          "validation_accuracy_of_average": 0.7562
+        }
+      }
+    },
+    {
+      "id": 8,
+      "algorithm": "logistic_regression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "C": {
+            "low": 0.001,
+            "high": 100.0,
+            "log": true
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 10
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6650246305418719,
+        "f1_macro": 0.6504877574500494,
+        "balanced_accuracy": 0.6492723344649938
+      },
+      "runtime_seconds": 6.3,
+      "notes": "searched 14 trials (16 pruned) in 6.2 s; chose {'C': 0.05767210213530601, 'class_weight': 'none'}",
+      "error": null,
+      "reason": "Best is soft_voting_ensemble exp1+exp3 at 0.7576. Single models plateau around 0.75, and MLP, ExtraTrees, and balanced histGB did not improve the ensemble. Logistic regression is the only untested model family and may add linear diversity to the ensemble. The other candidates re-tune existing models in regions already explored: exp1 search favored very low l2_regularization, and exp3 search favored min_samples_leaf 1-6, so stronger regularization or higher min_samples_leaf is unlikely to help. Logistic is cheap and, if it reaches ~0.73-0.74 with decorrelated errors, a later soft vote may improve; if not, it costs little. Using original features because exp2 feature engineering hurt.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 14,
+          "trials_pruned": 16,
+          "trials_failed": 0,
+          "search_seconds": 6.2,
+          "cv_accuracy_of_fixed_parameters": 0.67044,
+          "best_cv_accuracy": 0.67328,
+          "best_cv_fold_scores": [
+            0.68293,
+            0.66075,
+            0.67616
+          ],
+          "best_parameters": {
+            "C": 0.05767210213530601,
+            "class_weight": "none"
+          },
+          "top_trials": [
+            {
+              "cv": 0.67328,
+              "parameters": {
+                "C": 0.05767210213530601,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.67279,
+              "parameters": {
+                "C": 0.05704566204262226,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.67266,
+              "parameters": {
+                "C": 0.07645040265225272,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.67242,
+              "parameters": {
+                "C": 0.0745934328572655,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.67229,
+              "parameters": {
+                "C": 0.06951338995815909,
+                "class_weight": "none"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "C": 0.995,
+            "class_weight": 0.005
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.6815,
+          "validation_accuracy": 0.665,
+          "generalization_gap": 0.0165
+        },
+        "recall_per_class": {
+          "0": 0.5342,
+          "1": 0.7643
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              468,
+              408
+            ],
+            [
+              272,
+              882
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6911,
+          "mean_when_wrong": 0.6366
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.083
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0247
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.016
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0032
+          },
+          {
+            "column": "toCoupon_GEQ5min",
+            "score_drop": 0.0
+          },
+          {
+            "column": "temperature",
+            "score_drop": -0.0003
+          },
+          {
+            "column": "direction_opp",
+            "score_drop": -0.0003
+          },
+          {
+            "column": "gender",
+            "score_drop": -0.0005
+          },
+          {
+            "column": "direction_same",
+            "score_drop": -0.0005
+          },
+          {
+            "column": "Bar",
+            "score_drop": -0.001
+          },
+          {
+            "column": "has_children",
+            "score_drop": -0.0013
+          },
+          {
+            "column": "income",
+            "score_drop": -0.0013
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "temperature",
+              "direction_opp",
+              "gender",
+              "direction_same",
+              "Bar",
+              "has_children",
+              "income",
+              "toCoupon_GEQ25min",
+              "RestaurantLessThan20",
+              "maritalStatus",
+              "CarryAway",
+              "time",
+              "age",
+              "toCoupon_GEQ15min",
+              "education",
+              "occupation"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Bar",
+            "value": "gt8",
+            "rows": 67,
+            "accuracy": 0.5224,
+            "gap_to_overall": -0.1426
+          },
+          {
+            "column": "coupon",
+            "value": "Bar",
+            "rows": 310,
+            "accuracy": 0.571,
+            "gap_to_overall": -0.0941
+          },
+          {
+            "column": "occupation",
+            "value": "Legal",
+            "rows": 44,
+            "accuracy": 0.5909,
+            "gap_to_overall": -0.0741
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.5967,
+            "gap_to_overall": -0.0683
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "gt8",
+            "rows": 50,
+            "accuracy": 0.6,
+            "gap_to_overall": -0.065
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6048,
+            "gap_to_overall": -0.0602
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2158,
+          "validation_accuracy_of_average": 0.7345
+        }
+      }
+    },
+    {
+      "id": 9,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 10,
+        "max_features": 0.3,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "max_depth": {
+            "low": 8,
+            "high": 32,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 1,
+            "high": 50,
+            "log": false
+          },
+          "max_features": {
+            "low": 0.1,
+            "high": 0.5,
+            "log": false
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 15
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7487684729064039,
+        "f1_macro": 0.7421178172600971,
+        "balanced_accuracy": 0.7406667695448825
+      },
+      "runtime_seconds": 65.8,
+      "notes": "searched 9 trials (11 pruned) in 61.1 s; chose {'max_depth': 22, 'min_samples_leaf': 2, 'max_features': 0.3538991670715419}",
+      "error": null,
+      "reason": "Best is soft vote exp1+exp3 at 0.7576. Existing single models plateau around 0.75 and class-0 recall is weak (RF 0.6279). Balanced histGB (exp7) improved class-0 recall to 0.7009 but lost accuracy (0.7473), and averaging it with best gives 0.7562, so a 3-member vote with exp7 is unlikely to beat best. Feature engineering hurt in exp2 and new feature MI is low. A tuned balanced random forest is the most plausible remaining lever: RF has the lowest class-0 recall, so balanced weighting may gain more class-0 correct than it loses class-1, and a search over regularization can avoid overcorrecting.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 9,
+          "trials_pruned": 11,
+          "trials_failed": 0,
+          "search_seconds": 61.1,
+          "cv_accuracy_of_fixed_parameters": 0.71751,
+          "best_cv_accuracy": 0.73562,
+          "best_cv_fold_scores": [
+            0.73688,
+            0.72912,
+            0.74085
+          ],
+          "best_parameters": {
+            "max_depth": 22,
+            "min_samples_leaf": 2,
+            "max_features": 0.3538991670715419
+          },
+          "top_trials": [
+            {
+              "cv": 0.73562,
+              "parameters": {
+                "max_depth": 22,
+                "min_samples_leaf": 2,
+                "max_features": 0.3538991670715419
+              }
+            },
+            {
+              "cv": 0.73451,
+              "parameters": {
+                "max_depth": 28,
+                "min_samples_leaf": 1,
+                "max_features": 0.30383503985546345
+              }
+            },
+            {
+              "cv": 0.73439,
+              "parameters": {
+                "max_depth": 25,
+                "min_samples_leaf": 2,
+                "max_features": 0.4879639408647978
+              }
+            },
+            {
+              "cv": 0.73414,
+              "parameters": {
+                "max_depth": 16,
+                "min_samples_leaf": 2,
+                "max_features": 0.3368258376929201
+              }
+            },
+            {
+              "cv": 0.73402,
+              "parameters": {
+                "max_depth": 27,
+                "min_samples_leaf": 2,
+                "max_features": 0.40732836597812816
+              }
+            }
+          ],
+          "parameter_importance": {
+            "max_features": 0.456,
+            "max_depth": 0.318,
+            "min_samples_leaf": 0.227
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.976,
+          "validation_accuracy": 0.7488,
+          "generalization_gap": 0.2272
+        },
+        "recall_per_class": {
+          "0": 0.6815,
+          "1": 0.7998
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              597,
+              279
+            ],
+            [
+              231,
+              923
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7383,
+          "mean_when_wrong": 0.6433
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1397
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0578
+          },
+          {
+            "column": "time",
+            "score_drop": 0.037
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.037
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.022
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0127
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0107
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.01
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0087
+          },
+          {
+            "column": "education",
+            "score_drop": 0.008
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.007
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0065
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0902
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.6667,
+            "gap_to_overall": -0.0821
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6848,
+            "gap_to_overall": -0.064
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.0511
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.7034,
+            "gap_to_overall": -0.0454
+          },
+          {
+            "column": "education",
+            "value": "Bachelors degree",
+            "rows": 712,
+            "accuracy": 0.7093,
+            "gap_to_overall": -0.0395
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.0867,
+          "validation_accuracy_of_average": 0.7532
+        }
+      }
+    },
+    {
+      "id": 10,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.1065,
+        "max_iter": 500,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 40,
+        "l2_regularization": 0.0013,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    df = df.copy()\n    freq_map = {'never': 0, 'less1': 0.5, '1~3': 2, '4~8': 6, 'gt8': 10}\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for col in freq_cols:\n        df[col + '_ord'] = df[col].map(freq_map).astype(float).fillna(-1)\n    conds = [\n        df['coupon'] == 'Bar',\n        df['coupon'] == 'Coffee House',\n        df['coupon'] == 'Carry out & Take away',\n        df['coupon'] == 'Restaurant(<20)',\n        df['coupon'] == 'Restaurant(20-50)',\n    ]\n    choices = [\n        df['Bar_ord'],\n        df['CoffeeHouse_ord'],\n        df['CarryAway_ord'],\n        df['RestaurantLessThan20_ord'],\n        df['Restaurant20To50_ord'],\n    ]\n    df['coupon_visit_freq'] = np.select(conds, choices, default=-1)\n    df['coupon_visit_never'] = (df['coupon_visit_freq'] == 0).astype(int)\n    df = df.drop(columns=[col + '_ord' for col in freq_cols])\n    return df",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.02,
+            "high": 0.2,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 8,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 10,
+            "high": 100,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.001,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 20
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7630541871921183,
+        "f1_macro": 0.7528232444319223,
+        "balanced_accuracy": 0.749244240798335
+      },
+      "runtime_seconds": 30.2,
+      "notes": "searched 18 trials (12 pruned) in 29.5 s; chose {'learning_rate': 0.06262296750467167, 'max_leaf_nodes': 57, 'min_samples_leaf': 32, 'l2_regularization': 0.6012480646480428}",
+      "error": null,
+      "reason": "Best is still soft vote exp1+exp3 at 0.7576. The proposed targeted feature coupon_visit_freq has mutual information 0.064, much higher than the strongest original column coupon (0.0365), and directly encodes the coupon-venue frequency interaction that permutation importance shows dominates. HistGradientBoosting is the strongest single model and less overfit than RF, so testing this feature with a histGB search is the most promising remaining lever. The soft vote exp1+exp3+exp7 candidate is unlikely to beat best because its versus_best average was only 0.7562.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 18,
+          "trials_pruned": 12,
+          "trials_failed": 0,
+          "search_seconds": 29.5,
+          "cv_accuracy_of_fixed_parameters": 0.73475,
+          "best_cv_accuracy": 0.74424,
+          "best_cv_fold_scores": [
+            0.74612,
+            0.74242,
+            0.74418
+          ],
+          "best_parameters": {
+            "learning_rate": 0.06262296750467167,
+            "max_leaf_nodes": 57,
+            "min_samples_leaf": 32,
+            "l2_regularization": 0.6012480646480428
+          },
+          "top_trials": [
+            {
+              "cv": 0.74424,
+              "parameters": {
+                "learning_rate": 0.06262296750467167,
+                "max_leaf_nodes": 57,
+                "min_samples_leaf": 32,
+                "l2_regularization": 0.6012480646480428
+              }
+            },
+            {
+              "cv": 0.74387,
+              "parameters": {
+                "learning_rate": 0.06898533281571598,
+                "max_leaf_nodes": 52,
+                "min_samples_leaf": 31,
+                "l2_regularization": 1.2872510755747504
+              }
+            },
+            {
+              "cv": 0.74387,
+              "parameters": {
+                "learning_rate": 0.0827754762445602,
+                "max_leaf_nodes": 49,
+                "min_samples_leaf": 49,
+                "l2_regularization": 0.813570138689164
+              }
+            },
+            {
+              "cv": 0.74313,
+              "parameters": {
+                "learning_rate": 0.057161021316138726,
+                "max_leaf_nodes": 52,
+                "min_samples_leaf": 28,
+                "l2_regularization": 0.11400863701127326
+              }
+            },
+            {
+              "cv": 0.74313,
+              "parameters": {
+                "learning_rate": 0.06604196640057461,
+                "max_leaf_nodes": 36,
+                "min_samples_leaf": 17,
+                "l2_regularization": 0.34583299999319206
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_samples_leaf": 0.513,
+            "learning_rate": 0.344,
+            "l2_regularization": 0.08,
+            "max_leaf_nodes": 0.064
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.882,
+          "validation_accuracy": 0.7631,
+          "generalization_gap": 0.1189
+        },
+        "recall_per_class": {
+          "0": 0.6484,
+          "1": 0.8501
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              568,
+              308
+            ],
+            [
+              173,
+              981
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7814,
+          "mean_when_wrong": 0.6794
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_visit_never",
+            "score_drop": 0.0552
+          },
+          {
+            "column": "coupon",
+            "score_drop": 0.0515
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0392
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0375
+          },
+          {
+            "column": "coupon_visit_freq",
+            "score_drop": 0.035
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0265
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0205
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0142
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0122
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0097
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0092
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0045
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_same",
+              "direction_opp"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6308,
+            "gap_to_overall": -0.1323
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.6913,
+            "gap_to_overall": -0.0718
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.712,
+            "gap_to_overall": -0.0511
+          },
+          {
+            "column": "Bar",
+            "value": "less1",
+            "rows": 567,
+            "accuracy": 0.716,
+            "gap_to_overall": -0.047
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.7178,
+            "gap_to_overall": -0.0452
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.7182,
+            "gap_to_overall": -0.0448
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.0911,
+          "validation_accuracy_of_average": 0.7621
+        }
+      }
+    },
+    {
+      "id": 11,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 25,
+        "min_samples_leaf": 2,
+        "max_features": 0.167,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    df = df.copy()\n    freq_map = {'never': 0, 'less1': 0.5, '1~3': 2, '4~8': 6, 'gt8': 10}\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for col in freq_cols:\n        df[col + '_ord'] = df[col].map(freq_map).astype(float).fillna(-1)\n    conds = [\n        df['coupon'] == 'Bar',\n        df['coupon'] == 'Coffee House',\n        df['coupon'] == 'Carry out & Take away',\n        df['coupon'] == 'Restaurant(<20)',\n        df['coupon'] == 'Restaurant(20-50)',\n    ]\n    choices = [\n        df['Bar_ord'],\n        df['CoffeeHouse_ord'],\n        df['CarryAway_ord'],\n        df['RestaurantLessThan20_ord'],\n        df['Restaurant20To50_ord'],\n    ]\n    df['coupon_visit_freq'] = np.select(conds, choices, default=-1)\n    df['coupon_visit_never'] = (df['coupon_visit_freq'] == 0).astype(int)\n    df = df.drop(columns=[col + '_ord' for col in freq_cols])\n    return df",
+      "search": {
+        "parameters": {
+          "max_depth": {
+            "low": 8,
+            "high": 32,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 1,
+            "high": 20,
+            "log": false
+          },
+          "max_features": {
+            "low": 0.1,
+            "high": 0.5,
+            "log": false
+          },
+          "class_weight": {
+            "choices": [
+              "none",
+              "balanced"
+            ]
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 15
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7566502463054188,
+        "f1_macro": 0.7509162858951087,
+        "balanced_accuracy": 0.7499366903286564
+      },
+      "runtime_seconds": 76.6,
+      "notes": "searched 13 trials (7 pruned) in 71.7 s; chose {'max_depth': 31, 'min_samples_leaf': 1, 'max_features': 0.27978009902657597, 'class_weight': 'balanced'}",
+      "error": null,
+      "reason": "Exp10's coupon_visit_freq feature is the best single model (0.7631). Existing soft votes with exp4 (0.7621) and likely exp9 do not beat it. The highest expected gain is a diverse RF using the same winning feature, then a later soft vote with exp10 if errors decorrelate. RF original 0.7512 and balanced RF 0.7488, so the feature may lift it; weak-slice flags have low MI and exp2 flags failed, so skip them.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 13,
+          "trials_pruned": 7,
+          "trials_failed": 0,
+          "search_seconds": 71.7,
+          "cv_accuracy_of_fixed_parameters": 0.7451,
+          "best_cv_accuracy": 0.74609,
+          "best_cv_fold_scores": [
+            0.74834,
+            0.73873,
+            0.7512
+          ],
+          "best_parameters": {
+            "max_depth": 31,
+            "min_samples_leaf": 1,
+            "max_features": 0.27978009902657597,
+            "class_weight": "balanced"
+          },
+          "top_trials": [
+            {
+              "cv": 0.74609,
+              "parameters": {
+                "max_depth": 31,
+                "min_samples_leaf": 1,
+                "max_features": 0.27978009902657597,
+                "class_weight": "balanced"
+              }
+            },
+            {
+              "cv": 0.74547,
+              "parameters": {
+                "max_depth": 20,
+                "min_samples_leaf": 1,
+                "max_features": 0.2975853016942399,
+                "class_weight": "balanced"
+              }
+            },
+            {
+              "cv": 0.7451,
+              "parameters": {
+                "max_depth": 25,
+                "min_samples_leaf": 2,
+                "max_features": 0.167,
+                "class_weight": "none"
+              }
+            },
+            {
+              "cv": 0.7435,
+              "parameters": {
+                "max_depth": 32,
+                "min_samples_leaf": 2,
+                "max_features": 0.12370116196440198,
+                "class_weight": "balanced"
+              }
+            },
+            {
+              "cv": 0.74215,
+              "parameters": {
+                "max_depth": 28,
+                "min_samples_leaf": 2,
+                "max_features": 0.2427611128766336,
+                "class_weight": "balanced"
+              }
+            }
+          ],
+          "parameter_importance": {
+            "max_features": 0.521,
+            "min_samples_leaf": 0.459,
+            "max_depth": 0.011,
+            "class_weight": 0.01
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.992,
+          "validation_accuracy": 0.7567,
+          "generalization_gap": 0.2353
+        },
+        "recall_per_class": {
+          "0": 0.7009,
+          "1": 0.799
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              614,
+              262
+            ],
+            [
+              232,
+              922
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7598,
+          "mean_when_wrong": 0.6627
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.0592
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.042
+          },
+          {
+            "column": "time",
+            "score_drop": 0.04
+          },
+          {
+            "column": "coupon_visit_freq",
+            "score_drop": 0.0385
+          },
+          {
+            "column": "coupon_visit_never",
+            "score_drop": 0.021
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0115
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.011
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0082
+          },
+          {
+            "column": "age",
+            "score_drop": 0.007
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.007
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0065
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0065
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "RestaurantLessThan20",
+              "direction_same",
+              "direction_opp"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.6779,
+            "gap_to_overall": -0.0788
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.6833,
+            "gap_to_overall": -0.0733
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.059
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.7077,
+            "gap_to_overall": -0.049
+          },
+          {
+            "column": "income",
+            "value": "$50000 - $62499",
+            "rows": 269,
+            "accuracy": 0.7175,
+            "gap_to_overall": -0.0392
+          },
+          {
+            "column": "direction_same",
+            "value": "1",
+            "rows": 450,
+            "accuracy": 0.7178,
+            "gap_to_overall": -0.0389
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 10,
+          "prediction_disagreement": 0.1256,
+          "validation_accuracy_of_average": 0.7626
+        }
+      }
+    },
+    {
+      "id": 12,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.0626,
+        "max_iter": 500,
+        "max_leaf_nodes": 57,
+        "min_samples_leaf": 32,
+        "l2_regularization": 0.601,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    df = df.copy()\n    freq_map = {'never': 0, 'less1': 0.5, '1~3': 2, '4~8': 6, 'gt8': 10}\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for col in freq_cols:\n        df[col + '_ord'] = df[col].map(freq_map).astype(float).fillna(-1)\n    conds = [\n        df['coupon'] == 'Bar',\n        df['coupon'] == 'Coffee House',\n        df['coupon'] == 'Carry out & Take away',\n        df['coupon'] == 'Restaurant(<20)',\n        df['coupon'] == 'Restaurant(20-50)',\n    ]\n    choices = [\n        df['Bar_ord'],\n        df['CoffeeHouse_ord'],\n        df['CarryAway_ord'],\n        df['RestaurantLessThan20_ord'],\n        df['Restaurant20To50_ord'],\n    ]\n    df['coupon_visit_freq'] = np.select(conds, choices, default=-1)\n    df['coupon_visit_never'] = (df['coupon_visit_freq'] == 0).astype(int)\n    df['expiration_hours'] = df['expiration'].map({'1d': 24, '2h': 2}).astype(float)\n    df['time_hour'] = df['time'].map({'7AM': 7, '10AM': 10, '2PM': 14, '6PM': 18, '10PM': 22}).astype(float)\n    df['coupon_visit_freq_x_expiration'] = df['coupon_visit_freq'] * df['expiration_hours']\n    df['coupon_visit_freq_x_time'] = df['coupon_visit_freq'] * df['time_hour']\n    df = df.drop(columns=[col + '_ord' for col in freq_cols])\n    return df",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.03,
+            "high": 0.12,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 31,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 20,
+            "high": 100,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.1,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 15
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7551724137931034,
+        "f1_macro": 0.7460376194881283,
+        "balanced_accuracy": 0.7431368359409004
+      },
+      "runtime_seconds": 24.1,
+      "notes": "searched 14 trials (6 pruned) in 23.5 s; chose {'learning_rate': 0.0514870433906587, 'max_leaf_nodes': 55, 'min_samples_leaf': 22, 'l2_regularization': 0.3889531169641681}",
+      "error": null,
+      "reason": "Exp10's coupon_visit_freq feature is the best single model (0.7631). The runner checks show two new interactions have higher mutual information than the winning feature: coupon_visit_freq_x_expiration (0.07695) and coupon_visit_freq_x_time (0.07094), while the proposed weak-slice flags have negligible MI and are dropped to avoid overfitting. Balanced class weighting previously hurt histGB accuracy (exp7 0.7473 vs exp1 0.7537), and ExtraTrees/RF with the same feature did not decorrelate enough to beat exp10 (exp11 average 0.7626). Therefore the highest expected gain is a histGB search using the winning feature plus only the two strong interactions.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 14,
+          "trials_pruned": 6,
+          "trials_failed": 0,
+          "search_seconds": 23.5,
+          "cv_accuracy_of_fixed_parameters": 0.7456,
+          "best_cv_accuracy": 0.74966,
+          "best_cv_fold_scores": [
+            0.75277,
+            0.74464,
+            0.75157
+          ],
+          "best_parameters": {
+            "learning_rate": 0.0514870433906587,
+            "max_leaf_nodes": 55,
+            "min_samples_leaf": 22,
+            "l2_regularization": 0.3889531169641681
+          },
+          "top_trials": [
+            {
+              "cv": 0.74966,
+              "parameters": {
+                "learning_rate": 0.0514870433906587,
+                "max_leaf_nodes": 55,
+                "min_samples_leaf": 22,
+                "l2_regularization": 0.3889531169641681
+              }
+            },
+            {
+              "cv": 0.74634,
+              "parameters": {
+                "learning_rate": 0.041417285017522565,
+                "max_leaf_nodes": 61,
+                "min_samples_leaf": 29,
+                "l2_regularization": 0.18167955102565164
+              }
+            },
+            {
+              "cv": 0.74609,
+              "parameters": {
+                "learning_rate": 0.05645504338149433,
+                "max_leaf_nodes": 57,
+                "min_samples_leaf": 36,
+                "l2_regularization": 1.0677482709481354
+              }
+            },
+            {
+              "cv": 0.7456,
+              "parameters": {
+                "learning_rate": 0.0626,
+                "max_leaf_nodes": 57,
+                "min_samples_leaf": 32,
+                "l2_regularization": 0.601
+              }
+            },
+            {
+              "cv": 0.74424,
+              "parameters": {
+                "learning_rate": 0.03381433724278844,
+                "max_leaf_nodes": 58,
+                "min_samples_leaf": 24,
+                "l2_regularization": 1.8904515374944801
+              }
+            }
+          ],
+          "parameter_importance": {
+            "l2_regularization": 0.379,
+            "learning_rate": 0.33,
+            "min_samples_leaf": 0.16,
+            "max_leaf_nodes": 0.131
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.8625,
+          "validation_accuracy": 0.7552,
+          "generalization_gap": 0.1073
+        },
+        "recall_per_class": {
+          "0": 0.6553,
+          "1": 0.831
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              574,
+              302
+            ],
+            [
+              195,
+              959
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7627,
+          "mean_when_wrong": 0.665
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_visit_freq_x_expiration",
+            "score_drop": 0.0802
+          },
+          {
+            "column": "coupon",
+            "score_drop": 0.0515
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0245
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0225
+          },
+          {
+            "column": "coupon_visit_never",
+            "score_drop": 0.0207
+          },
+          {
+            "column": "income",
+            "score_drop": 0.013
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.008
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0072
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.007
+          },
+          {
+            "column": "education",
+            "score_drop": 0.006
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0055
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0047
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp",
+              "expiration_hours",
+              "direction_same",
+              "has_children"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6308,
+            "gap_to_overall": -0.1244
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0966
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6613,
+            "gap_to_overall": -0.0939
+          },
+          {
+            "column": "age",
+            "value": "41",
+            "rows": 181,
+            "accuracy": 0.663,
+            "gap_to_overall": -0.0922
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.6745,
+            "gap_to_overall": -0.0807
+          },
+          {
+            "column": "Bar",
+            "value": "less1",
+            "rows": 567,
+            "accuracy": 0.7055,
+            "gap_to_overall": -0.0497
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 10,
+          "prediction_disagreement": 0.0867,
+          "validation_accuracy_of_average": 0.7606
+        }
+      }
+    },
+    {
+      "id": 13,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.0626,
+        "max_iter": 500,
+        "max_leaf_nodes": 57,
+        "min_samples_leaf": 32,
+        "l2_regularization": 0.601,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": "def transform(df):\n    df = df.copy()\n    freq_map = {'never': 0, 'less1': 0.5, '1~3': 2, '4~8': 6, 'gt8': 10}\n    freq_cols = ['Bar', 'CoffeeHouse', 'CarryAway', 'RestaurantLessThan20', 'Restaurant20To50']\n    for col in freq_cols:\n        df[col + '_ord'] = df[col].map(freq_map).astype(float).fillna(-1)\n    conds = [\n        df['coupon'] == 'Bar',\n        df['coupon'] == 'Coffee House',\n        df['coupon'] == 'Carry out & Take away',\n        df['coupon'] == 'Restaurant(<20)',\n        df['coupon'] == 'Restaurant(20-50)',\n    ]\n    choices = [\n        df['Bar_ord'],\n        df['CoffeeHouse_ord'],\n        df['CarryAway_ord'],\n        df['RestaurantLessThan20_ord'],\n        df['Restaurant20To50_ord'],\n    ]\n    df['coupon_visit_freq'] = np.select(conds, choices, default=-1)\n    df['coupon_visit_never'] = (df['coupon_visit_freq'] == 0).astype(int)\n    other_sum = df['Bar_ord'] + df['CoffeeHouse_ord'] + df['CarryAway_ord'] + df['RestaurantLessThan20_ord'] + df['Restaurant20To50_ord'] - df['coupon_visit_freq']\n    df['other_visit_freq_mean'] = other_sum / 4.0\n    df['coupon_visit_freq_ratio'] = df['coupon_visit_freq'] / (df['other_visit_freq_mean'] + 2.0)\n    df = df.drop(columns=[col + '_ord' for col in freq_cols] + ['other_visit_freq_mean'])\n    return df",
+      "search": {
+        "parameters": {
+          "learning_rate": {
+            "low": 0.03,
+            "high": 0.12,
+            "log": true
+          },
+          "max_leaf_nodes": {
+            "low": 31,
+            "high": 64,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "low": 20,
+            "high": 100,
+            "log": false
+          },
+          "l2_regularization": {
+            "low": 0.1,
+            "high": 10.0,
+            "log": true
+          }
+        },
+        "trials": 20,
+        "folds": 3,
+        "max_minutes": 15
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7546798029556651,
+        "f1_macro": 0.7448729285783506,
+        "balanced_accuracy": 0.7417410555304955
+      },
+      "runtime_seconds": 18.3,
+      "notes": "searched 13 trials (7 pruned) in 17.8 s; chose {'learning_rate': 0.07418626174736248, 'max_leaf_nodes': 42, 'min_samples_leaf': 33, 'l2_regularization': 1.471659592270834}",
+      "error": null,
+      "reason": "Best is exp10 histGB with coupon_visit_freq/never at 0.7631. The runner check shows coupon_visit_freq_ratio has MI 0.07331, higher than coupon_visit_freq (0.064), suggesting relative preference adds signal. Exp12's time/expiration interactions overfit CV, so I use only the single strongest new feature and fix the candidate's denominator to avoid missing values and exclude the coupon venue from the 'other' mean. HistGB search with regularization around exp10's winning parameters is the most promising next step.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 20,
+          "trials_completed": 13,
+          "trials_pruned": 7,
+          "trials_failed": 0,
+          "search_seconds": 17.8,
+          "cv_accuracy_of_fixed_parameters": 0.73981,
+          "best_cv_accuracy": 0.74498,
+          "best_cv_fold_scores": [
+            0.74871,
+            0.73947,
+            0.74677
+          ],
+          "best_parameters": {
+            "learning_rate": 0.07418626174736248,
+            "max_leaf_nodes": 42,
+            "min_samples_leaf": 33,
+            "l2_regularization": 1.471659592270834
+          },
+          "top_trials": [
+            {
+              "cv": 0.74498,
+              "parameters": {
+                "learning_rate": 0.07418626174736248,
+                "max_leaf_nodes": 42,
+                "min_samples_leaf": 33,
+                "l2_regularization": 1.471659592270834
+              }
+            },
+            {
+              "cv": 0.74424,
+              "parameters": {
+                "learning_rate": 0.07464332929445594,
+                "max_leaf_nodes": 47,
+                "min_samples_leaf": 30,
+                "l2_regularization": 1.5469847123799838
+              }
+            },
+            {
+              "cv": 0.7435,
+              "parameters": {
+                "learning_rate": 0.0741821977727929,
+                "max_leaf_nodes": 48,
+                "min_samples_leaf": 38,
+                "l2_regularization": 1.5252712156446575
+              }
+            },
+            {
+              "cv": 0.74239,
+              "parameters": {
+                "learning_rate": 0.09644038572160478,
+                "max_leaf_nodes": 43,
+                "min_samples_leaf": 37,
+                "l2_regularization": 2.688709407186308
+              }
+            },
+            {
+              "cv": 0.74202,
+              "parameters": {
+                "learning_rate": 0.05645504338149433,
+                "max_leaf_nodes": 57,
+                "min_samples_leaf": 36,
+                "l2_regularization": 1.0677482709481354
+              }
+            }
+          ],
+          "parameter_importance": {
+            "l2_regularization": 0.485,
+            "learning_rate": 0.45,
+            "min_samples_leaf": 0.044,
+            "max_leaf_nodes": 0.021
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.862,
+          "validation_accuracy": 0.7547,
+          "generalization_gap": 0.1073
+        },
+        "recall_per_class": {
+          "0": 0.6473,
+          "1": 0.8362
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              567,
+              309
+            ],
+            [
+              189,
+              965
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7742,
+          "mean_when_wrong": 0.6743
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon_visit_freq_ratio",
+            "score_drop": 0.072
+          },
+          {
+            "column": "coupon",
+            "score_drop": 0.0498
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.034
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0255
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.02
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0165
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.008
+          },
+          {
+            "column": "coupon_visit_never",
+            "score_drop": 0.0068
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0052
+          },
+          {
+            "column": "gender",
+            "score_drop": 0.0038
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0028
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0023
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp",
+              "has_children",
+              "direction_same"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6769,
+            "gap_to_overall": -0.0778
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.6812,
+            "gap_to_overall": -0.0735
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6848,
+            "gap_to_overall": -0.0699
+          },
+          {
+            "column": "income",
+            "value": "$50000 - $62499",
+            "rows": 269,
+            "accuracy": 0.6989,
+            "gap_to_overall": -0.0558
+          },
+          {
+            "column": "Bar",
+            "value": "less1",
+            "rows": 567,
+            "accuracy": 0.7002,
+            "gap_to_overall": -0.0545
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.7073,
+            "gap_to_overall": -0.0474
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 10,
+          "prediction_disagreement": 0.0734,
+          "validation_accuracy_of_average": 0.7606
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "LLM budget/call limit: Next LLM call could cost up to 1.5669 RMB but only 1.1255 RMB remain; keeping the best validated model",
+    "stop_condition": "llm_budget_exhausted"
+  },
+  "selected": {
+    "experiment_id": 10,
+    "algorithm": "hist_gradient_boosting",
+    "parameters": {
+      "learning_rate": 0.1065,
+      "max_iter": 500,
+      "max_leaf_nodes": 24,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0013,
+      "early_stopping": true,
+      "class_weight": "none"
+    },
+    "validation_metrics": {
+      "accuracy": 0.7630541871921183,
+      "f1_macro": 0.7528232444319223,
+      "balanced_accuracy": 0.749244240798335
+    },
+    "searched_parameters": {
+      "learning_rate": 0.06262296750467167,
+      "max_leaf_nodes": 57,
+      "min_samples_leaf": 32,
+      "l2_regularization": 0.6012480646480428
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-144759-coupon-efc429\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7717776901852582,
+    "f1_macro": 0.7646335806492705,
+    "balanced_accuracy": 0.7622074870645159
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 43,
+    "input_tokens": 835961,
+    "output_tokens": 430700,
+    "cost_rmb": "18.874505061984",
+    "budget_rmb": "20",
+    "unresolved_calls": 2,
+    "calls_booked_at_upper_bound": 2,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "research_notes": [
+    {
+      "before_experiment": 1,
+      "reviews": [
+        {
+          "analysis": "No experiments yet. The data is tabular with 8,117 training rows, 21 features, slight class imbalance (56.8% positive), and accuracy as the metric. Most features are categorical, several are ordinal-like (age, income, visit frequency), one column is constant (toCoupon_GEQ5min), and direction_same/opp are complementary. Missingness is tiny. The main uncertainty is whether the signal is additive or interaction-heavy. Tree/boosting models with native categorical support are the strongest first test; a regularized linear model with ordinal encodings can serve as a fast, diverse baseline and later ensemble member. First experiments should use well-designed searches rather than single hand-picked settings.",
+          "bottleneck": "Unknown yet; likely non-linear interactions among coupon, time, and demographics, so a strong tree/boosting baseline is needed before diagnosing representation or regularization issues."
+        },
+        {
+          "analysis": "No experiments yet. The data is tabular with 8,117 training rows, 21 features, slight class imbalance (56.8% positive), and accuracy as the metric. Most features are categorical, several are ordinal-like (age, income, visit frequency), one column is constant (toCoupon_GEQ5min), and direction_same/opp are complementary. Missingness is tiny. The main uncertainty is whether the signal is additive or interaction-heavy. Tree/boosting models with native categorical support are the strongest first test; a regularized linear model with ordinal encodings can serve as a fast, diverse baseline and later ensemble member. First experiments should use well-designed searches rather than single hand-picked settings.",
+          "bottleneck": "Unknown yet; likely non-linear interactions among coupon, time, and demographics, so a strong tree/boosting baseline is needed before diagnosing representation or regularization issues."
+        }
+      ],
+      "decision": "No experiments have been run yet, so the first action should establish the strongest likely single-model baseline. Histogram gradient boosting has native categorical support, captures interactions among coupon/time/demographics, and is usually the best tabular model. A well-designed search over learning_rate, max_leaf_nodes, min_samples_leaf, and l2_regularization should find a strong setting while staying well within the 240-minute budget. The ordinal logistic regression candidate is a useful later diversity baseline but is unlikely to match boosting initially."
+    },
+    {
+      "before_experiment": 2,
+      "reviews": [
+        {
+          "analysis": "One histGB run: val accuracy 0.7537, train sample 0.878 (gap 0.124). Class 0 recall 0.649 vs class 1 0.833, so the model overpredicts the majority class. Coupon, CoffeeHouse, time, expiration, occupation, income dominate; weakest slices are Retired, high income, Restaurant(20-50), age 36, Student. CV 0.731 vs val 0.754 suggests validation may be slightly optimistic. Main opportunity: better ordinal/interaction representation and a diverse second model for ensembling.",
+          "bottleneck": "Moderate overfitting plus representation: ordinal variables (age/income/frequency/time) are treated as unordered categories, and weak-slice interactions are not explicit."
+        },
+        {
+          "analysis": "One histGB run: val accuracy 0.7537, train sample 0.878 (gap 0.124). Class 0 recall 0.649 vs class 1 0.833, so the model overpredicts the majority class. Coupon, CoffeeHouse, time, expiration, occupation, income dominate; weakest slices are Retired, high income, Restaurant(20-50), age 36, Student. CV 0.731 vs val 0.754 suggests validation may be slightly optimistic. Main opportunity: better ordinal/interaction representation and a diverse second model for ensembling.",
+          "bottleneck": "Moderate overfitting plus representation: ordinal variables (age/income/frequency/time) are treated as unordered categories, and weak-slice interactions are not explicit."
+        }
+      ],
+      "decision": "Current best histGB 0.7537 has overfitting and weak slices. The proposed feature engineering is promising but drops original categoricals; I keep them and add ordinal encodings, expiration_hours, weak-slice flags, and coupon_time interaction (MI 0.059 vs coupon 0.037). Searching histGB with these features directly targets the best model and known errors; extra_trees/MLP are diversity plays for later ensembling, lower immediate expected gain."
+    },
+    {
+      "before_experiment": 3,
+      "reviews": [
+        {
+          "analysis": "Exp1 histGB remains best at 0.7537. Exp2's ordinal/interaction features lowered validation to 0.7409 despite similar CV, so that feature engineering did not transfer and likely added noise. The train-vs-validation gap (~0.124) and class-0 recall (0.649 vs 0.833 for class 1) indicate overfitting and weak minority-class recall. Permutation importance shows coupon, time, occupation, income, and CoffeeHouse matter. The main opportunity is model diversity for soft voting, not more hand-crafted features.",
+          "bottleneck": "Moderate overfitting and weak class-0 recall; feature engineering is not the main lever."
+        },
+        {
+          "analysis": "Exp1 histGB remains best at 0.7537. Exp2's ordinal/interaction features lowered validation to 0.7409 despite similar CV, so that feature engineering did not transfer and likely added noise. The train-vs-validation gap (~0.124) and class-0 recall (0.649 vs 0.833 for class 1) indicate overfitting and weak minority-class recall. Permutation importance shows coupon, time, occupation, income, and CoffeeHouse matter. The main opportunity is model diversity for soft voting, not more hand-crafted features.",
+          "bottleneck": "Moderate overfitting and weak class-0 recall; feature engineering is not the main lever."
+        }
+      ],
+      "decision": "Exp1 histGB is best at 0.7537; Exp2's hand-crafted ordinal/interaction features lowered validation to 0.7409, so I will not reuse that feature code. The next highest-value move is a strong, diverse tree model for later soft voting. Random forest on the original features is likely to reach ~0.73-0.75 and can disagree with boosting in useful ways. A 30-trial search over max_depth, min_samples_leaf, max_features, and class_weight is well within the remaining time and should find a solid RF setting."
+    },
+    {
+      "before_experiment": 4,
+      "reviews": [
+        {
+          "analysis": "Best single models plateau around 0.75: histGB 0.7537 and RF 0.7512, both overfit (gaps 0.124/0.211) and have weak class-0 recall (0.65/0.63). Exp2's hand-crafted ordinal/interaction features hurt (0.7409), so further feature engineering is unlikely to help. Key evidence: averaging exp1+exp3 gives 0.7576 with 12.1% disagreement, so model diversity is the main lever. Permutation importance and weak slices point to coupon/time/occupation/income interactions, but trees already capture much of this.",
+          "bottleneck": "Single-model overfitting and correlated errors; the largest available gain is from diverse model averaging rather than more feature engineering or tuning."
+        },
+        {
+          "analysis": "Best single models plateau around 0.75: histGB 0.7537 and RF 0.7512, both overfit (gaps 0.124/0.211) and have weak class-0 recall (0.65/0.63). Exp2's hand-crafted ordinal/interaction features hurt (0.7409), so further feature engineering is unlikely to help. Key evidence: averaging exp1+exp3 gives 0.7576 with 12.1% disagreement, so model diversity is the main lever. Permutation importance and weak slices point to coupon/time/occupation/income interactions, but trees already capture much of this.",
+          "bottleneck": "Single-model overfitting and correlated errors; the largest available gain is from diverse model averaging rather than more feature engineering or tuning."
+        }
+      ],
+      "decision": "The versus_best diagnostic for experiment 3 shows that averaging the predictions of experiments 1 and 3 yields validation accuracy 0.7576, beating the current best single model (0.7537), with 12.1% prediction disagreement. This is a low-risk, no-training improvement and directly follows the soft_voting_ensemble guidance."
+    },
+    {
+      "before_experiment": 5,
+      "reviews": [
+        {
+          "analysis": "Best is soft voting exp1+exp3 at 0.7576; single models plateau around 0.75. Exp2's ordinal/interaction features lowered validation to 0.7409, so feature engineering is not the main lever. RF and histGB disagree 12.1% and averaging improves, indicating diversity is valuable. Both overfit (gaps 0.12-0.21) and class 0 recall ~0.65 vs class 1 ~0.84. Search CV gains are tiny/noisy. Next experiments should add diverse model families for ensembling, not more feature engineering or tuning of the same models.",
+          "bottleneck": "Single-model overfitting and correlated errors; largest available gain is from diverse model averaging."
+        },
+        {
+          "analysis": "Best is soft voting exp1+exp3 at 0.7576; single models plateau around 0.75. Exp2's ordinal/interaction features lowered validation to 0.7409, so feature engineering is not the main lever. RF and histGB disagree 12.1% and averaging improves, indicating diversity is valuable. Both overfit (gaps 0.12-0.21) and class 0 recall ~0.65 vs class 1 ~0.84. Search CV gains are tiny/noisy. Next experiments should add diverse model families for ensembling, not more feature engineering or tuning of the same models.",
+          "bottleneck": "Single-model overfitting and correlated errors; largest available gain is from diverse model averaging."
+        }
+      ],
+      "decision": "Current best is soft voting of histGB and RF at 0.7576; single models plateau around 0.75 and Exp2 feature engineering hurt, so the main lever is adding a diverse model for later ensembling. Among candidates, ExtraTrees is likely too correlated with RF, logistic may be too weak, while MLP learns non-linear boundaries differently from trees and should be strong enough to lift a 3-member soft vote. Search over hidden_units, hidden_layers, alpha, and learning_rate; original features only."
+    },
+    {
+      "before_experiment": 6,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75; MLP is weak (0.7187) and averaging it with the best lowers to 0.7419. Exp2 feature engineering hurt, so original features are preferred. Both tree models overfit (gaps 0.12-0.21) and class 0 recall is weak (0.63-0.65 vs 0.84 for class 1). Coupon, time, expiration, occupation, income and CoffeeHouse dominate importance. Diversity averaging helps: RF and histGB disagree 12.1% and their average improved accuracy. The main remaining levers are adding a diverse tree model for ensembling and trying balanced/regularized boosting to reduce class-0 errors.",
+          "bottleneck": "Single-model overfitting and correlated errors, with weak class-0 recall; diversity averaging is the largest available gain."
+        },
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75; MLP is weak (0.7187) and averaging it with the best lowers to 0.7419. Exp2 feature engineering hurt, so original features are preferred. Both tree models overfit (gaps 0.12-0.21) and class 0 recall is weak (0.63-0.65 vs 0.84 for class 1). Coupon, time, expiration, occupation, income and CoffeeHouse dominate importance. Diversity averaging helps: RF and histGB disagree 12.1% and their average improved accuracy. The main remaining levers are adding a diverse tree model for ensembling and trying balanced/regularized boosting to reduce class-0 errors.",
+          "bottleneck": "Single-model overfitting and correlated errors, with weak class-0 recall; diversity averaging is the largest available gain."
+        }
+      ],
+      "decision": "Current best is soft_voting_ensemble of histGB (exp1) and RF (exp3) at 0.7576. MLP was weak (0.7187) and averaging it with the best lowered accuracy to 0.7419, so weak diverse models can hurt. ExtraTrees is the strongest untried model family: it should reach roughly RF-level accuracy (~0.75) while adding tree diversity beyond RF/histGB, and a later 3-member soft vote may improve on 0.7576. A search over max_depth, min_samples_leaf, max_features, and class_weight is cheap (~2 min) and uses original features only, since exp2's feature engineering hurt."
+    },
+    {
+      "before_experiment": 7,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75 and overfit: train-validation gaps 0.12-0.23. The clearest accuracy lever is class-0 under-recall: recall 0.63-0.65 vs 0.84 for class 1, and predicted class-0 counts are below true class-0 counts. Exp2's feature engineering hurt, so original features are preferred. ExtraTrees and MLP did not improve the ensemble, so further gains likely come from shifting class-0 predictions via balanced class weights and stronger regularization, then re-checking versus_best for ensembling.",
+          "bottleneck": "Class-0 under-recall caused by overfitting and default class weighting; current model diversity gains are exhausted."
+        },
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75 and overfit: train-validation gaps 0.12-0.23. The clearest accuracy lever is class-0 under-recall: recall 0.63-0.65 vs 0.84 for class 1, and predicted class-0 counts are below true class-0 counts. Exp2's feature engineering hurt, so original features are preferred. ExtraTrees and MLP did not improve the ensemble, so further gains likely come from shifting class-0 predictions via balanced class weights and stronger regularization, then re-checking versus_best for ensembling.",
+          "bottleneck": "Class-0 under-recall caused by overfitting and default class weighting; current model diversity gains are exhausted."
+        }
+      ],
+      "decision": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576, but both under-predict class 0: exp1 recall 0.6495 vs 0.8328 for class 1, and exp3 recall 0.6279 vs 0.8449. ExtraTrees and MLP did not improve the ensemble, so diversity gains are exhausted. The strongest single model is histGB (0.7537), and balanced class weights with stronger regularization directly target the class-0 under-recall while the search tunes regularization to avoid overcorrecting. This is more promising than balanced RF because histGB is stronger and less overfit, and more promising than logistic regression, which is likely too weak."
+    },
+    {
+      "before_experiment": 8,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote of exp1+exp3 at 0.7576. Single models plateau around 0.75; MLP, ExtraTrees, and balanced histGB did not improve the ensemble. Exp2 feature engineering hurt, so avoid new features. Class0 recall remains weak (0.63-0.65 vs 0.84), but balanced histGB improved recall at cost of accuracy. CV gains are tiny and noisy. Main remaining levers: test the untested linear family for diversity, and reduce overfitting in the strongest single models with stronger regularization.",
+          "bottleneck": "Single-model overfitting and weak class0 recall; tree-model diversity gains are exhausted."
+        },
+        {
+          "analysis": "Best is soft vote of exp1+exp3 at 0.7576. Single models plateau around 0.75; MLP, ExtraTrees, and balanced histGB did not improve the ensemble. Exp2 feature engineering hurt, so avoid new features. Class0 recall remains weak (0.63-0.65 vs 0.84), but balanced histGB improved recall at cost of accuracy. CV gains are tiny and noisy. Main remaining levers: test the untested linear family for diversity, and reduce overfitting in the strongest single models with stronger regularization.",
+          "bottleneck": "Single-model overfitting and weak class0 recall; tree-model diversity gains are exhausted."
+        }
+      ],
+      "decision": "Best is soft_voting_ensemble exp1+exp3 at 0.7576. Single models plateau around 0.75, and MLP, ExtraTrees, and balanced histGB did not improve the ensemble. Logistic regression is the only untested model family and may add linear diversity to the ensemble. The other candidates re-tune existing models in regions already explored: exp1 search favored very low l2_regularization, and exp3 search favored min_samples_leaf 1-6, so stronger regularization or higher min_samples_leaf is unlikely to help. Logistic is cheap and, if it reaches ~0.73-0.74 with decorrelated errors, a later soft vote may improve; if not, it costs little. Using original features because exp2 feature engineering hurt."
+    },
+    {
+      "before_experiment": 9,
+      "reviews": [
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75; MLP and logistic are too weak, and ExtraTrees/balanced histGB did not improve the ensemble. Tree models overfit (gaps 0.12-0.21) and class 0 recall is weak (0.63-0.65 vs 0.84 for class 1). Balanced histGB improved class 0 recall to 0.70 but lost too much class 1 accuracy. Exp2 feature engineering hurt, so original features are preferred. Remaining plausible levers: a balanced RF may improve class 0 recall while retaining class 1 better than histGB, and a cheap 3-member ensemble test with exp7 is worth checking.",
+          "bottleneck": "Class-0 under-recall from overfitting/default weighting; current ensemble diversity gains are exhausted."
+        },
+        {
+          "analysis": "Best is soft vote of histGB exp1 and RF exp3 at 0.7576. Single models plateau around 0.75; MLP and logistic are too weak, and ExtraTrees/balanced histGB did not improve the ensemble. Tree models overfit (gaps 0.12-0.21) and class 0 recall is weak (0.63-0.65 vs 0.84 for class 1). Balanced histGB improved class 0 recall to 0.70 but lost too much class 1 accuracy. Exp2 feature engineering hurt, so original features are preferred. Remaining plausible levers: a balanced RF may improve class 0 recall while retaining class 1 better than histGB, and a cheap 3-member ensemble test with exp7 is worth checking.",
+          "bottleneck": "Class-0 under-recall from overfitting/default weighting; current ensemble diversity gains are exhausted."
+        }
+      ],
+      "decision": "Best is soft vote exp1+exp3 at 0.7576. Existing single models plateau around 0.75 and class-0 recall is weak (RF 0.6279). Balanced histGB (exp7) improved class-0 recall to 0.7009 but lost accuracy (0.7473), and averaging it with best gives 0.7562, so a 3-member vote with exp7 is unlikely to beat best. Feature engineering hurt in exp2 and new feature MI is low. A tuned balanced random forest is the most plausible remaining lever: RF has the lowest class-0 recall, so balanced weighting may gain more class-0 correct than it loses class-1, and a search over regularization can avoid overcorrecting."
+    },
+    {
+      "before_experiment": 10,
+      "reviews": [
+        {
+          "analysis": "Best remains soft vote exp1+exp3 at 0.7576. Single models plateau around 0.75 and overfit (gaps 0.12-0.23). Balanced class weights improved class-0 recall but lowered accuracy, and exp2's broad feature engineering hurt. Permutation importance shows coupon and CoffeeHouse dominate, so the untested targeted interaction 'how often the driver visits the coupon's venue type' is the most promising remaining representation lever. Ensemble additions beyond exp1+exp3 have not beaten the best.",
+          "bottleneck": "Missing explicit coupon-venue frequency interaction; single-model overfitting and exhausted ensemble diversity."
+        },
+        {
+          "analysis": "Best remains soft vote exp1+exp3 at 0.7576. Single models plateau around 0.75 and overfit (gaps 0.12-0.23). Balanced class weights improved class-0 recall but lowered accuracy, and exp2's broad feature engineering hurt. Permutation importance shows coupon and CoffeeHouse dominate, so the untested targeted interaction 'how often the driver visits the coupon's venue type' is the most promising remaining representation lever. Ensemble additions beyond exp1+exp3 have not beaten the best.",
+          "bottleneck": "Missing explicit coupon-venue frequency interaction; single-model overfitting and exhausted ensemble diversity."
+        }
+      ],
+      "decision": "Best is still soft vote exp1+exp3 at 0.7576. The proposed targeted feature coupon_visit_freq has mutual information 0.064, much higher than the strongest original column coupon (0.0365), and directly encodes the coupon-venue frequency interaction that permutation importance shows dominates. HistGradientBoosting is the strongest single model and less overfit than RF, so testing this feature with a histGB search is the most promising remaining lever. The soft vote exp1+exp3+exp7 candidate is unlikely to beat best because its versus_best average was only 0.7562."
+    },
+    {
+      "before_experiment": 11,
+      "reviews": [
+        {
+          "analysis": "Exp10's targeted coupon_visit_freq feature is the best single model (0.7631), improving over original histGB and the soft vote. The new feature is top importance (coupon_visit_never 0.055, coupon_visit_freq 0.035). Remaining errors concentrate in class 0 (recall 0.648 vs 0.850) and weak slices: Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Generalization gap is moderate (0.119). Averaging exp10 with exp4 gave 0.7621, below exp10, so existing ensemble members do not help. The main opportunity is a diverse strong model using the same winning feature representation, especially one with better class-0 recall, then soft-vote with exp10. Further weak-slice flags are plausible but exp2's flags had no effect.",
+          "bottleneck": "Class-0 under-recall and lack of a diverse second model using the winning feature; single-model accuracy is plateauing."
+        },
+        {
+          "analysis": "Exp10's targeted coupon_visit_freq feature is the best single model (0.7631), improving over original histGB and the soft vote. The new feature is top importance (coupon_visit_never 0.055, coupon_visit_freq 0.035). Remaining errors concentrate in class 0 (recall 0.648 vs 0.850) and weak slices: Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Generalization gap is moderate (0.119). Averaging exp10 with exp4 gave 0.7621, below exp10, so existing ensemble members do not help. The main opportunity is a diverse strong model using the same winning feature representation, especially one with better class-0 recall, then soft-vote with exp10. Further weak-slice flags are plausible but exp2's flags had no effect.",
+          "bottleneck": "Class-0 under-recall and lack of a diverse second model using the winning feature; single-model accuracy is plateauing."
+        }
+      ],
+      "decision": "Exp10's coupon_visit_freq feature is the best single model (0.7631). Existing soft votes with exp4 (0.7621) and likely exp9 do not beat it. The highest expected gain is a diverse RF using the same winning feature, then a later soft vote with exp10 if errors decorrelate. RF original 0.7512 and balanced RF 0.7488, so the feature may lift it; weak-slice flags have low MI and exp2 flags failed, so skip them."
+    },
+    {
+      "before_experiment": 12,
+      "reviews": [
+        {
+          "analysis": "Exp10 (histGB + coupon_visit_freq/never) is best at 0.7631. Exp11 RF with the same features reaches 0.7567 and averaging with exp10 gives 0.7626, so RF is not diverse enough to help. Class-0 recall remains 0.648 vs 0.850, and weak slices are Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Exp2 broad feature engineering failed, but exp10's targeted coupon-venue frequency succeeded. Main remaining levers: class weighting, targeted interactions with expiration/time and weak-slice flags, and a diverse tree model for possible soft voting.",
+          "bottleneck": "Class-0 under-recall and weak-slice errors; missing interactions between coupon_visit_freq and expiration/time/demographic slices; single-model plateau."
+        },
+        {
+          "analysis": "Exp10 (histGB + coupon_visit_freq/never) is best at 0.7631. Exp11 RF with the same features reaches 0.7567 and averaging with exp10 gives 0.7626, so RF is not diverse enough to help. Class-0 recall remains 0.648 vs 0.850, and weak slices are Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Exp2 broad feature engineering failed, but exp10's targeted coupon-venue frequency succeeded. Main remaining levers: class weighting, targeted interactions with expiration/time and weak-slice flags, and a diverse tree model for possible soft voting.",
+          "bottleneck": "Class-0 under-recall and weak-slice errors; missing interactions between coupon_visit_freq and expiration/time/demographic slices; single-model plateau."
+        }
+      ],
+      "decision": "Exp10's coupon_visit_freq feature is the best single model (0.7631). The runner checks show two new interactions have higher mutual information than the winning feature: coupon_visit_freq_x_expiration (0.07695) and coupon_visit_freq_x_time (0.07094), while the proposed weak-slice flags have negligible MI and are dropped to avoid overfitting. Balanced class weighting previously hurt histGB accuracy (exp7 0.7473 vs exp1 0.7537), and ExtraTrees/RF with the same feature did not decorrelate enough to beat exp10 (exp11 average 0.7626). Therefore the highest expected gain is a histGB search using the winning feature plus only the two strong interactions."
+    },
+    {
+      "before_experiment": 13,
+      "reviews": [
+        {
+          "analysis": "Best is exp10 histGB with coupon_visit_freq/never at 0.7631. Exp12 added expiration/time interactions: CV rose to 0.7497 but validation fell to 0.7552, so CV gains are not reliable. RF/ExtraTrees with the same feature are not diverse enough: exp10+exp11 average 0.7626, exp10+exp12 0.7606. Class 0 recall remains 0.648 vs 0.850; weak slices include Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Broad feature engineering and weak-slice flags failed. Remaining levers: relative visit frequency vs other venues, a diverse model for soft voting, and focused regularization.",
+          "bottleneck": "Single-model plateau around 0.763; class-0 under-recall; CV overfitting of new interactions."
+        },
+        {
+          "analysis": "Best is exp10 histGB with coupon_visit_freq/never at 0.7631. Exp12 added expiration/time interactions: CV rose to 0.7497 but validation fell to 0.7552, so CV gains are not reliable. RF/ExtraTrees with the same feature are not diverse enough: exp10+exp11 average 0.7626, exp10+exp12 0.7606. Class 0 recall remains 0.648 vs 0.850; weak slices include Retired, CarryAway less1, age 36/41, Bar less1, Restaurant(20-50). Broad feature engineering and weak-slice flags failed. Remaining levers: relative visit frequency vs other venues, a diverse model for soft voting, and focused regularization.",
+          "bottleneck": "Single-model plateau around 0.763; class-0 under-recall; CV overfitting of new interactions."
+        }
+      ],
+      "decision": "Best is exp10 histGB with coupon_visit_freq/never at 0.7631. The runner check shows coupon_visit_freq_ratio has MI 0.07331, higher than coupon_visit_freq (0.064), suggesting relative preference adds signal. Exp12's time/expiration interactions overfit CV, so I use only the single strongest new feature and fix the candidate's denominator to avoid missing values and exclude the coupon venue from the 'other' mean. HistGB search with regularization around exp10's winning parameters is the most promising next step."
+    }
+  ]
+}

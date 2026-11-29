@@ -1,0 +1,1264 @@
+{
+  "run_id": "20261121-100425-covtype-8548c0",
+  "mode": "development",
+  "planner": "rules",
+  "elapsed_minutes": 1.5,
+  "task": {
+    "modality": "tabular",
+    "task_type": "multiclass",
+    "metric": "f1_macro"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.769,
+        "f1_macro": 0.6717484424544521,
+        "balanced_accuracy": 0.6111927345784821
+      },
+      "runtime_seconds": 1.4,
+      "notes": null,
+      "error": null,
+      "reason": "Rule-based portfolio: hist_gradient_boosting",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 0.9604,
+          "validation_f1_macro": 0.6717,
+          "generalization_gap": 0.2887
+        },
+        "recall_per_class": {
+          "1": 0.7409,
+          "2": 0.8326,
+          "3": 0.7907,
+          "4": 0.5385,
+          "5": 0.2414,
+          "6": 0.3871,
+          "7": 0.7471
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "counts": [
+            [
+              532,
+              176,
+              0,
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              151,
+              801,
+              7,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              17,
+              102,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              20,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              18,
+              0,
+              0,
+              24,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              65
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8256,
+          "mean_when_wrong": 0.7087
+        },
+        "permutation_importance": [
+          {
+            "column": "Elevation",
+            "score_drop": 0.4674
+          },
+          {
+            "column": "Horizontal_Distance_To_Roadways",
+            "score_drop": 0.0961
+          },
+          {
+            "column": "Horizontal_Distance_To_Hydrology",
+            "score_drop": 0.0911
+          },
+          {
+            "column": "Horizontal_Distance_To_Fire_Points",
+            "score_drop": 0.0893
+          },
+          {
+            "column": "Wilderness_Area_0",
+            "score_drop": 0.0735
+          },
+          {
+            "column": "Hillshade_Noon",
+            "score_drop": 0.0467
+          },
+          {
+            "column": "Wilderness_Area_2",
+            "score_drop": 0.0354
+          },
+          {
+            "column": "Soil_Type_2",
+            "score_drop": 0.0343
+          },
+          {
+            "column": "Aspect",
+            "score_drop": 0.0282
+          },
+          {
+            "column": "Hillshade_9am",
+            "score_drop": 0.0264
+          },
+          {
+            "column": "Hillshade_3pm",
+            "score_drop": 0.0163
+          },
+          {
+            "column": "Slope",
+            "score_drop": 0.0153
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Soil_Type_0",
+              "Soil_Type_4",
+              "Soil_Type_6",
+              "Soil_Type_7",
+              "Soil_Type_8",
+              "Soil_Type_13",
+              "Soil_Type_14",
+              "Soil_Type_17",
+              "Soil_Type_18",
+              "Soil_Type_20",
+              "Soil_Type_24",
+              "Soil_Type_26",
+              "Soil_Type_27",
+              "Soil_Type_33",
+              "Soil_Type_34",
+              "Soil_Type_35",
+              "Soil_Type_36",
+              "Soil_Type_23",
+              "Soil_Type_25",
+              "Soil_Type_15"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Slope",
+            "value": "4.0",
+            "rows": 58,
+            "accuracy": 0.6724,
+            "gap_to_overall": -0.0966
+          },
+          {
+            "column": "Soil_Type_3",
+            "value": "1.0",
+            "rows": 40,
+            "accuracy": 0.675,
+            "gap_to_overall": -0.094
+          },
+          {
+            "column": "Soil_Type_23",
+            "value": "1.0",
+            "rows": 72,
+            "accuracy": 0.6944,
+            "gap_to_overall": -0.0746
+          },
+          {
+            "column": "Soil_Type_22",
+            "value": "1.0",
+            "rows": 200,
+            "accuracy": 0.72,
+            "gap_to_overall": -0.049
+          },
+          {
+            "column": "Slope",
+            "value": "22.0",
+            "rows": 51,
+            "accuracy": 0.7255,
+            "gap_to_overall": -0.0435
+          },
+          {
+            "column": "Wilderness_Area_1",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.73,
+            "gap_to_overall": -0.039
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7825,
+        "f1_macro": 0.6358680323577893,
+        "balanced_accuracy": 0.5776105767894129
+      },
+      "runtime_seconds": 1.5,
+      "notes": null,
+      "error": null,
+      "reason": "Rule-based portfolio: random_forest",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 1.0,
+          "validation_f1_macro": 0.6359,
+          "generalization_gap": 0.3641
+        },
+        "recall_per_class": {
+          "1": 0.7521,
+          "2": 0.8524,
+          "3": 0.8682,
+          "4": 0.3077,
+          "5": 0.2069,
+          "6": 0.3548,
+          "7": 0.7011
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "counts": [
+            [
+              540,
+              170,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              129,
+              820,
+              9,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              12,
+              112,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              22,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              1,
+              21,
+              18,
+              0,
+              0,
+              22,
+              0
+            ],
+            [
+              26,
+              0,
+              0,
+              0,
+              0,
+              0,
+              61
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7611,
+          "mean_when_wrong": 0.639
+        },
+        "permutation_importance": [
+          {
+            "column": "Elevation",
+            "score_drop": 0.3878
+          },
+          {
+            "column": "Horizontal_Distance_To_Roadways",
+            "score_drop": 0.1134
+          },
+          {
+            "column": "Wilderness_Area_3",
+            "score_drop": 0.1099
+          },
+          {
+            "column": "Horizontal_Distance_To_Hydrology",
+            "score_drop": 0.0749
+          },
+          {
+            "column": "Hillshade_9am",
+            "score_drop": 0.0743
+          },
+          {
+            "column": "Aspect",
+            "score_drop": 0.0578
+          },
+          {
+            "column": "Vertical_Distance_To_Hydrology",
+            "score_drop": 0.0578
+          },
+          {
+            "column": "Horizontal_Distance_To_Fire_Points",
+            "score_drop": 0.0559
+          },
+          {
+            "column": "Hillshade_3pm",
+            "score_drop": 0.0442
+          },
+          {
+            "column": "Hillshade_Noon",
+            "score_drop": 0.0337
+          },
+          {
+            "column": "Soil_Type_2",
+            "score_drop": 0.03
+          },
+          {
+            "column": "Slope",
+            "score_drop": 0.0189
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Soil_Type_0",
+              "Soil_Type_4",
+              "Soil_Type_5",
+              "Soil_Type_6",
+              "Soil_Type_7",
+              "Soil_Type_13",
+              "Soil_Type_14",
+              "Soil_Type_17",
+              "Soil_Type_18",
+              "Soil_Type_24",
+              "Soil_Type_27",
+              "Soil_Type_33",
+              "Soil_Type_34",
+              "Soil_Type_35",
+              "Soil_Type_36",
+              "Soil_Type_12",
+              "Soil_Type_26",
+              "Soil_Type_25",
+              "Soil_Type_31"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Soil_Type_3",
+            "value": "1.0",
+            "rows": 40,
+            "accuracy": 0.675,
+            "gap_to_overall": -0.1075
+          },
+          {
+            "column": "Slope",
+            "value": "22.0",
+            "rows": 51,
+            "accuracy": 0.6863,
+            "gap_to_overall": -0.0962
+          },
+          {
+            "column": "Slope",
+            "value": "14.0",
+            "rows": 90,
+            "accuracy": 0.7,
+            "gap_to_overall": -0.0825
+          },
+          {
+            "column": "Wilderness_Area_1",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.73,
+            "gap_to_overall": -0.0525
+          },
+          {
+            "column": "Soil_Type_9",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.73,
+            "gap_to_overall": -0.0525
+          },
+          {
+            "column": "Soil_Type_37",
+            "value": "1.0",
+            "rows": 53,
+            "accuracy": 0.7358,
+            "gap_to_overall": -0.0467
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1035,
+          "validation_f1_macro_of_average": 0.68
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.798,
+        "f1_macro": 0.642639578426473,
+        "balanced_accuracy": 0.5946021956272959
+      },
+      "runtime_seconds": 2.0,
+      "notes": null,
+      "error": null,
+      "reason": "Rule-based portfolio: extra_trees",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 1.0,
+          "validation_f1_macro": 0.6426,
+          "generalization_gap": 0.3574
+        },
+        "recall_per_class": {
+          "1": 0.7758,
+          "2": 0.8576,
+          "3": 0.8372,
+          "4": 0.2308,
+          "5": 0.2069,
+          "6": 0.4839,
+          "7": 0.7701
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "counts": [
+            [
+              557,
+              152,
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              120,
+              825,
+              12,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              11,
+              108,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              22,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              1,
+              15,
+              16,
+              0,
+              0,
+              30,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7815,
+          "mean_when_wrong": 0.6455
+        },
+        "permutation_importance": [
+          {
+            "column": "Elevation",
+            "score_drop": 0.263
+          },
+          {
+            "column": "Wilderness_Area_3",
+            "score_drop": 0.1546
+          },
+          {
+            "column": "Horizontal_Distance_To_Roadways",
+            "score_drop": 0.0666
+          },
+          {
+            "column": "Horizontal_Distance_To_Fire_Points",
+            "score_drop": 0.0559
+          },
+          {
+            "column": "Soil_Type_2",
+            "score_drop": 0.0539
+          },
+          {
+            "column": "Wilderness_Area_0",
+            "score_drop": 0.0434
+          },
+          {
+            "column": "Horizontal_Distance_To_Hydrology",
+            "score_drop": 0.0331
+          },
+          {
+            "column": "Soil_Type_29",
+            "score_drop": 0.0307
+          },
+          {
+            "column": "Wilderness_Area_2",
+            "score_drop": 0.0296
+          },
+          {
+            "column": "Soil_Type_9",
+            "score_drop": 0.0271
+          },
+          {
+            "column": "Soil_Type_38",
+            "score_drop": 0.0253
+          },
+          {
+            "column": "Soil_Type_37",
+            "score_drop": 0.0247
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Soil_Type_4",
+              "Soil_Type_6",
+              "Soil_Type_7",
+              "Soil_Type_13",
+              "Soil_Type_14",
+              "Soil_Type_17",
+              "Soil_Type_24",
+              "Soil_Type_25",
+              "Soil_Type_27",
+              "Soil_Type_33",
+              "Soil_Type_35",
+              "Soil_Type_36",
+              "Soil_Type_26",
+              "Soil_Type_18",
+              "Hillshade_Noon",
+              "Soil_Type_0"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Soil_Type_3",
+            "value": "1.0",
+            "rows": 40,
+            "accuracy": 0.625,
+            "gap_to_overall": -0.173
+          },
+          {
+            "column": "Soil_Type_9",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.72,
+            "gap_to_overall": -0.078
+          },
+          {
+            "column": "Wilderness_Area_3",
+            "value": "1.0",
+            "rows": 133,
+            "accuracy": 0.7444,
+            "gap_to_overall": -0.0536
+          },
+          {
+            "column": "Slope",
+            "value": "7.0",
+            "rows": 97,
+            "accuracy": 0.7526,
+            "gap_to_overall": -0.0454
+          },
+          {
+            "column": "Slope",
+            "value": "16.0",
+            "rows": 78,
+            "accuracy": 0.7564,
+            "gap_to_overall": -0.0416
+          },
+          {
+            "column": "Slope",
+            "value": "13.0",
+            "rows": 101,
+            "accuracy": 0.7624,
+            "gap_to_overall": -0.0356
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1435,
+          "validation_f1_macro_of_average": 0.6966
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.03,
+        "max_iter": 800,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.78,
+        "f1_macro": 0.6360253590495125,
+        "balanced_accuracy": 0.5849037679694172
+      },
+      "runtime_seconds": 6.4,
+      "notes": null,
+      "error": null,
+      "reason": "Rule-based portfolio: hist_gradient_boosting",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 0.9938,
+          "validation_f1_macro": 0.636,
+          "generalization_gap": 0.3578
+        },
+        "recall_per_class": {
+          "1": 0.7563,
+          "2": 0.843,
+          "3": 0.814,
+          "4": 0.3077,
+          "5": 0.2069,
+          "6": 0.4194,
+          "7": 0.7471
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "counts": [
+            [
+              543,
+              163,
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              137,
+              811,
+              7,
+              0,
+              2,
+              4,
+              1
+            ],
+            [
+              0,
+              15,
+              105,
+              1,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              21,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              2,
+              22,
+              12,
+              0,
+              0,
+              26,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              65
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8503,
+          "mean_when_wrong": 0.7365
+        },
+        "permutation_importance": [
+          {
+            "column": "Elevation",
+            "score_drop": 0.4214
+          },
+          {
+            "column": "Horizontal_Distance_To_Roadways",
+            "score_drop": 0.1033
+          },
+          {
+            "column": "Horizontal_Distance_To_Fire_Points",
+            "score_drop": 0.0568
+          },
+          {
+            "column": "Horizontal_Distance_To_Hydrology",
+            "score_drop": 0.0567
+          },
+          {
+            "column": "Wilderness_Area_0",
+            "score_drop": 0.0353
+          },
+          {
+            "column": "Wilderness_Area_2",
+            "score_drop": 0.0311
+          },
+          {
+            "column": "Hillshade_9am",
+            "score_drop": 0.0291
+          },
+          {
+            "column": "Hillshade_Noon",
+            "score_drop": 0.0253
+          },
+          {
+            "column": "Soil_Type_38",
+            "score_drop": 0.016
+          },
+          {
+            "column": "Vertical_Distance_To_Hydrology",
+            "score_drop": 0.013
+          },
+          {
+            "column": "Soil_Type_9",
+            "score_drop": 0.0117
+          },
+          {
+            "column": "Soil_Type_29",
+            "score_drop": 0.0083
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Soil_Type_0",
+              "Soil_Type_4",
+              "Soil_Type_6",
+              "Soil_Type_7",
+              "Soil_Type_8",
+              "Soil_Type_13",
+              "Soil_Type_14",
+              "Soil_Type_15",
+              "Soil_Type_17",
+              "Soil_Type_18",
+              "Soil_Type_20",
+              "Soil_Type_24",
+              "Soil_Type_25",
+              "Soil_Type_26",
+              "Soil_Type_27",
+              "Soil_Type_33",
+              "Soil_Type_34",
+              "Soil_Type_35",
+              "Soil_Type_36",
+              "Hillshade_3pm"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Wilderness_Area_1",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.67,
+            "gap_to_overall": -0.11
+          },
+          {
+            "column": "Soil_Type_3",
+            "value": "1.0",
+            "rows": 40,
+            "accuracy": 0.7,
+            "gap_to_overall": -0.08
+          },
+          {
+            "column": "Slope",
+            "value": "22.0",
+            "rows": 51,
+            "accuracy": 0.7059,
+            "gap_to_overall": -0.0741
+          },
+          {
+            "column": "Slope",
+            "value": "14.0",
+            "rows": 90,
+            "accuracy": 0.7222,
+            "gap_to_overall": -0.0578
+          },
+          {
+            "column": "Slope",
+            "value": "13.0",
+            "rows": 101,
+            "accuracy": 0.7327,
+            "gap_to_overall": -0.0473
+          },
+          {
+            "column": "Slope",
+            "value": "16.0",
+            "rows": 78,
+            "accuracy": 0.7436,
+            "gap_to_overall": -0.0364
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0835,
+          "validation_f1_macro_of_average": 0.6807
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          1,
+          3,
+          4
+        ]
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.796,
+        "f1_macro": 0.6835881178075763,
+        "balanced_accuracy": 0.626823826834232
+      },
+      "runtime_seconds": 3.1,
+      "notes": "average of experiments [1, 3, 4]",
+      "error": null,
+      "reason": "Rule-based portfolio: average the top three models",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 0.9995,
+          "validation_f1_macro": 0.6836,
+          "generalization_gap": 0.3159
+        },
+        "recall_per_class": {
+          "1": 0.7674,
+          "2": 0.8607,
+          "3": 0.8295,
+          "4": 0.5385,
+          "5": 0.2069,
+          "6": 0.4032,
+          "7": 0.7816
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "counts": [
+            [
+              551,
+              157,
+              0,
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              123,
+              828,
+              6,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              15,
+              107,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              21,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              1,
+              21,
+              15,
+              0,
+              0,
+              25,
+              0
+            ],
+            [
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              68
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8061,
+          "mean_when_wrong": 0.6809
+        },
+        "permutation_importance": [
+          {
+            "column": "Elevation",
+            "score_drop": 0.459
+          },
+          {
+            "column": "Horizontal_Distance_To_Hydrology",
+            "score_drop": 0.0928
+          },
+          {
+            "column": "Horizontal_Distance_To_Roadways",
+            "score_drop": 0.0891
+          },
+          {
+            "column": "Wilderness_Area_0",
+            "score_drop": 0.0765
+          },
+          {
+            "column": "Horizontal_Distance_To_Fire_Points",
+            "score_drop": 0.0721
+          },
+          {
+            "column": "Hillshade_Noon",
+            "score_drop": 0.0482
+          },
+          {
+            "column": "Soil_Type_2",
+            "score_drop": 0.0363
+          },
+          {
+            "column": "Hillshade_9am",
+            "score_drop": 0.0352
+          },
+          {
+            "column": "Wilderness_Area_2",
+            "score_drop": 0.0333
+          },
+          {
+            "column": "Hillshade_3pm",
+            "score_drop": 0.025
+          },
+          {
+            "column": "Aspect",
+            "score_drop": 0.021
+          },
+          {
+            "column": "Vertical_Distance_To_Hydrology",
+            "score_drop": 0.0196
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Soil_Type_4",
+              "Soil_Type_6",
+              "Soil_Type_7",
+              "Soil_Type_13",
+              "Soil_Type_14",
+              "Soil_Type_17",
+              "Soil_Type_24",
+              "Soil_Type_25",
+              "Soil_Type_26",
+              "Soil_Type_27",
+              "Soil_Type_33",
+              "Soil_Type_34",
+              "Soil_Type_35",
+              "Soil_Type_36",
+              "Soil_Type_18",
+              "Soil_Type_20",
+              "Soil_Type_10",
+              "Soil_Type_0"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "Soil_Type_3",
+            "value": "1.0",
+            "rows": 40,
+            "accuracy": 0.65,
+            "gap_to_overall": -0.146
+          },
+          {
+            "column": "Wilderness_Area_1",
+            "value": "1.0",
+            "rows": 100,
+            "accuracy": 0.72,
+            "gap_to_overall": -0.076
+          },
+          {
+            "column": "Slope",
+            "value": "14.0",
+            "rows": 90,
+            "accuracy": 0.7333,
+            "gap_to_overall": -0.0627
+          },
+          {
+            "column": "Slope",
+            "value": "4.0",
+            "rows": 58,
+            "accuracy": 0.7414,
+            "gap_to_overall": -0.0546
+          },
+          {
+            "column": "Soil_Type_37",
+            "value": "1.0",
+            "rows": 53,
+            "accuracy": 0.7547,
+            "gap_to_overall": -0.0413
+          },
+          {
+            "column": "Slope",
+            "value": "16.0",
+            "rows": 78,
+            "accuracy": 0.7564,
+            "gap_to_overall": -0.0396
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0555,
+          "validation_f1_macro_of_average": 0.6848
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 5,
+    "algorithm": "soft_voting_ensemble",
+    "parameters": {
+      "members": [
+        1,
+        3,
+        4
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.796,
+      "f1_macro": 0.6835881178075763,
+      "balanced_accuracy": 0.626823826834232
+    },
+    "searched_parameters": null,
+    "rule": "highest validation f1_macro (0.6836); one standard error on 2000 validation rows = 0.0104; no single model within one standard error, ensemble kept"
+  },
+  "final_model": "outputs\\validation_runs\\20261121-100425-covtype-8548c0\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7983333333333333,
+    "f1_macro": 0.6684078371991031,
+    "balanced_accuracy": 0.6344265897570952
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_rmb": "0",
+    "unresolved_calls": 0
+  },
+  "research_notes": []
+}

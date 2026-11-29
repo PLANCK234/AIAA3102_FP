@@ -1,0 +1,496 @@
+% AIAA 3102 final project report. Build with: python docs/paper/build.py
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+\definecolor{cpn}{HTML}{2A78D6}
+\definecolor{hdl}{HTML}{EB6834}
+\input{claims.tex}
+\input{site.tex}
+\newcommand{\rmb}{\,RMB}
+\newcommand{\pairswap}{\emph{pair-swap}}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries Learning to Doubt: An Auditable LLM-Driven Agent for\\[2pt] General Classification under a Fixed Inference Budget\par}
+\vspace{10pt}
+{\large 唐国富 Guofu Tang \qquad 陈泳如 Yongru Chen \qquad 侯伯咏 Boyong Hou\par}
+\vspace{3pt}
+{\normalsize AIAA 3102 Final Project, The Hong Kong University of Science and Technology (Guangzhou)\par}
+\vspace{2pt}
+\vspace{3pt}
+{\small Project page: \url{\siteurl}\\ Code and run logs: \url{\repourl}\par}
+\vspace{10pt}
+\end{center}}]
+
+\begin{abstract}
+We present a single LLM-driven agent that receives an unseen classification task (tabular, text or image) and
+autonomously profiles the data, plans and runs experiments, selects a model and evaluates it once on a held-out
+test set, under a budget of 20\rmb{} of language-model usage per task. The agent separates deciding from
+executing: an LLM planner writes evidence-backed reviews whose quoted numbers are verified mechanically, proposes
+one experiment at a time, and may write feature code that runs only after a sandboxed row-independence check,
+while a deterministic engine trains, tunes and diagnoses models. We developed the agent by auditing its own
+decision logs across \claim{n_runs} formal runs and \claim{n_exps} experiments. The logs exposed systematic noise
+chasing (\claim{seed_n} seed re-runs, none better than the incumbent by more than one standard error), repeated
+training collapses and budget failures; we countered these with noise-aware prompting, verified claims and an
+offline single-decision replay that tests prompt changes at about 0.5\rmb{} per decision. On the two released tasks
+the submitted agent reaches test accuracy \claim{c_test} (95\% CI \claim{c_test_lo}--\claim{c_test_hi}) and
+\claim{h_test} (\claim{h_test_lo}--\claim{h_test_hi}) at \claim{c_cost} and \claim{h_cost}\rmb{}. A paired
+analysis against all earlier runs shows that these interventions did not improve accuracy: our first, unconstrained
+version scored higher on both tasks (paired differences \claim{c_v1_diff} and \claim{h_v1_diff}; exact McNemar
+$p=\claim{c_v1_p}$ and $\claim{h_v1_p}$, uncorrected). The gains are in cost, auditability and the ability to
+stop. All numbers in this report are generated from the logs by a script.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Automated machine learning searches a fixed space of pipelines with a fixed optimiser
+\citep{feurer2015efficient,olson2016tpot,erickson2020autogluon}. Agents built on large language models instead
+read the task, reason about intermediate results and choose the next step themselves
+\citep{huang2024mlagentbench,chan2024mlebench,jiang2025aide,liu2025mlagent}. This flexibility comes with a
+statistical hazard that is easy to overlook: an agent that compares many candidates on one small validation set
+will find improvements that are not there \citep{cawley2010overfitting,dwork2015reusable,recht2019imagenet}.
+
+The course project fixes the setting precisely. One agent must handle any binary or multiclass task on tabular,
+text or image data; no code may depend on task identity; nobody may intervene during a run; the test split may be
+used only for the final evaluation; and the agent may use only Qwen or DeepSeek models released by 2026-10-21, at
+most 20\rmb{} per task at official prices. Every call and decision must be logged truthfully.
+
+Our first full agent satisfied these rules and still behaved badly: on one task it spent \claim{v1_h_seeds} of
+\claim{v1_h_exps} experiments re-running configurations with new random seeds and kept going until the 240-minute
+limit. This report describes what we changed and measures, as honestly as our data allow, what the changes bought.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A general classification agent with a strict separation between an LLM planner and a deterministic
+execution engine, verified review claims, sandboxed LLM-written feature code, and budget accounting that reserves
+the worst-case cost of every call before it is sent (\S\ref{sec:system}).
+\item A log-driven development method: a quantified catalogue of failure modes over \claim{n_exps} experiments,
+targeted interventions, and an offline single-decision replay that serves as a cheap regression test for prompts
+(\S\ref{sec:development}).
+\item An evaluation that compares the submitted agent with every other completed run using paired tests on the
+shared test rows, and reports a negative result: no accuracy gain over the first version
+(\S\ref{sec:experiments}).
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+\paragraph{AutoML.} Auto-sklearn \citep{feurer2015efficient}, TPOT \citep{olson2016tpot} and AutoGluon
+\citep{erickson2020autogluon} optimise over predefined pipelines, typically with Bayesian optimisation, genetic
+programming or stacking. Our engine reuses this idea at small scale: an Optuna \citep{akiba2019optuna} search over
+tree ensembles \citep{breiman2001random,geurts2006extremely,ke2017lightgbm}, scored by cross-validation on the
+training split only.
+
+\paragraph{LLM agents for ML engineering.} MLAgentBench \citep{huang2024mlagentbench} and MLE-bench
+\citep{chan2024mlebench} evaluate agents that write and run ML code; AIDE \citep{jiang2025aide} searches a tree of
+candidate solutions; ML-Agent \citep{liu2025mlagent} fine-tunes the agent itself with reinforcement learning. We do
+not train the LLM. We borrow two training-free ideas from ML-Agent, exploration across categories of change and a
+structured reflection step, and combine them with reasoning-and-acting loops \citep{yao2023react} and verbal
+self-reflection \citep{shinn2023reflexion}. Unlike most agents, ours never executes free-form code: it chooses from
+a validated catalogue, and the only code it writes is a feature transform that passes static and dynamic checks.
+
+\paragraph{Selection bias and comparison.} Choosing the best of many models on the same data biases its score
+upwards \citep{cawley2010overfitting}; adaptive reuse of a holdout compounds the effect \citep{dwork2015reusable}.
+The one-standard-error rule \citep{hastie2009elements} trades a little apparent accuracy for robustness. To
+compare two classifiers on the same test set we use McNemar's exact test \citep{mcnemar1947,dietterich1998} and
+report Wilson intervals \citep{wilson1927} for single accuracies.
+
+% =====================================================================
+\section{Problem Setting}
+\label{sec:setting}
+A task is $\tau=(m,k,\mu,D_{\mathrm{tr}},D_{\mathrm{val}},D_{\mathrm{te}})$ with modality
+$m\in\{\text{tabular},\text{text},\text{image}\}$, $k\ge2$ classes and metric $\mu$. The agent observes $m$, $k$,
+$\mu$, $D_{\mathrm{tr}}$ and $D_{\mathrm{val}}$, and outputs a predictor $\hat f$. It is constrained by an
+experiment cap $K$, a time limit $T$ and an LLM budget $B$; with prices $\pi_{\mathrm{in}},\pi_{\mathrm{out}}$ and
+token counts $(n^{\mathrm{in}}_j,n^{\mathrm{out}}_j)$ of call $j$, it must satisfy
+\begin{equation}
+\textstyle\sum_j \pi_{\mathrm{in}}n^{\mathrm{in}}_j+\pi_{\mathrm{out}}n^{\mathrm{out}}_j\le B .
+\end{equation}
+The goal is high $\mu(\hat f;D_{\mathrm{te}})$, but $D_{\mathrm{te}}$ is read once, after $\hat f$ is fixed. We use
+$K=12$, $T=240$ minutes and $B=20$\rmb{}. The task's free-text description is discarded on loading, so the
+agent never sees a task name.
+
+% =====================================================================
+\section{System}
+\label{sec:system}
+\input{arch.tex}
+
+\paragraph{Architecture.} Figure~\ref{fig:arch} shows the three parts. The \emph{planner} sees a JSON state with
+task metadata, a profile of the training rows (types, missing rates, cardinalities, text lengths, image sizes and
+four unlabeled example rows), the catalogue with parameter ranges, every previous experiment with its diagnostics,
+the validation noise level, and the remaining experiments, time and budget. The \emph{engine} trains, tunes and
+diagnoses models and never calls an LLM. The \emph{runner} is the only module that imports both. A new
+algorithm is added by registering its parameter ranges; the planner code does not change.
+
+\paragraph{Decision procedure.} Algorithm~\ref{alg:loop} gives one run. A research review analyses fit, weak
+classes and slices, and the value of averaging with the incumbent, and proposes up to three candidates across three
+categories of change (data representation, model, training). Each factual claim must cite an experiment or the data
+profile; the runner checks that the experiment exists and that every quoted number appears there, and marks the
+claim unverified otherwise. A decision call then selects exactly one experiment, which is validated against the
+catalogue; unknown algorithms, out-of-range parameters, duplicates and unsafe code are returned with the error.
+The controller enforces the caps, refuses to stop before one success, and falls back to a rule-based planner for a
+step whose replies remain invalid.
+
+\begin{algorithm}[t]
+\caption{One autonomous run}
+\label{alg:loop}
+\small
+\begin{algorithmic}[1]
+\State $P\gets\textsc{Profile}(D_{\mathrm{tr}})$;\; $C\gets\textsc{Catalogue}(m,k,\text{GPU})$
+\State $H\gets\emptyset$
+\While{$|H|<K$ \textbf{and} time, budget remain}
+  \State $R\gets\textsc{Review}(P,C,H)$;\; $R\gets\textsc{VerifyClaims}(R,H,P)$
+  \State $Q\gets\textsc{CheckFeatureCode}(R)$ \Comment{sandbox, row independence}
+  \State $a\gets\textsc{Decide}(P,C,H,R,Q)$ \Comment{retry with error if invalid}
+  \If{$a=\textsc{stop}$ \textbf{and} $H$ has a success} \textbf{break} \EndIf
+  \State $r\gets\textsc{Train}(a;D_{\mathrm{tr}})$, score on $D_{\mathrm{val}}$, \textsc{Diagnose}
+  \State $H\gets H\cup\{(a,r)\}$
+\EndWhile
+\State $\hat a\gets\textsc{SelectOneSE}(H)$;\; $\hat f\gets\textsc{Refit}(\hat a;D_{\mathrm{tr}}\cup D_{\mathrm{val}})$
+\State \Return $\hat f$, $\mu(\hat f;D_{\mathrm{te}})$ \Comment{the only access to $D_{\mathrm{te}}$}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Search space.} Tabular tasks use histogram gradient boosting (native categorical splits), random
+forest and extra trees, each with an optional Optuna search (TPE, median pruning) scored by stratified
+cross-validation on $D_{\mathrm{tr}}$ only. Text tasks fine-tune DistilRoBERTa \citep{sanh2019distilbert},
+RoBERTa-base \citep{liu2019roberta} or multilingual BERT \citep{devlin2019bert}; two text columns are encoded as a
+pair, optionally trained on both orders with flipped labels (\pairswap). Image tasks fine-tune an ImageNet ResNet
+\citep{he2016deep}. A soft-voting ensemble averages saved validation probabilities. Linear models, plain MLPs,
+bag-of-words text models and CNNs trained from scratch were removed after they repeatedly used experiments without
+helping. Deep models use early stopping and a collapse detector (no better than the majority class plus 0.02 after
+three epochs).
+
+\paragraph{LLM-written feature code.} An experiment may carry a function \texttt{transform(df)}. It must pass a
+static check (no imports, file or serialisation access, dunder names, \texttt{eval}), run in an isolated subprocess
+under a time limit, and be \emph{row-independent}: transforming two halves of the data separately must equal
+transforming the whole. The last check rejects any statistic computed across rows and therefore any leakage
+between test rows. The code is stored with the model and applied identically at prediction time.
+
+\paragraph{Selection and delivery.} The highest validation score wins; if it is an ensemble and a single model lies
+within one standard error $\sqrt{p(1-p)/|D_{\mathrm{val}}|}$, the single model is delivered. Tree models are refit
+on $D_{\mathrm{tr}}\cup D_{\mathrm{val}}$; deep models keep their validated weights, because a refit without
+validation can collapse unnoticed.
+
+\paragraph{Budget accounting.} Before each call the client bounds the input tokens by the UTF-8 byte length of
+the prompt plus a template margin (valid for byte-level BPE) and refuses to send the call unless
+$\pi_{\mathrm{in}}\hat n^{\mathrm{in}}+\pi_{\mathrm{out}}n^{\mathrm{out}}_{\max}$ fits the remaining budget,
+with $n^{\mathrm{out}}_{\max}=24{,}576$. After the call it books the provider's token counts. A call with unknown
+usage (timeout, missing usage field) is booked at its reserved upper bound; after three such calls the client
+blocks itself. Above 18\rmb{}, or when two worst-case calls no longer fit, the planner is told to wrap up. We
+price DeepSeek-V4-Pro (released 2026-08-13) at its official peak price, US\$1.32 and US\$3.96 per million input and
+output tokens, converted at 6.7192\,RMB/US\$, for every call; this can only overstate off-peak calls.
+
+% =====================================================================
+\section{Developing the Agent from Its Logs}
+\label{sec:development}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_v1.pdf}
+\caption{Version~1 on the headline task: \claim{v1_h_exps} experiments, \claim{v1_h_seeds} with a changed seed,
+stopped by the time limit after \claim{v1_h_min} minutes. The delivered ensemble scored \claim{v1_h_val} on
+validation and \claim{v1_h_test} on test. Red arrows mark runs below the axis.}
+\label{fig:v1}
+\end{figure}
+
+Each development version was evaluated by complete formal runs. Between runs we read the event logs, which record
+every prompt, review, decision, score and token count. Figure~\ref{fig:v1} shows the most instructive one, and
+Table~\ref{tab:failures} lists the failure modes, recomputed over all formal runs.
+
+\begin{table}[t]
+\centering\small
+\caption{Failure modes found in the logs and the evidence for them, recomputed over all formal runs. ``Gain''
+means beating the best earlier score of the run by more than one validation standard error.}
+\label{tab:failures}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}X@{}}
+\toprule
+Failure mode & Evidence \\
+\midrule
+Noise chasing & \claim{seed_gain} of \claim{seed_n} seed re-runs gained; \claim{tweak_gain} of \claim{tweak_n}
+training-only changes gained (runs before the lessons were written) \\
+Learning-rate collapse & base-size fine-tunes fell below 0.6 in \claim{col_hi} of \claim{col_hi_n} runs at
+$\text{lr}\ge2\times10^{-5}$, \claim{col_lo} of \claim{col_lo_n} below \\
+Budget hard stop & one run stopped at \claim{max_cost}\rmb{} before its wrap-up decision \\
+Lost calls & three read timeouts blocked the client in one run (4 of 7 experiments made) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interventions.} We did not train the LLM. We (i) state the validation standard error in every prompt
+with the rule that smaller differences are noise; (ii) label each past experiment by its category of change and
+require a different category after three without gain; (iii) verify review claims as above; (iv) write general
+lessons from earlier runs into the prompts, without any dataset name (a unit test enforces this); (v) remove weak
+model families; and (vi) add the wrap-up threshold, streamed replies and a back-off before retries.
+
+The lessons were counted when they were written and have since drifted from our recomputation: the prompt states
+0 of 34 gaining training changes, whereas the current classification gives \claim{tweak_gain} of \claim{tweak_n};
+it states 4 of 5 collapses at $\text{lr}\ge2\times10^{-5}$, against \claim{col_hi} of \claim{col_hi_n} now. The
+direction of each lesson holds; the counts quoted to the agent are slightly off.
+
+\paragraph{Offline single-decision replay.} A full run costs several RMB and one to four hours. Because the logs hold
+everything the planner saw, any past decision can be rebuilt and re-asked with new prompts at about 0.5\rmb{}.
+A checker flags known mistakes; among \claim{states_n} recorded decisions it flags \claim{flag_seed} seed re-runs,
+\claim{flag_streak} fourth same-category changes and \claim{flag_len} useless sequence-length increase. We
+replayed nine flagged decisions (Table~\ref{tab:replay}).
+
+\begin{table}[t]
+\centering\small
+\caption{Replay of nine recorded mistakes with the revised prompts.}
+\label{tab:replay}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome (our reading) & Decisions \\
+\midrule
+Mistake no longer made & \claim{replay_fixed} \\
+New answer has no effect (raises max\_length) & \claim{replay_noop} \\
+Flag judged wrong; checker changed afterwards & \claim{replay_judge} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two caveats limit this evidence. The checker was revised after we saw one flagged answer, so the replay is not an
+independent test. And the checker estimates sequence lengths from characters, so it missed the two ineffective
+answers. The three replays cost \claim{replay_cost}\rmb{} in total, including one that failed on a network fault and
+was booked at its worst case.
+
+% =====================================================================
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Setup}
+\begin{table}[t]
+\centering\small
+\caption{Released tasks. Both are binary and scored by accuracy.}
+\label{tab:data}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Task & Train & Val & Test & Input \\
+\midrule
+Coupon \citep{wang2017bayesian} & \claim{coupon_train} & \claim{coupon_val} & \claim{coupon_test} & 21 categorical \\
+Headlines & \claim{head_train} & \claim{head_val} & \claim{head_test} & two headlines \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Tasks.} Table~\ref{tab:data}. \emph{Coupon} asks whether a driver accepts an in-vehicle coupon
+(UCI dataset 603). \emph{Headlines} asks which of two headlines had the higher click-through rate in an A/B test;
+the label is 1 if headline~A won. Splits are as released.
+
+\paragraph{Protocol.} Each formal run starts from the task file with no human input until it ends. All runs used
+one Windows~11 machine with an NVIDIA RTX~5060 (8\,GB) and DeepSeek-V4-Pro through the course API gateway. The two
+submitted runs used commit \texttt{da000c6} and were started together as independent processes. We report test
+accuracy with 95\% Wilson intervals, and compare runs with exact McNemar tests on the paired test predictions; the
+$p$-values are two-sided and uncorrected for multiple comparisons (Bonferroni threshold for our
+\claim{n_paired} comparisons: \claim{bonferroni}). These comparisons were computed after all runs finished and
+played no role in model selection.
+
+\subsection{Main results}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Submitted runs. Tokens are provider counts; cost at official peak prices.}
+\label{tab:main}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textcolor{cpn}{Coupon} & \textcolor{hdl}{Headlines} \\
+\midrule
+Test accuracy & \textbf{\claim{c_test}} & \textbf{\claim{h_test}} \\
+\quad 95\% Wilson CI & [\claim{c_test_lo}, \claim{c_test_hi}] & [\claim{h_test_lo}, \claim{h_test_hi}] \\
+Validation accuracy & \claim{c_val} & \claim{h_val} \\
+Delivered model & boosting, features & RoBERTa, swap \\
+Experiments / cap & \claim{c_exps} / 12 & \claim{h_exps} / 12 \\
+LLM calls & \claim{c_calls} & \claim{h_calls} \\
+Input tokens & \claim{c_in} & \claim{h_in} \\
+Output tokens & \claim{c_out} & \claim{h_out} \\
+LLM cost (RMB) & \claim{c_cost} & \claim{h_cost} \\
+Wall-clock minutes & \claim{c_minutes} & \claim{h_minutes} \\
+Calls with unknown usage & \claim{c_unres} & \claim{h_unres} \\
+Seed re-runs & \claim{c_seeds} & \claim{h_seeds} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_trajectories.pdf}
+\caption{All experiments of the submitted runs. The band is one validation standard error below the best score
+(\claim{c_se_val} and \claim{h_se_val}); the circled experiment was delivered. (a) Coupon: an LLM-written feature
+combining the coupon's venue type with the driver's visit frequency lifts validation from \claim{c_two} to
+\claim{c_three}; the agent stops after experiment \claim{c_exps}, leaving three unused. (b) Headlines: experiment~1
+without \pairswap{} collapses to \claim{h_first}; after inspecting its most confident errors the agent enables
+\pairswap{} and moves to RoBERTa-base (\claim{h_two}).}
+\label{fig:traj}
+\end{figure*}
+
+Table~\ref{tab:main} summarises the submitted runs, and Figure~\ref{fig:traj} shows every decision. Both runs stayed
+far below the budget, used no seed re-runs and had no calls with unknown usage.
+
+On \emph{coupon}, the agent's own justification for stopping was that \emph{``no remaining experiment can
+plausibly improve the best validation score by more than noise''}. It also declined an ensemble whose validation
+gain was below one standard error.
+
+On \emph{headlines}, the first decision kept \pairswap{} off because the task did not state that swapping the
+headlines reverses the label; the run collapsed. The second decision inferred from the errors that ``the label is
+order-sensitive'' and recovered. Later experiments added text features to the inputs; the delivered experiment~7
+was \claim{h_seven_gain} above experiment~2 on validation, less than one standard error, and lower on test.
+Experiment~5 raised the sequence length from 128 to 256 and reproduced experiment~2 exactly
+(Section~\ref{sec:limits}). Experiment~8 changed both training and features while describing itself as a training
+change; our checker counts it as a fourth consecutive data change, which the prompt rule forbids.
+
+\subsection{Comparison across development versions}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_val_test.pdf}
+\caption{Validation versus test accuracy of the delivered model in all \claim{n_done} completed formal runs.
+Headline runs fall below the diagonal (\claim{h_gap_pos} of \claim{h_ndone}; mean validation minus test \claim{h_gap_mean});
+coupon runs mostly lie above it (\claim{c_gap_pos} of \claim{c_ndone} below; mean \claim{c_gap_mean}).}
+\label{fig:valtest}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_paired.pdf}
+\caption{Paired test-set difference between the submitted run and every other completed run, with 95\% confidence
+intervals; filled markers have exact McNemar $p<0.05$ (uncorrected). Labels give the development version and the
+launch time.}
+\label{fig:paired}
+\end{figure*}
+
+Figure~\ref{fig:valtest} shows that the validation score of the delivered model overstated its test score on
+all \claim{h_ndone} headline runs, consistent with selection from many close candidates on 940 validation rows; on
+coupon, with more than twice as many validation rows, the bias did not appear.
+
+Figure~\ref{fig:paired} compares the submitted run with each of the \claim{n_paired} other completed runs.
+The submitted run is significantly better than two headline runs: one from the earliest version and one in which
+three fine-tunes failed because of a mixed-precision bug. The only run significantly better than it at $p<0.05$ is
+version~1 on headlines. Version~1 scored higher on both tasks: by \claim{c_v1_diff} on coupon (95\% CI
+[\claim{c_v1_lo}, \claim{c_v1_hi}], $p=\claim{c_v1_p}$) and by \claim{h_v1_diff} on headlines
+([\claim{h_v1_lo}, \claim{h_v1_hi}], $p=\claim{h_v1_p}$). Neither survives a Bonferroni correction, but both point
+the same way. Version~1 delivered ensembles on both tasks, which our later rules discourage; part of what we
+treated as noise may have been a small real gain. We did not revert to version~1, because choosing a version by its
+test score is exactly what the course rules forbid.
+
+\subsection{Cost}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_cost.pdf}
+\caption{LLM cost of all \claim{n_runs} formal runs in launch order. Hatched runs ended without a test result.}
+\label{fig:cost}
+\end{figure}
+All \claim{n_runs} formal runs stayed below the cap (maximum \claim{max_cost}\rmb{}; Figure~\ref{fig:cost}); together
+they cost \claim{total_cost}\rmb{}. The submitted version costs less than half of version~3, which used up to 15
+experiments with two reviews per decision.
+
+\subsection{Generality check}
+The released tasks cover only binary tabular and text-pair problems. We ran the full pipeline with the rule-based
+planner (no LLM) on subsets of three public datasets (Table~\ref{tab:public}). These runs test that profiling,
+training, selection, the single test evaluation and prediction work across modalities; they say nothing about the
+quality of the LLM planner's decisions on such tasks.
+
+\begin{table}[t]
+\centering\small
+\caption{Pipeline check on public data (rule-based planner).}
+\label{tab:public}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Data (subset) & Setting & Test \\
+\midrule
+Covertype \citep{blackard1999comparative} & tabular, 7 classes & macro-F1 \claim{pub_cov} \\
+20 Newsgroups \citep{lang1995newsweeder} & one text column, 5 classes & macro-F1 \claim{pub_news} \\
+CIFAR-10 \citep{krizhevsky2009learning} & images, 10 classes & accuracy \claim{pub_cifar} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Limitations and Threats to Validity}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Developer exposure to test scores.} No code read the test split before selection, but we saw a test
+score after every formal run while revising the design, including the final change of the experiment cap. The
+submitted scores are therefore mildly optimistic.
+\item \textbf{One run per version.} LLM decisions are sampled; with one run per version and task we cannot separate
+a better design from a luckier trajectory.
+\item \textbf{Lessons fitted to the released tasks.} The prompt lessons name no dataset but were counted on the
+released tasks; some, such as \pairswap{} for compared texts, may help these tasks more than an unseen one.
+\item \textbf{Character-based length profile.} The profile reports text lengths in characters. The longest headline
+pair is \claim{max_pair_tokens} tokens, so a sequence length of 128 always sufficed, yet the agent raised it in the
+final two versions.
+\item \textbf{Prompt rules are requests.} The controller enforces validity and limits; the category rule and the ban
+on seed re-runs are only instructions, and one was broken in a submitted run.
+\item \textbf{Narrow fallback.} Text relies on transformers and images on a pretrained ResNet; without a GPU or cached
+weights there is no light-weight alternative.
+\item \textbf{Price evidence.} The official price page shows current prices; we could not retrieve its state on
+2026-10-21 and therefore book the higher peak price throughout.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+An LLM agent with free choice of experiments will, given room, mistake validation noise for progress. Making it
+state and check its evidence, see its own noise level and justify each change made it cheaper, auditable and able
+to stop; on our two tasks it did not make it more accurate, and our first, less constrained version remains
+slightly ahead. We consider the audit trail, the replay tool and this negative result the most reusable outcomes.
+
+\section*{Reproducibility Statement}
+\raggedright
+The code, configuration, tests and all run logs are in the repository \url{\repourl}. The submitted runs are \texttt{outputs/20261121-120449-coupon-222314} and
+\texttt{outputs/20261121-120449-headlines-2caf95}; each contains the final model, test predictions, a summary and
+the complete event log. \texttt{python main.py run --task configs/tasks/coupon.yaml --mode formal} repeats a run;
+model training is seeded but LLM sampling is not. Every number in this report is produced by
+\texttt{docs/paper/assertions.py}, which writes a registry of \claim{n_claims} assertions with their sources
+(\texttt{docs/paper/claims.json}); the paper cites numbers only through that registry. An interactive overview of
+the system and the results is at \url{\siteurl}\sitenote
+
+\section*{Statement on AI Assistance}
+We used the AI coding assistant Claude Code for design discussions, code and tests, debugging, log analysis,
+figures, and drafting this report. It launched and monitored formal runs at our request but made no decision inside
+them: experiments and models were chosen by the agent, whose only LLM is DeepSeek-V4-Pro. The authors are
+responsible for the submitted code and text.
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+
+% =====================================================================
+\clearpage
+\onecolumn
+\appendix
+\section{All Formal Runs}
+\label{app:runs}
+\input{runs_table.tex}
+
+\section{Development Versions}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Version & Main change \\
+\midrule
+early & first LLM planner, 4,096 output tokens, up to 12 experiments \\
+v1 & one LLM call per step, up to 50 experiments \\
+v2 & research review before each decision, diagnostics, LLM-written feature code \\
+v3 & Optuna search inside an experiment, up to 15 experiments \\
+v4 & validation noise in the prompt, one-standard-error selection, wrap-up threshold, collapse detection \\
+v4b & v4 plus an engine patch that introduced a mixed-precision failure \\
+v5 & exploration categories, fact check, mixed-precision fix \\
+v6 & streamed replies, prompt lessons, replay-tested prompts, 5 experiments \\
+v7 & one review per decision, weak model families removed \\
+v8 & up to 12 experiments (submitted) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

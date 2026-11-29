@@ -1,0 +1,303 @@
+{
+  "run_id": "20261116-083925-coupon-e1e61b",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 16.9,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7443349753694581,
+        "f1_macro": 0.7337368504185753,
+        "balanced_accuracy": 0.7307172590077792
+      },
+      "runtime_seconds": 0.5,
+      "notes": null,
+      "error": null,
+      "reason": "Start with a strong, fast tabular baseline. Histogram gradient boosting has native categorical support and is usually the strongest single model for tabular binary classification, so it gives a high-quality initial validation accuracy to guide later tuning."
+    },
+    {
+      "id": 2,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7430142053494859,
+        "balanced_accuracy": 0.7406331362819812
+      },
+      "runtime_seconds": 18.2,
+      "notes": null,
+      "error": null,
+      "reason": "Histogram gradient boosting baseline achieved 0.74433. Next, run a diverse strong tree-bagging baseline to compare and later potentially ensemble; random forest is robust on tabular data and captures interactions."
+    },
+    {
+      "id": 3,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 5,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.738423645320197,
+        "f1_macro": 0.7263144424716477,
+        "balanced_accuracy": 0.7231804404770383
+      },
+      "runtime_seconds": 11.9,
+      "notes": null,
+      "error": null,
+      "reason": "Current best is random_forest (0.75123) with min_samples_leaf=1, which may overfit. Tune the best family by increasing min_samples_leaf to 5 while keeping other RF parameters fixed."
+    },
+    {
+      "id": 4,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7522167487684729,
+        "f1_macro": 0.7449348042378556,
+        "balanced_accuracy": 0.7430121950254426
+      },
+      "runtime_seconds": 6.7,
+      "notes": null,
+      "error": null,
+      "reason": "Current best is random_forest at 0.75123. Extra trees is a strong, diverse tree baseline that often performs similarly and will help identify the best family or ensemble members."
+    },
+    {
+      "id": 5,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 800,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7394088669950739,
+        "f1_macro": 0.7313779751802224,
+        "balanced_accuracy": 0.7294095186090865
+      },
+      "runtime_seconds": 16.4,
+      "notes": null,
+      "error": null,
+      "reason": "Best validation accuracy so far is extra_trees at 0.75222. Tune the most promising family by increasing max_features from 0.3 to 0.5 and n_estimators from 400 to 800 to reduce variance and potentially capture more interactions."
+    },
+    {
+      "id": 6,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.2,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7459489799665322,
+        "balanced_accuracy": 0.7440162468444086
+      },
+      "runtime_seconds": 5.5,
+      "notes": null,
+      "error": null,
+      "reason": "Best model so far is extra_trees (exp4, accuracy 0.75222) with max_features=0.3. Tune one parameter at a time around it: try max_features=0.2 to see if slightly less feature randomness improves validation accuracy."
+    },
+    {
+      "id": 7,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7497536945812808,
+        "f1_macro": 0.7418133056128892,
+        "balanced_accuracy": 0.7396083109771057
+      },
+      "runtime_seconds": 5.0,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is extra_trees; lowering max_features from 0.3 to 0.2 improved validation accuracy to 0.7532. Continue tuning around this promising setting by trying max_features 0.1."
+    },
+    {
+      "id": 8,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 800,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.2,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7546798029556651,
+        "f1_macro": 0.7472521098576027,
+        "balanced_accuracy": 0.7451785728417337
+      },
+      "runtime_seconds": 10.7,
+      "notes": null,
+      "error": null,
+      "reason": "ExtraTrees is the best family so far (id6 accuracy 0.7532 with max_features=0.2, n_estimators=400). Increasing to 800 trees may reduce variance and improve on the current best without changing the promising max_features setting."
+    },
+    {
+      "id": 9,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.2,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7455961541876965,
+        "balanced_accuracy": 0.7434662440746105
+      },
+      "runtime_seconds": 44.9,
+      "notes": null,
+      "error": null,
+      "reason": "ExtraTrees is the best family so far. The best setting used max_features=0.2 and n_estimators=800 (id8, accuracy 0.75468), improving over n_estimators=400 with the same max_features (id6, 0.75320). Increasing to the maximum n_estimators=1000 may further reduce variance and improve validation accuracy."
+    },
+    {
+      "id": 10,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.03,
+        "max_iter": 1200,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7507389162561576,
+        "f1_macro": 0.741084220853007,
+        "balanced_accuracy": 0.7381373503319801
+      },
+      "runtime_seconds": 2.6,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting default was 0.74433, below the best extra_trees 0.75468, but it is often the strongest tabular model when tuned. I will try a lower learning rate with more iterations and more leaf capacity to see if it can surpass the tree ensembles."
+    },
+    {
+      "id": 11,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          8,
+          2,
+          10
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7507389162561576,
+        "f1_macro": 0.7418837026739882,
+        "balanced_accuracy": 0.7392373558715764
+      },
+      "runtime_seconds": 9.2,
+      "notes": "average of experiments [8, 2, 10]",
+      "error": null,
+      "reason": "Current best single models are extra_trees id8 (0.75468), random_forest id2 (0.75123), and hist_gradient_boosting id10 (0.75074). They are diverse algorithm families, so averaging their predicted probabilities may improve validation accuracy."
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Fallback after invalid LLM replies: Rule-based portfolio finished",
+    "stop_condition": "portfolio_complete"
+  },
+  "selected": {
+    "experiment_id": 8,
+    "algorithm": "extra_trees",
+    "parameters": {
+      "n_estimators": 800,
+      "max_depth": 0,
+      "min_samples_leaf": 1,
+      "max_features": 0.2,
+      "class_weight": "none"
+    },
+    "validation_metrics": {
+      "accuracy": 0.7546798029556651,
+      "f1_macro": 0.7472521098576027,
+      "balanced_accuracy": 0.7451785728417337
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-083925-coupon-e1e61b\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7780843515963737,
+    "f1_macro": 0.7726566821138348,
+    "balanced_accuracy": 0.7713813893691537
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 16,
+    "input_tokens": 64369,
+    "output_tokens": 33457,
+    "cost_rmb": "1.461135730560",
+    "budget_rmb": "20",
+    "unresolved_calls": 1,
+    "calls_booked_at_upper_bound": 1,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  }
+}

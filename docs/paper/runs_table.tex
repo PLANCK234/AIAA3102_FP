@@ -1,0 +1,34 @@
+\begin{center}\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllrrrrrrl@{}}
+\toprule
+Run & Task & Version & Exp./cap & Val. acc. & Test acc. & RMB & Calls & Unknown & Note \\
+\midrule
+20261116-080934 & coupon & early & 1/12 & -- & -- & 0.02 & 2 & 0 & aborted: price file updated \\
+20261116-081213 & coupon & early & 2/12 & 0.7512 & 0.7812 & 0.08 & 3 & 1 & LLM call failed after 2 experiments \\
+20261116-081641 & headlines & early & 12/12 & 0.7489 & 0.7129 & 1.37 & 15 & 0 &  \\
+20261116-083925 & coupon & early & 11/12 & 0.7547 & 0.7781 & 1.46 & 16 & 1 &  \\
+20261116-091200 & coupon & v1 & 50/50 & 0.7655 & 0.7828 & 11.54 & 64 & 0 &  \\
+20261116-091200 & headlines & v1 & 41/50 & 0.7957 & 0.7645 & 10.41 & 68 & 0 & 240-minute limit reached \\
+20261116-112321 & coupon & v2 & 2/5 & -- & -- & 4.24 & 11 & 0 & aborted: output truncation fix \\
+20261116-122007 & coupon & v2 & 2/5 & -- & -- & 1.43 & 7 & 0 & aborted: console encoding crash \\
+20261116-123024 & coupon & v2 & 5/5 & 0.7498 & 0.7765 & 4.09 & 15 & 0 &  \\
+20261116-144759 & coupon & v3 & 13/15 & 0.7631 & 0.7718 & 18.87 & 43 & 2 & budget hard stop before wrap-up \\
+20261116-144801 & headlines & v3 & 14/15 & 0.7872 & 0.7550 & 17.09 & 50 & 2 &  \\
+20261116-231837 & coupon & v4 & 7/7 & 0.7645 & 0.7714 & 13.75 & 26 & 0 &  \\
+20261116-231839 & headlines & v4 & 7/7 & 0.7745 & 0.7525 & 8.95 & 25 & 1 &  \\
+20261118-171003 & coupon & v4b & 7/7 & 0.7635 & 0.7797 & 9.23 & 23 & 1 &  \\
+20261118-171005 & headlines & v4b & 7/7 & 0.7032 & 0.6999 & 6.87 & 21 & 0 & mixed-precision bug \\
+20261120-061907 & coupon & v5 & 4/7 & 0.7640 & 0.7627 & 7.82 & 14 & 3 & 3 read timeouts blocked client \\
+20261120-061908 & headlines & v5 & 7/7 & 0.7745 & 0.7525 & 9.41 & 23 & 2 &  \\
+20261121-050450 & coupon & v6 & 3/5 & -- & -- & 3.89 & 12 & 0 & aborted: launching session ended \\
+20261121-050450 & headlines & v6 & 3/5 & -- & -- & 2.96 & 12 & 0 & aborted: launching session ended \\
+20261121-073934 & coupon & v6 & 5/5 & 0.7631 & 0.7710 & 5.83 & 16 & 0 &  \\
+20261121-073934 & headlines & v6 & 5/5 & 0.7638 & 0.7556 & 4.62 & 15 & 0 &  \\
+20261121-101158 & coupon & v7 & 5/5 & 0.7621 & 0.7639 & 4.00 & 11 & 0 &  \\
+20261121-101158 & headlines & v7 & 5/5 & 0.7809 & 0.7540 & 3.18 & 11 & 0 &  \\
+\rowcolor{black!6}20261121-120449 & coupon & v8 & 9/12 & 0.7650 & 0.7718 & 8.98 & 21 & 0 & submitted; agent stopped itself \\
+\rowcolor{black!6}20261121-120449 & headlines & v8 & 12/12 & 0.7766 & 0.7522 & 8.56 & 25 & 0 & submitted \\
+\bottomrule
+\end{tabular}\end{center}
+\noindent Unknown: calls with unknown usage, booked at their worst-case cost and included in RMB. Version labels are defined in Appendix~B. Shaded: submitted runs.

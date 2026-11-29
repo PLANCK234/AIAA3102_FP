@@ -1,0 +1,1142 @@
+{
+  "run_id": "20261116-091200-coupon-2a98a5",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 121.8,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.06,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7443349753694581,
+        "f1_macro": 0.7337368504185753,
+        "balanced_accuracy": 0.7307172590077792
+      },
+      "runtime_seconds": 1.1,
+      "notes": null,
+      "error": null,
+      "reason": "No experiments yet. Start with a strong tabular baseline: histogram gradient boosting has native categorical support, handles the small missing fractions, and is usually among the strongest single models for binary tabular accuracy."
+    },
+    {
+      "id": 2,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 500,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7445784802792527,
+        "balanced_accuracy": 0.7419537364576656
+      },
+      "runtime_seconds": 21.1,
+      "notes": null,
+      "error": null,
+      "reason": "Histogram gradient boosting baseline achieved 0.74433. Add a diverse strong tree-ensemble baseline to compare and later use in ensembles; random forest is robust on tabular data and captures interactions."
+    },
+    {
+      "id": 3,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 500,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7507389162561576,
+        "f1_macro": 0.7432809888273071,
+        "balanced_accuracy": 0.7412998662583192
+      },
+      "runtime_seconds": 27.0,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest is the current best at 0.7532. Extra trees is a strong, diverse tree ensemble that often performs similarly and will be useful for later soft voting; run a comparable baseline."
+    },
+    {
+      "id": 4,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.03,
+        "max_iter": 1000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7458128078817734,
+        "f1_macro": 0.73565146816552,
+        "balanced_accuracy": 0.7327045891598015
+      },
+      "runtime_seconds": 2.2,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting default was fast but underperformed random forest (0.744 vs 0.753). Lower learning rate with more boosting iterations often improves tabular accuracy, so tune HGB with learning_rate=0.03 and max_iter=1000 while keeping other defaults."
+    },
+    {
+      "id": 5,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.03,
+        "max_iter": 1000,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7453201970443349,
+        "f1_macro": 0.7354032610008292,
+        "balanced_accuracy": 0.7325463149814424
+      },
+      "runtime_seconds": 2.6,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting is a strong tabular model and experiment 4 improved by lowering learning_rate to 0.03. Its max_leaf_nodes=31 may be underfitting interactions, so increasing capacity to 64 is a promising next tuning step."
+    },
+    {
+      "id": 6,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 5,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7399014778325124,
+        "f1_macro": 0.7279196146441713,
+        "balanced_accuracy": 0.7247552685517121
+      },
+      "runtime_seconds": 29.3,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest is the current best (0.7532) with min_samples_leaf=1, which can overfit. Try a smoother RF with more trees and min_samples_leaf=5 to reduce variance and potentially improve validation accuracy."
+    },
+    {
+      "id": 7,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          2,
+          3,
+          4
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7556650246305419,
+        "f1_macro": 0.746792405381617,
+        "balanced_accuracy": 0.7439826135815073
+      },
+      "runtime_seconds": 4.2,
+      "notes": "average of experiments [2, 3, 4]",
+      "error": null,
+      "reason": "Current top models are random_forest (0.7532), extra_trees (0.7507), and hist_gradient_boosting (0.7458). Averaging their predicted probabilities is a cheap way to combine strong but different tree/boosting models and may improve validation accuracy."
+    },
+    {
+      "id": 8,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.2,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7441909541848697,
+        "balanced_accuracy": 0.7414037336878675
+      },
+      "runtime_seconds": 30.9,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is random_forest at 0.7532 with max_features=0.3 and min_samples_leaf=1. Exploring a lower max_features=0.2 with more trees may reduce variance and improve the strongest base model, which can then improve the voting ensemble."
+    },
+    {
+      "id": 9,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          2,
+          3,
+          4,
+          8
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7438941198363891,
+        "balanced_accuracy": 0.7409912316105189
+      },
+      "runtime_seconds": 13.6,
+      "notes": "average of experiments [2, 3, 4, 8]",
+      "error": null,
+      "reason": "Current best is soft_voting_ensemble of experiments 2,3,4. Experiment 8 is another strong random forest with different max_features and more trees, so adding it may reduce variance and improve the ensemble."
+    },
+    {
+      "id": 10,
+      "algorithm": "mlp",
+      "parameters": {
+        "hidden_units": 256,
+        "hidden_layers": 2,
+        "alpha": 0.001,
+        "learning_rate": 0.001,
+        "max_epochs": 200
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7270935960591133,
+        "f1_macro": 0.7140222715880611,
+        "balanced_accuracy": 0.7111525921353561
+      },
+      "runtime_seconds": 26.8,
+      "notes": null,
+      "error": null,
+      "reason": "Current best is a tree-based soft voting ensemble at 0.75567. No neural network has been tried yet; an MLP may capture different interactions and serve as a diverse ensemble member later."
+    },
+    {
+      "id": 11,
+      "algorithm": "logistic_regression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6615763546798029,
+        "f1_macro": 0.647402908184588,
+        "balanced_accuracy": 0.6462394055221861
+      },
+      "runtime_seconds": 0.2,
+      "notes": null,
+      "error": null,
+      "reason": "Add a fast linear baseline that has not been tried yet; logistic regression provides a diverse model for later soft-voting ensembles and helps identify whether linear structure is competitive."
+    },
+    {
+      "id": 12,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7497536945812808,
+        "f1_macro": 0.7406664151892368,
+        "balanced_accuracy": 0.7379583026677112
+      },
+      "runtime_seconds": 39.3,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest is the strongest single model so far (validation accuracy 0.7532). Tuning max_features upward from 0.2/0.3 to 0.5 may let trees use more interactions and improve accuracy, and a stronger RF can also improve a later soft-voting ensemble."
+    },
+    {
+      "id": 13,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7522167487684729,
+        "f1_macro": 0.7425683564476152,
+        "balanced_accuracy": 0.7395746777142043
+      },
+      "runtime_seconds": 6.9,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting improved when lowering learning_rate from 0.06 to 0.03 (0.74433 -> 0.74581). Trying a further lower learning_rate with more iterations may continue to improve the strongest boosting baseline, and a stronger member can improve soft voting ensembles."
+    },
+    {
+      "id": 14,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          2,
+          3,
+          13
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7441909541848697,
+        "balanced_accuracy": 0.7414037336878675
+      },
+      "runtime_seconds": 6.6,
+      "notes": "average of experiments [2, 3, 13]",
+      "error": null,
+      "reason": "Best current is soft voting of RF(2), ET(3), and HGB(4). HGB experiment 13 improved over experiment 4, so replacing the weaker HGB member with the stronger one may improve the ensemble."
+    },
+    {
+      "id": 15,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7566502463054188,
+        "f1_macro": 0.7465106732348111,
+        "balanced_accuracy": 0.7431991563986293
+      },
+      "runtime_seconds": 23.9,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest is the strongest individual model (0.7532). Lowering max_features from 0.2/0.3 to 0.1 may decorrelate trees and improve accuracy; min_samples_leaf=1 and unlimited depth were best."
+    },
+    {
+      "id": 16,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.05,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7527093596059113,
+        "f1_macro": 0.7413175124079053,
+        "balanced_accuracy": 0.7378079421982701
+      },
+      "runtime_seconds": 21.1,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest improved as max_features decreased from 0.5 to 0.1 (0.74975 -> 0.7532 -> 0.75665). Testing the catalog minimum 0.05 may further improve or reveal the best region."
+    },
+    {
+      "id": 17,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7492610837438424,
+        "f1_macro": 0.7413511061046967,
+        "balanced_accuracy": 0.7391750354138474
+      },
+      "runtime_seconds": 37.6,
+      "notes": null,
+      "error": null,
+      "reason": "Random forest improved substantially with max_features=0.1 (experiment 15, accuracy 0.75665). Extra trees is a diverse tree ensemble and has not been tested at this promising low max_features setting; it may improve on its previous 0.75074 and later contribute to a voting ensemble."
+    },
+    {
+      "id": 18,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 2,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7413793103448276,
+        "f1_macro": 0.7278258166949333,
+        "balanced_accuracy": 0.7244050869320924
+      },
+      "runtime_seconds": 19.6,
+      "notes": null,
+      "error": null,
+      "reason": "Best individual is random_forest id15 with max_features=0.1, min_samples_leaf=1, n_estimators=1000 (val accuracy 0.75665). Explore nearby regularization by increasing min_samples_leaf to 2 to reduce possible overfitting while keeping the promising max_features=0.1."
+    },
+    {
+      "id": 19,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          15,
+          3,
+          4
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7556650246305419,
+        "f1_macro": 0.7464005746587963,
+        "balanced_accuracy": 0.7434326108117091
+      },
+      "runtime_seconds": 11.3,
+      "notes": "average of experiments [15, 3, 4]",
+      "error": null,
+      "reason": "Best single model is RF exp15 (0.75665). The strongest prior ensemble exp7 combined RF exp2, ET exp3, and HGB exp4 and reached 0.75567. Replacing the weaker RF exp2 with the best RF exp15 in a similar diverse ensemble may improve over both exp15 and exp7."
+    },
+    {
+      "id": 20,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.12,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7556650246305419,
+        "f1_macro": 0.745795147567472,
+        "balanced_accuracy": 0.742607606657012
+      },
+      "runtime_seconds": 27.8,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is random_forest with max_features=0.1 (validation accuracy 0.75665). Tuning the most promising family around that setting by trying a nearby max_features=0.12."
+    },
+    {
+      "id": 21,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          15,
+          13,
+          3
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7527093596059113,
+        "f1_macro": 0.7433328396748302,
+        "balanced_accuracy": 0.7404204553548112
+      },
+      "runtime_seconds": 11.4,
+      "notes": "average of experiments [15, 13, 3]",
+      "error": null,
+      "reason": "Best single models are RF id15 (0.75665), HGB id13 (0.75222), and ET id3 (0.75074). The ensemble [15,3,4] with a weaker HGB member reached 0.75567, so combining the best HGB with the best RF and ET may improve."
+    },
+    {
+      "id": 22,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7433497536945812,
+        "f1_macro": 0.7330362554045625,
+        "balanced_accuracy": 0.7301257092661617
+      },
+      "runtime_seconds": 5.3,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting improved as learning_rate decreased (0.06->0.03->0.01), with best HGB at lr=0.01 and max_leaf_nodes=31 (0.75222). Increasing capacity to max_leaf_nodes=64 at the best low learning rate may capture more interactions and improve accuracy."
+    },
+    {
+      "id": 23,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7492610837438424,
+        "f1_macro": 0.7391851324393903,
+        "balanced_accuracy": 0.7361500201799578
+      },
+      "runtime_seconds": 4.7,
+      "notes": null,
+      "error": null,
+      "reason": "Histogram gradient boosting is the closest non-ensemble competitor to the best random forest (0.75222 vs 0.75665). Lowering learning_rate from 0.06 to 0.01 improved it, so I will now add mild L2 regularization to reduce overfitting while keeping the best HGB settings from experiment 13."
+    },
+    {
+      "id": 24,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 16,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7463054187192119,
+        "f1_macro": 0.735680491579422,
+        "balanced_accuracy": 0.7325878619532616
+      },
+      "runtime_seconds": 5.0,
+      "notes": null,
+      "error": null,
+      "reason": "Histogram gradient boosting improved substantially when lowering learning_rate to 0.01 (experiment 13: 0.75222 vs 0.74433 default). Experiment 22 showed max_leaf_nodes 64 was worse than 31, so I will try a smaller tree complexity, max_leaf_nodes 16, to see if it further reduces overfitting and improves validation accuracy."
+    },
+    {
+      "id": 25,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7428571428571429,
+        "f1_macro": 0.7324698932060896,
+        "balanced_accuracy": 0.729554933010454
+      },
+      "runtime_seconds": 4.6,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting is the strongest non-ensemble after random forest, and its best run (exp 13) used learning_rate 0.01, max_leaf_nodes 31, min_samples_leaf 20. min_samples_leaf has not been tuned; lowering it to 10 may capture more signal and improve accuracy, and a stronger diverse model could also help a later ensemble."
+    },
+    {
+      "id": 26,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7532019704433498,
+        "f1_macro": 0.7406257595143801,
+        "balanced_accuracy": 0.736866210837033
+      },
+      "runtime_seconds": 19.1,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is random_forest with max_features=0.1 and full depth (exp15, accuracy 0.75665). Exploring a depth limit around that setting may reduce overfitting and improve validation accuracy."
+    },
+    {
+      "id": 27,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.09,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7566502463054188,
+        "f1_macro": 0.7461957968756485,
+        "balanced_accuracy": 0.7427866543212808
+      },
+      "runtime_seconds": 8.5,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is random_forest exp15 with max_features=0.1 (accuracy 0.75665); nearby max_features 0.12 gives 0.75567 and 0.05 gives 0.75271. Refine the peak by testing max_features=0.09."
+    },
+    {
+      "id": 28,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": true,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7507389162561576,
+        "f1_macro": 0.7406700497361711,
+        "balanced_accuracy": 0.7375873475621819
+      },
+      "runtime_seconds": 1.2,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting is the strongest diverse member after random forest. Its best so far used learning_rate 0.01 with max_iter 2000 (0.75222); testing learning_rate 0.02 with max_iter 2000 explores an untested region and may improve the member for later soft voting with top random forests."
+    },
+    {
+      "id": 29,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7551724137931034,
+        "f1_macro": 0.7443863217001422,
+        "balanced_accuracy": 0.7409368248617079
+      },
+      "runtime_seconds": 8.0,
+      "notes": null,
+      "error": null,
+      "reason": "Best random forest settings (max_features 0.1, unlimited depth, min_samples_leaf 1) reached 0.75665. Trying a different random seed with the same strong parameters to test variance and possibly improve."
+    },
+    {
+      "id": 30,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          15,
+          27,
+          20
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7576354679802956,
+        "f1_macro": 0.7470112800809758,
+        "balanced_accuracy": 0.7435157047553477
+      },
+      "runtime_seconds": 12.9,
+      "notes": "average of experiments [15, 27, 20]",
+      "error": null,
+      "reason": "Top random forest experiments 15 and 27 both reach 0.75665, and 20 reaches 0.75567. Averaging their predicted probabilities may reduce variance and improve validation accuracy beyond the current best."
+    },
+    {
+      "id": 31,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.08,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7541871921182266,
+        "f1_macro": 0.7434658461382616,
+        "balanced_accuracy": 0.7400702737351914
+      },
+      "runtime_seconds": 7.6,
+      "notes": null,
+      "error": null,
+      "reason": "Best individual models are random forests with max_features 0.09-0.12; exploring slightly lower max_features 0.08 may improve or provide another strong ensemble member."
+    },
+    {
+      "id": 32,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          15,
+          27,
+          20,
+          13
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7527093596059113,
+        "f1_macro": 0.7426158589809906,
+        "balanced_accuracy": 0.7394579505076644
+      },
+      "runtime_seconds": 11.8,
+      "notes": "average of experiments [15, 27, 20, 13]",
+      "error": null,
+      "reason": "Current best is soft_voting_ensemble of random forests 15, 27, 20 at accuracy 0.75764. Hist gradient boosting experiment 13 is the strongest non-RF model at 0.75222 and likely adds diverse errors; adding it to the best ensemble may improve accuracy."
+    },
+    {
+      "id": 33,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.11,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7517241379310344,
+        "f1_macro": 0.7416950693024313,
+        "balanced_accuracy": 0.7385913993811479
+      },
+      "runtime_seconds": 8.4,
+      "notes": null,
+      "error": null,
+      "reason": "Best RF is at max_features 0.1 (0.75665); 0.09 also gives 0.75665 and 0.12 gives 0.75567. Testing the untried neighboring value 0.11 to see if it improves single-model accuracy and can be used in a voting ensemble."
+    },
+    {
+      "id": 34,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7591133004926108,
+        "f1_macro": 0.7490247774414316,
+        "balanced_accuracy": 0.7456405355998196
+      },
+      "runtime_seconds": 7.8,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is random_forest with max_features around 0.09-0.12 (experiments 15/27/20). Running the strongest RF configuration with a different random seed adds diversity for a later soft_voting_ensemble and may slightly improve validation accuracy."
+    },
+    {
+      "id": 35,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          34,
+          15,
+          27
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.758128078817734,
+        "f1_macro": 0.7476844345448521,
+        "balanced_accuracy": 0.744223981703505
+      },
+      "runtime_seconds": 11.7,
+      "notes": "average of experiments [34, 15, 27]",
+      "error": null,
+      "reason": "Best single model is RF exp34 (0.75911); exp15 and exp27 are strong RFs (0.75665). Soft voting of similar strong RFs previously improved over its members (exp30 [15,27,20] reached 0.75764), so try an ensemble of the best RFs [34,15,27] to reduce variance and potentially beat 0.75911."
+    },
+    {
+      "id": 36,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7430142053494859,
+        "balanced_accuracy": 0.7406331362819812
+      },
+      "runtime_seconds": 4.6,
+      "notes": null,
+      "error": null,
+      "reason": "Fallback after invalid LLM replies: Rule-based portfolio: random_forest"
+    },
+    {
+      "id": 37,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "balanced"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7502463054187192,
+        "f1_macro": 0.7444781677683643,
+        "balanced_accuracy": 0.7436166045440517
+      },
+      "runtime_seconds": 8.5,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is random_forest with max_features=0.1 (id34, accuracy 0.75911). Class_weight 'balanced' is untried for random_forest and may help with the mild class imbalance, so test it around the best RF settings."
+    },
+    {
+      "id": 38,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7551724137931034,
+        "f1_macro": 0.7451276256533108,
+        "balanced_accuracy": 0.7418993297088546
+      },
+      "runtime_seconds": 8.4,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is random_forest id34 with max_features=0.1 and unlimited depth (val acc 0.75911). Random forests vary with seed; running the same strong configuration with a new seed may find a better tree ensemble and is cheap (~8s)."
+    },
+    {
+      "id": 39,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7502463054187192,
+        "f1_macro": 0.73913268289493,
+        "balanced_accuracy": 0.7357790650744285
+      },
+      "runtime_seconds": 7.8,
+      "notes": null,
+      "error": null,
+      "reason": "Best validation accuracy so far is random_forest with max_features=0.1 (experiment 34, 0.75911). The same parameters vary with seed (0.75517-0.75911), so trying another seed may find a better model."
+    },
+    {
+      "id": 40,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 1000,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.1,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7546798029556651,
+        "f1_macro": 0.7444581280788177,
+        "balanced_accuracy": 0.7411910527606973
+      },
+      "runtime_seconds": 7.9,
+      "notes": null,
+      "error": null,
+      "reason": "Best model is RF id34 with max_features 0.1, n_estimators 1000, min_samples_leaf 1, max_depth 0. Running the same strong configuration with a different random seed to exploit variance and possibly improve on 0.75911."
+    },
+    {
+      "id": 41,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 0,
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7522167487684729,
+        "f1_macro": 0.7449348042378556,
+        "balanced_accuracy": 0.7430121950254426
+      },
+      "runtime_seconds": 6.1,
+      "notes": null,
+      "error": null,
+      "reason": "Fallback after invalid LLM replies: Rule-based portfolio: extra_trees"
+    },
+    {
+      "id": 42,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7620689655172413,
+        "f1_macro": 0.7532868788295337,
+        "balanced_accuracy": 0.7503026993661119
+      },
+      "runtime_seconds": 3.8,
+      "notes": null,
+      "error": null,
+      "reason": "Hist gradient boosting is the second-best family at 0.75222 (experiment 13) with early_stopping true, which holds out 10% of training rows internally. Disabling early stopping uses all training rows and may improve accuracy while keeping the best HGB settings."
+    },
+    {
+      "id": 43,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          42,
+          34
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7655172413793103,
+        "f1_macro": 0.7558471065400876,
+        "balanced_accuracy": 0.7523731234617728
+      },
+      "runtime_seconds": 4.2,
+      "notes": "average of experiments [42, 34]",
+      "error": null,
+      "reason": "Experiment 42 (hist_gradient_boosting, early_stopping=false) is the best single model at 0.76207, and experiment 34 is the best random forest at 0.75911. They are strong, different model families, so averaging their predicted probabilities may reduce variance and improve validation accuracy."
+    },
+    {
+      "id": 44,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          42,
+          34,
+          41
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7600985221674876,
+        "f1_macro": 0.7509534386392109,
+        "balanced_accuracy": 0.7478820936508314
+      },
+      "runtime_seconds": 6.4,
+      "notes": "average of experiments [42, 34, 41]",
+      "error": null,
+      "reason": "The best current model is soft_voting_ensemble [42,34] with validation accuracy 0.76552. Adding the best extra_trees model (experiment 41, accuracy 0.75222) introduces a different tree ensemble family and may reduce correlated errors, potentially improving the ensemble."
+    },
+    {
+      "id": 45,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7541871921182266,
+        "f1_macro": 0.7449164985995174,
+        "balanced_accuracy": 0.741995283429485
+      },
+      "runtime_seconds": 4.0,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is HGB with early_stopping false (exp42, acc 0.76207). Since disabling early stopping can overfit, try adding L2 regularization 1.0 to the same HGB configuration to see if it improves validation accuracy."
+    },
+    {
+      "id": 46,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 30,
+        "l2_regularization": 0.0,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7576354679802956,
+        "f1_macro": 0.7485437714506695,
+        "balanced_accuracy": 0.7455782151420907
+      },
+      "runtime_seconds": 4.0,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is hist_gradient_boosting with early_stopping false (exp42, acc 0.76207). Its min_samples_leaf was 20; trying 30 may reduce overfitting and improve validation accuracy, potentially yielding a stronger ensemble member with RF exp34."
+    },
+    {
+      "id": 47,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          42,
+          34,
+          46
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7640394088669951,
+        "f1_macro": 0.7549482499957787,
+        "balanced_accuracy": 0.7517608002342457
+      },
+      "runtime_seconds": 4.9,
+      "notes": "average of experiments [42, 34, 46]",
+      "error": null,
+      "reason": "Best current is soft_voting [42,34] at 0.76552. HGB 42 (early_stopping=false) is the best single model at 0.76207, and HGB 46 is another strong HGB variant at 0.75764. Adding a second strong HGB member may reduce variance and improve the ensemble, whereas adding extra_trees in experiment 44 hurt."
+    },
+    {
+      "id": 48,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7556650246305419,
+        "f1_macro": 0.7486130876588519,
+        "balanced_accuracy": 0.7467326274304978
+      },
+      "runtime_seconds": 7.1,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is hist_gradient_boosting experiment 42 (accuracy 0.76207) with early_stopping=false and max_leaf_nodes=31. Testing one change to max_leaf_nodes=64 under early_stopping=false to see if more capacity improves; the early_stopping=true version with 64 leaves was worse, but full training may behave differently."
+    },
+    {
+      "id": 49,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.01,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": false,
+        "class_weight": "balanced"
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7635467980295566,
+        "f1_macro": 0.75915907365224,
+        "balanced_accuracy": 0.7593025648330602
+      },
+      "runtime_seconds": 4.3,
+      "notes": null,
+      "error": null,
+      "reason": "Best single model is HGB exp42 with early_stopping=false and class_weight=none (val accuracy 0.76207). Class_weight='balanced' is an untested variant that may shift the model to handle the minority class better and could improve accuracy or ensemble diversity. If it improves, we can ensemble it with the strong random forest exp34."
+    },
+    {
+      "id": 50,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          49,
+          34
+        ]
+      },
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.761576354679803,
+        "f1_macro": 0.754611462321076,
+        "balanced_accuracy": 0.7526194376518442
+      },
+      "runtime_seconds": 4.8,
+      "notes": "average of experiments [49, 34]",
+      "error": null,
+      "reason": "Best single models are HGB id49 (0.76355) and RF id34 (0.75911); best ensemble id43 [42,34] reached 0.76552. Since id49 is stronger than id42, a two-member ensemble of id49 and id34 may improve on the current best."
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 43,
+    "algorithm": "soft_voting_ensemble",
+    "parameters": {
+      "members": [
+        42,
+        34
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.7655172413793103,
+      "f1_macro": 0.7558471065400876,
+      "balanced_accuracy": 0.7523731234617728
+    }
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261116-091200-coupon-2a98a5\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7828143476547103,
+    "f1_macro": 0.7765130434685293,
+    "balanced_accuracy": 0.7743335929929891
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 64,
+    "input_tokens": 424821,
+    "output_tokens": 292270,
+    "cost_rmb": "11.544613100064",
+    "budget_rmb": "20",
+    "unresolved_calls": 0,
+    "calls_booked_at_upper_bound": 0,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  }
+}

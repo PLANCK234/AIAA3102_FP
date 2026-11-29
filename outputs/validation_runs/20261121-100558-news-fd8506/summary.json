@@ -1,0 +1,816 @@
+{
+  "run_id": "20261121-100558-news-fd8506",
+  "mode": "development",
+  "planner": "rules",
+  "elapsed_minutes": 4.6,
+  "task": {
+    "modality": "text",
+    "task_type": "multiclass",
+    "metric": "f1_macro"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.87,
+        "f1_macro": 0.8709408288847719,
+        "balanced_accuracy": 0.8702720961936347
+      },
+      "runtime_seconds": 32.5,
+      "notes": "best epoch 3; validation score per epoch [0.8521, 0.86849, 0.87094]",
+      "error": null,
+      "reason": "Rule-based portfolio: transformer_finetune",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 1.3886416673660278,
+              "mean_gradient_norm_before_clip": 3.496922144814143,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.078651685393258e-06,
+                7.078651685393258e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 158,
+                "rec.autos": 109,
+                "sci.med": 102,
+                "sci.space": 98,
+                "talk.politics.guns": 133
+              },
+              "validation_mean_confidence": 0.5358638763427734,
+              "validation_score": 0.8521042728811775
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.570129200220108,
+              "mean_gradient_norm_before_clip": 6.868939072855057,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.539325842696629e-06,
+                3.539325842696629e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 142,
+                "rec.autos": 108,
+                "sci.med": 109,
+                "sci.space": 120,
+                "talk.politics.guns": 121
+              },
+              "validation_mean_confidence": 0.7893223762512207,
+              "validation_score": 0.8684921779943545
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.4117731783390045,
+              "mean_gradient_norm_before_clip": 7.3844795803869925,
+              "skipped_overflow_steps": 1,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 135,
+                "rec.autos": 109,
+                "sci.med": 110,
+                "sci.space": 129,
+                "talk.politics.guns": 117
+              },
+              "validation_mean_confidence": 0.8182758688926697,
+              "validation_score": 0.8709408288847719
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_f1_macro_on_sample": 0.8992,
+          "validation_f1_macro": 0.8709,
+          "generalization_gap": 0.0283
+        },
+        "recall_per_class": {
+          "comp.graphics": 0.9091,
+          "rec.autos": 0.8919,
+          "sci.med": 0.8761,
+          "sci.space": 0.811,
+          "talk.politics.guns": 0.8632
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "comp.graphics",
+            "rec.autos",
+            "sci.med",
+            "sci.space",
+            "talk.politics.guns"
+          ],
+          "counts": [
+            [
+              120,
+              2,
+              0,
+              9,
+              1
+            ],
+            [
+              3,
+              99,
+              0,
+              3,
+              6
+            ],
+            [
+              4,
+              0,
+              99,
+              7,
+              3
+            ],
+            [
+              7,
+              5,
+              6,
+              103,
+              6
+            ],
+            [
+              1,
+              3,
+              5,
+              7,
+              101
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8522,
+          "mean_when_wrong": 0.5912
+        },
+        "confident_mistakes": [
+          {
+            "text": "I need some ECG data , uncompressed,  hopefully in ascii format.\nDon't care what it looks like, this is for a signal processing\nproject.",
+            "true": "sci.med",
+            "predicted": "comp.graphics",
+            "confidence": 0.938
+          },
+          {
+            "text": "Do you know of the world-wide-web?  This is a global hypertext (well, \nhypermedia) network running on the internet.  One of the nice things\nabout it is that is ",
+            "true": "sci.space",
+            "predicted": "comp.graphics",
+            "confidence": 0.928
+          },
+          {
+            "text": "Ok, so how about the creation of oil producing bacteria?  I figure\nthat if you can make them to eat it up then you can make them to shit it.\nAny comments?",
+            "true": "sci.space",
+            "predicted": "sci.med",
+            "confidence": 0.887
+          },
+          {
+            "text": "Or have different classes of competetors.. and made the total purse $6billion\nor $7billion (depending on how many different classes there are, as in auto\nracing",
+            "true": "sci.space",
+            "predicted": "rec.autos",
+            "confidence": 0.857
+          },
+          {
+            "text": "Tennessee, at least, does not require any sort of safety class to\nget a driver's license.  All that is required is one twenty question\nquiz and to drive a car a",
+            "true": "talk.politics.guns",
+            "predicted": "rec.autos",
+            "confidence": 0.853
+          },
+          {
+            "text": "Peanut butter was definitely my favorite. I don't think I ever took a second bite\nof the strawberry.\n\nI recently joined Nutri-System and their \"Chewy Fudge Bar\"",
+            "true": "sci.space",
+            "predicted": "sci.med",
+            "confidence": 0.853
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 3,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 128,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.8966666666666666,
+        "f1_macro": 0.8971439762769876,
+        "balanced_accuracy": 0.8973772282705458
+      },
+      "runtime_seconds": 47.7,
+      "notes": "best epoch 3; validation score per epoch [0.86699, 0.88864, 0.89714]",
+      "error": null,
+      "reason": "Rule-based portfolio: transformer_finetune",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 1.4038394775390626,
+              "mean_gradient_norm_before_clip": 3.7672555408780535,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.078651685393258e-06,
+                7.078651685393258e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 159,
+                "rec.autos": 110,
+                "sci.med": 103,
+                "sci.space": 114,
+                "talk.politics.guns": 114
+              },
+              "validation_mean_confidence": 0.5749598145484924,
+              "validation_score": 0.8669924884102217
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.521171139717102,
+              "mean_gradient_norm_before_clip": 9.363563029492488,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                3.539325842696629e-06,
+                3.539325842696629e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 137,
+                "rec.autos": 112,
+                "sci.med": 112,
+                "sci.space": 117,
+                "talk.politics.guns": 122
+              },
+              "validation_mean_confidence": 0.8335434198379517,
+              "validation_score": 0.8886350021261468
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.3436794571876526,
+              "mean_gradient_norm_before_clip": 9.684130445359246,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 134,
+                "rec.autos": 110,
+                "sci.med": 113,
+                "sci.space": 121,
+                "talk.politics.guns": 122
+              },
+              "validation_mean_confidence": 0.8583142161369324,
+              "validation_score": 0.8971439762769876
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_f1_macro_on_sample": 0.9246,
+          "validation_f1_macro": 0.8971,
+          "generalization_gap": 0.0275
+        },
+        "recall_per_class": {
+          "comp.graphics": 0.9167,
+          "rec.autos": 0.9099,
+          "sci.med": 0.9204,
+          "sci.space": 0.8425,
+          "talk.politics.guns": 0.8974
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "comp.graphics",
+            "rec.autos",
+            "sci.med",
+            "sci.space",
+            "talk.politics.guns"
+          ],
+          "counts": [
+            [
+              121,
+              2,
+              2,
+              5,
+              2
+            ],
+            [
+              2,
+              101,
+              0,
+              2,
+              6
+            ],
+            [
+              5,
+              0,
+              104,
+              2,
+              2
+            ],
+            [
+              6,
+              4,
+              3,
+              107,
+              7
+            ],
+            [
+              0,
+              3,
+              4,
+              5,
+              105
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8836,
+          "mean_when_wrong": 0.6388
+        },
+        "confident_mistakes": [
+          {
+            "text": "I need some ECG data , uncompressed,  hopefully in ascii format.\nDon't care what it looks like, this is for a signal processing\nproject.",
+            "true": "sci.med",
+            "predicted": "comp.graphics",
+            "confidence": 0.942
+          },
+          {
+            "text": "Do you know of the world-wide-web?  This is a global hypertext (well, \nhypermedia) network running on the internet.  One of the nice things\nabout it is that is ",
+            "true": "sci.space",
+            "predicted": "comp.graphics",
+            "confidence": 0.937
+          },
+          {
+            "text": "Tennessee, at least, does not require any sort of safety class to\nget a driver's license.  All that is required is one twenty question\nquiz and to drive a car a",
+            "true": "talk.politics.guns",
+            "predicted": "rec.autos",
+            "confidence": 0.907
+          },
+          {
+            "text": "Look in the /pub/SPACE directory on ames.arc.nasa.gov - there are a number\nof earth images there. You may have to hunt around the subdirectories as\nthings tend ",
+            "true": "comp.graphics",
+            "predicted": "sci.space",
+            "confidence": 0.894
+          },
+          {
+            "text": "Peanut butter was definitely my favorite. I don't think I ever took a second bite\nof the strawberry.\n\nI recently joined Nutri-System and their \"Chewy Fudge Bar\"",
+            "true": "sci.space",
+            "predicted": "sci.med",
+            "confidence": 0.89
+          },
+          {
+            "text": "Hi all.  I'm looking for datasets of a human body or head  in any\nof the popular formats.  I'm doing a presentation tomorrow which\ncould be greatly enhanced by ",
+            "true": "comp.graphics",
+            "predicted": "sci.space",
+            "confidence": 0.885
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.0683,
+          "validation_f1_macro_of_average": 0.8904
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "roberta-base",
+        "epochs": 4,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": false,
+        "device": "auto",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.9016666666666666,
+        "f1_macro": 0.9027168334039744,
+        "balanced_accuracy": 0.9018757519907264
+      },
+      "runtime_seconds": 86.0,
+      "notes": "best epoch 2; validation score per epoch [0.87931, 0.90272, 0.90037, 0.90215]",
+      "error": null,
+      "reason": "Rule-based portfolio: transformer_finetune",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 1.389414402961731,
+              "mean_gradient_norm_before_clip": 3.7659898466534085,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.974683544303799e-06,
+                7.974683544303799e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 153,
+                "rec.autos": 109,
+                "sci.med": 98,
+                "sci.space": 126,
+                "talk.politics.guns": 114
+              },
+              "validation_mean_confidence": 0.5981025099754333,
+              "validation_score": 0.8793131020797034
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.46778573107719423,
+              "mean_gradient_norm_before_clip": 9.33832727885637,
+              "skipped_overflow_steps": 2,
+              "encoder_frozen": false,
+              "learning_rates": [
+                5.3164556962025316e-06,
+                5.3164556962025316e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 140,
+                "rec.autos": 106,
+                "sci.med": 105,
+                "sci.space": 118,
+                "talk.politics.guns": 131
+              },
+              "validation_mean_confidence": 0.8648554682731628,
+              "validation_score": 0.9027168334039744
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.2844101274013519,
+              "mean_gradient_norm_before_clip": 10.456161313586765,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.6582278481012658e-06,
+                2.6582278481012658e-06
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 133,
+                "rec.autos": 111,
+                "sci.med": 118,
+                "sci.space": 119,
+                "talk.politics.guns": 119
+              },
+              "validation_mean_confidence": 0.8938701152801514,
+              "validation_score": 0.9003704031860063
+            },
+            {
+              "epoch": 4,
+              "training_loss": 0.22288814866542817,
+              "mean_gradient_norm_before_clip": 9.08314329480368,
+              "skipped_overflow_steps": 0,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "comp.graphics": 135,
+                "rec.autos": 110,
+                "sci.med": 117,
+                "sci.space": 121,
+                "talk.politics.guns": 117
+              },
+              "validation_mean_confidence": 0.901839017868042,
+              "validation_score": 0.9021525422142884
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_f1_macro_on_sample": 0.9272,
+          "validation_f1_macro": 0.9027,
+          "generalization_gap": 0.0245
+        },
+        "recall_per_class": {
+          "comp.graphics": 0.9394,
+          "rec.autos": 0.9099,
+          "sci.med": 0.8938,
+          "sci.space": 0.8346,
+          "talk.politics.guns": 0.9316
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "comp.graphics",
+            "rec.autos",
+            "sci.med",
+            "sci.space",
+            "talk.politics.guns"
+          ],
+          "counts": [
+            [
+              124,
+              1,
+              1,
+              4,
+              2
+            ],
+            [
+              2,
+              101,
+              0,
+              2,
+              6
+            ],
+            [
+              5,
+              0,
+              101,
+              3,
+              4
+            ],
+            [
+              8,
+              1,
+              2,
+              106,
+              10
+            ],
+            [
+              1,
+              3,
+              1,
+              3,
+              109
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8883,
+          "mean_when_wrong": 0.65
+        },
+        "confident_mistakes": [
+          {
+            "text": "I need some ECG data , uncompressed,  hopefully in ascii format.\nDon't care what it looks like, this is for a signal processing\nproject.",
+            "true": "sci.med",
+            "predicted": "comp.graphics",
+            "confidence": 0.944
+          },
+          {
+            "text": "Do you know of the world-wide-web?  This is a global hypertext (well, \nhypermedia) network running on the internet.  One of the nice things\nabout it is that is ",
+            "true": "sci.space",
+            "predicted": "comp.graphics",
+            "confidence": 0.935
+          },
+          {
+            "text": "That is absolutely correct.  They have a streak of meanness that runs much\ndeeper and stronger than anything I ever experienced even during the height\nof the 60",
+            "true": "rec.autos",
+            "predicted": "talk.politics.guns",
+            "confidence": 0.91
+          },
+          {
+            "text": "Tennessee, at least, does not require any sort of safety class to\nget a driver's license.  All that is required is one twenty question\nquiz and to drive a car a",
+            "true": "talk.politics.guns",
+            "predicted": "rec.autos",
+            "confidence": 0.888
+          },
+          {
+            "text": "Look in the /pub/SPACE directory on ames.arc.nasa.gov - there are a number\nof earth images there. You may have to hunt around the subdirectories as\nthings tend ",
+            "true": "comp.graphics",
+            "predicted": "sci.space",
+            "confidence": 0.885
+          },
+          {
+            "text": "Peanut butter was definitely my favorite. I don't think I ever took a second bite\nof the strawberry.\n\nI recently joined Nutri-System and their \"Chewy Fudge Bar\"",
+            "true": "sci.space",
+            "predicted": "sci.med",
+            "confidence": 0.867
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 2,
+          "prediction_disagreement": 0.0367,
+          "validation_f1_macro_of_average": 0.9009
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "soft_voting_ensemble",
+      "parameters": {
+        "members": [
+          1,
+          2,
+          3
+        ]
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.9,
+        "f1_macro": 0.9006636481538199,
+        "balanced_accuracy": 0.9010979772668855
+      },
+      "runtime_seconds": 55.6,
+      "notes": "average of experiments [1, 2, 3]",
+      "error": null,
+      "reason": "Rule-based portfolio: average the top three models",
+      "diagnostics": {
+        "fit": {
+          "train_f1_macro_on_sample": 0.9229,
+          "validation_f1_macro": 0.9007,
+          "generalization_gap": 0.0223
+        },
+        "recall_per_class": {
+          "comp.graphics": 0.9242,
+          "rec.autos": 0.9189,
+          "sci.med": 0.9204,
+          "sci.space": 0.8189,
+          "talk.politics.guns": 0.9231
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "comp.graphics",
+            "rec.autos",
+            "sci.med",
+            "sci.space",
+            "talk.politics.guns"
+          ],
+          "counts": [
+            [
+              122,
+              1,
+              2,
+              5,
+              2
+            ],
+            [
+              2,
+              102,
+              0,
+              2,
+              5
+            ],
+            [
+              5,
+              0,
+              104,
+              2,
+              2
+            ],
+            [
+              6,
+              2,
+              4,
+              104,
+              11
+            ],
+            [
+              0,
+              3,
+              3,
+              3,
+              108
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.8651,
+          "mean_when_wrong": 0.5971
+        },
+        "confident_mistakes": [
+          {
+            "text": "I need some ECG data , uncompressed,  hopefully in ascii format.\nDon't care what it looks like, this is for a signal processing\nproject.",
+            "true": "sci.med",
+            "predicted": "comp.graphics",
+            "confidence": 0.941
+          },
+          {
+            "text": "Do you know of the world-wide-web?  This is a global hypertext (well, \nhypermedia) network running on the internet.  One of the nice things\nabout it is that is ",
+            "true": "sci.space",
+            "predicted": "comp.graphics",
+            "confidence": 0.933
+          },
+          {
+            "text": "Tennessee, at least, does not require any sort of safety class to\nget a driver's license.  All that is required is one twenty question\nquiz and to drive a car a",
+            "true": "talk.politics.guns",
+            "predicted": "rec.autos",
+            "confidence": 0.883
+          },
+          {
+            "text": "Peanut butter was definitely my favorite. I don't think I ever took a second bite\nof the strawberry.\n\nI recently joined Nutri-System and their \"Chewy Fudge Bar\"",
+            "true": "sci.space",
+            "predicted": "sci.med",
+            "confidence": 0.87
+          },
+          {
+            "text": "Look in the /pub/SPACE directory on ames.arc.nasa.gov - there are a number\nof earth images there. You may have to hunt around the subdirectories as\nthings tend ",
+            "true": "comp.graphics",
+            "predicted": "sci.space",
+            "confidence": 0.854
+          },
+          {
+            "text": "Or have different classes of competetors.. and made the total purse $6billion\nor $7billion (depending on how many different classes there are, as in auto\nracing",
+            "true": "sci.space",
+            "predicted": "rec.autos",
+            "confidence": 0.83
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 3,
+          "prediction_disagreement": 0.025,
+          "validation_f1_macro_of_average": 0.9046
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Rule-based portfolio finished",
+    "stop_condition": "portfolio_complete"
+  },
+  "selected": {
+    "experiment_id": 3,
+    "algorithm": "transformer_finetune",
+    "parameters": {
+      "model_name": "roberta-base",
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "batch_size": 32,
+      "max_length": 256,
+      "pair_swap_augmentation": false,
+      "device": "auto",
+      "encoder_lr_scale": 1.0,
+      "freeze_encoder_epochs": 0
+    },
+    "validation_metrics": {
+      "accuracy": 0.9016666666666666,
+      "f1_macro": 0.9027168334039744,
+      "balanced_accuracy": 0.9018757519907264
+    },
+    "searched_parameters": null,
+    "rule": "highest validation f1_macro (0.9027); one standard error on 600 validation rows = 0.0121"
+  },
+  "final_model": "outputs\\validation_runs\\20261121-100558-news-fd8506\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.8908333333333334,
+    "f1_macro": 0.8914742518069563,
+    "balanced_accuracy": 0.8936476381946529
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_rmb": "0",
+    "unresolved_calls": 0
+  },
+  "research_notes": []
+}

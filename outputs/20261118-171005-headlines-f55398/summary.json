@@ -1,0 +1,942 @@
+{
+  "run_id": "20261118-171005-headlines-f55398",
+  "mode": "formal",
+  "planner": "llm",
+  "elapsed_minutes": 69.8,
+  "task": {
+    "modality": "text",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": false,
+        "device": "cuda",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6882978723404255,
+        "f1_macro": 0.6857281414919412,
+        "balanced_accuracy": 0.6865575983223042
+      },
+      "runtime_seconds": 83.1,
+      "notes": "best epoch 3; validation score per epoch [0.5117, 0.56383, 0.6883]",
+      "error": null,
+      "reason": "No experiments yet. A pretrained transformer fine-tuned on the headline pair is likely the strongest single model for this binary text task, and we have enough time/experiments to still run lexical baselines later. I set max_length=256 because the combined headline lengths exceed the 128 default; pair_swap_augmentation is false because we do not know that swapping the two headlines reverses the label.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.695967879744556,
+              "mean_gradient_norm_before_clip": 1.345052183018281,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.4168937329700274e-05,
+                1.4168937329700274e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 0,
+                "1": 940
+              },
+              "validation_mean_confidence": 0.5047571063041687,
+              "validation_score": 0.5117021276595745
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6939814218252973,
+              "mean_gradient_norm_before_clip": 1.2157742157578468,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.084468664850137e-06,
+                7.084468664850137e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 133,
+                "1": 807
+              },
+              "validation_mean_confidence": 0.5159411430358887,
+              "validation_score": 0.5638297872340425
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6526265936276379,
+              "mean_gradient_norm_before_clip": 3.969035495015291,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 396,
+                "1": 544
+              },
+              "validation_mean_confidence": 0.6603603363037109,
+              "validation_score": 0.6882978723404255
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": false
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.6585,
+          "validation_accuracy": 0.6883,
+          "generalization_gap": -0.0298
+        },
+        "recall_per_class": {
+          "0": 0.6122,
+          "1": 0.7609
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              281,
+              178
+            ],
+            [
+              115,
+              366
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6765,
+          "mean_when_wrong": 0.6247
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "We've Found A Phrase That Really Captures The Essence Of How Terrible These Statements Are",
+            "headline_B": "If You Laugh, You Get It. If You're Offended, You're Part Of The Problem.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.874
+          },
+          {
+            "headline_A": "Show These Gifs To Anyone Who Tells You That It Might Be Time To Give Up On Your Dreams",
+            "headline_B": "Feel Like Just Giving Up? These Are The 8 Gifs You Need In Your Life Right Now.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.868
+          },
+          {
+            "headline_A": "I Love Seafood, So I Was Pretty Unhappy To Learn About This Dark Side Of Fishing.",
+            "headline_B": "Dolphins and Sea Turtles Are So Beautiful. I'm Happy To Know I Can Eat Seafood And Not Harm Them.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.862
+          },
+          {
+            "headline_A": "Why Was Damon Nearly Executed For A Crime He Didn't Commit?",
+            "headline_B": "It Took 15 Years For A Man To Convince People He Didn't Commit The Crime He Was On Death Row For",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.852
+          },
+          {
+            "headline_A": "For The First Time In Their Lives, These Woman Take A Look At Their Most Private Of Parts",
+            "headline_B": "What's A Vagina Booth? Eh, Pretty Much Like It Sounds.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.85
+          },
+          {
+            "headline_A": "Sometimes A Word Is So Much Worse Than A Playful Insult. Here's How To Know When You Can Use It.",
+            "headline_B": "Do You Sometimes Use The Word 'Retard?' Here's A Good Way To Know When It's Okay and When It's Not.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 6,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": false,
+        "device": "cuda",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "failed",
+      "validation_metrics": {},
+      "runtime_seconds": 52.4,
+      "notes": null,
+      "error": "RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "reason": "The only model, distilroberta-base at 3 epochs, is clearly underfit: training loss is still 0.653, train sample accuracy is 0.659, and validation rose each epoch (0.512 -> 0.564 -> 0.688). Extending fine-tuning to 6 epochs directly addresses the main bottleneck with low risk and is more evidence-supported than switching to roberta-base before exhausting the current model. Validation SE is 0.0151, so a real gain needs to exceed ~1.5 points; longer training is the most plausible way to get that now.",
+      "diagnostics": null
+    },
+    {
+      "id": 3,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 5,
+        "learning_rate": 1.5e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": false,
+        "device": "cuda",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "failed",
+      "validation_metrics": {},
+      "runtime_seconds": 35.9,
+      "notes": null,
+      "error": "RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "reason": "The only successful model, distilroberta-base 3 epochs, is underfit: training loss 0.653, train sample accuracy 0.659, and validation rose each epoch to 0.6883. The 6-epoch rerun at learning_rate 2e-05 failed with non-finite gradients, so longer training needs a lower learning rate. A 5-epoch run at 1.5e-05 gives more total update than the successful 3-epoch run but less than the failed 6-epoch run, directly addressing underfitting while reducing instability. TF-IDF baselines are lower priority for the best validation score, though they may be useful later for ensemble diversity; pair-difference is riskier because antisymmetry is unproven.",
+      "diagnostics": null
+    },
+    {
+      "id": 4,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 6,
+        "learning_rate": 1e-05,
+        "batch_size": 32,
+        "max_length": 256,
+        "pair_swap_augmentation": false,
+        "device": "cuda",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "failed",
+      "validation_metrics": {},
+      "runtime_seconds": 45.9,
+      "notes": null,
+      "error": "RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "reason": "The only successful model, distilroberta-base 3 epochs at lr 2e-05, is underfit (train loss 0.653, train sample accuracy 0.659, validation rose each epoch to 0.6883). Two longer runs failed with non-finite gradients because longer schedules kept the epoch-2 learning rate too high. Lowering the initial learning rate to 1e-05 with 6 epochs keeps per-step updates below the successful run's epoch-2 level while increasing total updates, directly addressing underfitting and avoiding the gradient explosion. A lexical baseline is lower expected value now, and roberta-base is riskier/slower before exhausting the current model.",
+      "diagnostics": null
+    },
+    {
+      "id": 5,
+      "algorithm": "tfidf_pair_difference",
+      "parameters": {
+        "analyzer": "word",
+        "max_ngram": 2,
+        "min_df": 2,
+        "C": 0.5
+      },
+      "feature_code": null,
+      "search": {
+        "parameters": {
+          "analyzer": {
+            "choices": [
+              "word",
+              "char_wb",
+              "word+char"
+            ]
+          },
+          "max_ngram": {
+            "low": 1,
+            "high": 4,
+            "log": false
+          },
+          "min_df": {
+            "low": 1,
+            "high": 10,
+            "log": false
+          },
+          "C": {
+            "low": 0.01,
+            "high": 100.0,
+            "log": true
+          }
+        },
+        "trials": 30,
+        "folds": 3,
+        "max_minutes": 15
+      },
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7031914893617022,
+        "f1_macro": 0.7027309174127865,
+        "balanced_accuracy": 0.7026551438316144
+      },
+      "runtime_seconds": 238.0,
+      "notes": "searched 17 trials (13 pruned) in 232.1 s; chose {'analyzer': 'word+char', 'max_ngram': 3, 'min_df': 2, 'C': 0.2432465935949286}",
+      "error": null,
+      "reason": "Best is distilroberta-base 3 epochs at 0.6883 (SE 0.0151). Longer transformer runs failed with non-finite gradients even at lower learning rates, so another transformer attempt is risky. No lexical baseline exists, and the task has exactly two headline columns, making the antisymmetric TF-IDF pair-difference model a high-value test: if the label reverses when headlines swap, it should be strong and diverse. The search is fast and safe, and a weak result would still inform the remaining two experiments.",
+      "diagnostics": {
+        "search": {
+          "folds": 3,
+          "trials_requested": 30,
+          "trials_completed": 17,
+          "trials_pruned": 13,
+          "trials_failed": 0,
+          "search_seconds": 232.1,
+          "cv_accuracy_of_fixed_parameters": 0.67353,
+          "best_cv_accuracy": 0.70064,
+          "best_cv_fold_scores": [
+            0.70582,
+            0.69787,
+            0.69823
+          ],
+          "best_parameters": {
+            "analyzer": "word+char",
+            "max_ngram": 3,
+            "min_df": 2,
+            "C": 0.2432465935949286
+          },
+          "top_trials": [
+            {
+              "cv": 0.70064,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "min_df": 2,
+                "C": 0.2432465935949286
+              }
+            },
+            {
+              "cv": 0.6951,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 2,
+                "min_df": 2,
+                "C": 0.9565499215943827
+              }
+            },
+            {
+              "cv": 0.69401,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "min_df": 3,
+                "C": 0.21414172603250733
+              }
+            },
+            {
+              "cv": 0.69353,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 3,
+                "min_df": 3,
+                "C": 0.16272562306043623
+              }
+            },
+            {
+              "cv": 0.69269,
+              "parameters": {
+                "analyzer": "word+char",
+                "max_ngram": 4,
+                "min_df": 3,
+                "C": 1.1809272080618967
+              }
+            }
+          ],
+          "parameter_importance": {
+            "min_df": 0.899,
+            "C": 0.061,
+            "max_ngram": 0.037,
+            "analyzer": 0.003
+          }
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.9045,
+          "validation_accuracy": 0.7032,
+          "generalization_gap": 0.2013
+        },
+        "recall_per_class": {
+          "0": 0.6797,
+          "1": 0.7256
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              312,
+              147
+            ],
+            [
+              132,
+              349
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6757,
+          "mean_when_wrong": 0.6161
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "A Man Sings The Slow-Jam Of The Century About How Sex Should Really Go",
+            "headline_B": "A Man Serenades A Girl With The Most Respectful R&B Jam I've Ever Heard",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.897
+          },
+          {
+            "headline_A": "He Thought He Would Be Eaten Alive. Instead, He Got A Winning Photograph That Made Me Care.",
+            "headline_B": "He Saw Something No One Had Seen (I Hope). It Changed Him And It Made Me Think.",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.869
+          },
+          {
+            "headline_A": "Guy Starts Out Defending Trolls, Realizes He's Wrong, And Explains What Changed His Mind",
+            "headline_B": "Why Would A Troll Spend All His Free Time Being A Jerk To Strangers? There Are Lots Of Reasons.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.867
+          },
+          {
+            "headline_A": "When You Approach A Depressed Person, You May Think You're Helping, But You Could Be Hurting Them",
+            "headline_B": "Let These Drawings With A Dog Show You What Should You Do When You Approach Someone With Depression",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.863
+          },
+          {
+            "headline_A": "EPIC MASHUP: The Women Of Mad Men Sing For Their Freedom",
+            "headline_B": "If I Had To Deal With What These Women Deal With I Would Be Mad Too",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.839
+          },
+          {
+            "headline_A": "The Four Types Of Immortality Everyone Believes In. Which One Do You Prefer?",
+            "headline_B": "When Your Child Asks You The One Question You'd Love To Know The Answer To",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.834
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.2872,
+          "validation_accuracy_of_average": 0.7138
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "batch_size": 64,
+        "max_length": 128,
+        "pair_swap_augmentation": true,
+        "device": "cuda",
+        "encoder_lr_scale": 1.0,
+        "freeze_encoder_epochs": 0
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.6340425531914894,
+        "f1_macro": 0.6339829035062301,
+        "balanced_accuracy": 0.63409110467934
+      },
+      "runtime_seconds": 72.7,
+      "notes": "best epoch 3; validation score per epoch [0.5234, 0.62766, 0.63404]",
+      "error": null,
+      "reason": "Best is pair-difference at 0.7032; transformer at 0.6883 is within 1 SE. Pair-difference's antisymmetric design and success imply the label likely reverses when headline order swaps, so giving the transformer the same inductive bias via pair_swap_augmentation is the highest-value untested hypothesis. The review candidate uses batch_size 32/max_length 256, which doubles optimizer steps and risks the non-finite gradients that killed longer runs; I use batch_size 64/max_length 128 to keep tokens per batch and total steps similar to the successful 3-epoch run while still training on both orders. A standard TF-IDF SVM search is safer but unlikely to beat 0.7032 or make a final ensemble clearly above one SE.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.6959839163954151,
+              "mean_gradient_norm_before_clip": 1.039312298481281,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.4168937329700274e-05,
+                1.4168937329700274e-05
+              ],
+              "validation_prediction_counts": {
+                "0": 467,
+                "1": 473
+              },
+              "validation_mean_confidence": 0.5000832080841064,
+              "validation_score": 0.5234042553191489
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.6945870528736972,
+              "mean_gradient_norm_before_clip": 0.8024245447837389,
+              "encoder_frozen": false,
+              "learning_rates": [
+                7.084468664850137e-06,
+                7.084468664850137e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 465,
+                "1": 475
+              },
+              "validation_mean_confidence": 0.5002703666687012,
+              "validation_score": 0.6276595744680851
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6936854012198311,
+              "mean_gradient_norm_before_clip": 0.7650460661603854,
+              "encoder_frozen": false,
+              "learning_rates": [
+                0.0,
+                0.0
+              ],
+              "validation_prediction_counts": {
+                "0": 469,
+                "1": 471
+              },
+              "validation_mean_confidence": 0.5018872022628784,
+              "validation_score": 0.6340425531914894
+            }
+          ],
+          "encoder_lr_scale": 1.0,
+          "freeze_encoder_epochs": 0,
+          "pair_swap_augmentation": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.611,
+          "validation_accuracy": 0.634,
+          "generalization_gap": -0.023
+        },
+        "recall_per_class": {
+          "0": 0.6362,
+          "1": 0.632
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              292,
+              167
+            ],
+            [
+              177,
+              304
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5021,
+          "mean_when_wrong": 0.5016
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "Watch The Syrian Refugee Camp That Grows From Empty To Full-Blown-City-Scale In 3 Years",
+            "headline_B": "How Can A Place Turn From That Photo On The Left To That Photo On The Right?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.51
+          },
+          {
+            "headline_A": "The 'National Marriage Organization' Is Setting The Record 'Straight' About 'Gay Marriage'",
+            "headline_B": "Listen Gay People: You're ALREADY Equal!",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.51
+          },
+          {
+            "headline_A": "This Guy Wants Everyone To Pain Their Thumbnails Red So They'll Stop Texting While Driving",
+            "headline_B": "Who Knew A Bottle Of Red Nail Polish Might Be Responsible For Saving Lives?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.51
+          },
+          {
+            "headline_A": "Did These Dudes Just Win A Dance Off ...With The Law?",
+            "headline_B": "These Dudes Have Challenged Congress To A Dance Off — Whoever Wins Could Change Drug Laws Forever",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.509
+          },
+          {
+            "headline_A": "Are You Falling For The Biggest Trick Designed To Get Your Cash?",
+            "headline_B": "Introducing ‘50 Shades Of Green’, In Which Powerful Corporations Have Their Way With The Environment",
+            "true": "1",
+            "predicted": "0",
+            "confidence": 0.509
+          },
+          {
+            "headline_A": "This ‘Aw’-Worthy Little Guy Has A Job No One Else Could Really Do",
+            "headline_B": "This Adorable Little Guy Seems to Bark, ‘What’s Normal, Anyway?’",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.509
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 5,
+          "prediction_disagreement": 0.3585,
+          "validation_accuracy_of_average": 0.7053
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "transformer_finetune",
+      "parameters": {
+        "model_name": "distilroberta-base",
+        "epochs": 4,
+        "learning_rate": 1e-05,
+        "batch_size": 64,
+        "max_length": 128,
+        "pair_swap_augmentation": false,
+        "device": "cuda",
+        "encoder_lr_scale": 0.5,
+        "freeze_encoder_epochs": 1
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.5202127659574468,
+        "f1_macro": 0.3647649372541674,
+        "balanced_accuracy": 0.5089138912668324
+      },
+      "runtime_seconds": 176.1,
+      "notes": "best epoch 1; validation score per epoch [0.52021, 0.5117, 0.50532]; COLLAPSED: no better than always predicting the majority class (0.5117); stopped early",
+      "error": null,
+      "reason": "Best is tfidf_pair_difference at 0.7032 (SE 0.0149). Transformer exp1 was underfit at 0.6883, exp6 with pair_swap collapsed to 0.634, and longer transformer runs failed with non-finite gradients. With only one experiment left, the highest-value option is a stabilized transformer: it is the only candidate with plausible gain above 0.703, while a TF-IDF linear SVM search is safe but likely within one SE of the current best and cannot be ensembled afterward. I use the stable geometry from exp6 (batch_size 64, max_length 128) but disable pair_swap, lower the learning rate to 1e-05, freeze the encoder for the first epoch, and scale the encoder LR to 0.5 to avoid the non-finite gradients that killed longer runs.",
+      "diagnostics": {
+        "optimization": {
+          "device": "cuda",
+          "epoch_diagnostics": [
+            {
+              "epoch": 1,
+              "training_loss": 0.696679866876879,
+              "mean_gradient_norm_before_clip": 1.0638979001687123,
+              "encoder_frozen": true,
+              "learning_rates": [
+                3.987730061349693e-06,
+                7.975460122699386e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 16,
+                "1": 924
+              },
+              "validation_mean_confidence": 0.506652295589447,
+              "validation_score": 0.5202127659574468
+            },
+            {
+              "epoch": 2,
+              "training_loss": 0.694450121236959,
+              "mean_gradient_norm_before_clip": 1.0683102311996313,
+              "encoder_frozen": false,
+              "learning_rates": [
+                2.6584867075664624e-06,
+                5.316973415132925e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 0,
+                "1": 940
+              },
+              "validation_mean_confidence": 0.5137632489204407,
+              "validation_score": 0.5117021276595745
+            },
+            {
+              "epoch": 3,
+              "training_loss": 0.6936452497403143,
+              "mean_gradient_norm_before_clip": 1.0755487416799252,
+              "encoder_frozen": false,
+              "learning_rates": [
+                1.3292433537832312e-06,
+                2.6584867075664624e-06
+              ],
+              "validation_prediction_counts": {
+                "0": 410,
+                "1": 530
+              },
+              "validation_mean_confidence": 0.5055285692214966,
+              "validation_score": 0.5053191489361702
+            }
+          ],
+          "encoder_lr_scale": 0.5,
+          "freeze_encoder_epochs": 1,
+          "pair_swap_augmentation": false,
+          "collapsed": true
+        },
+        "fit": {
+          "train_accuracy_on_sample": 0.493,
+          "validation_accuracy": 0.5202,
+          "generalization_gap": -0.0272
+        },
+        "recall_per_class": {
+          "0": 0.0261,
+          "1": 0.9917
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              12,
+              447
+            ],
+            [
+              4,
+              477
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.5066,
+          "mean_when_wrong": 0.5067
+        },
+        "confident_mistakes": [
+          {
+            "headline_A": "There Are So Many Ways To Die. The Top 3 Are Very Different Depending On Where In The World You Live.",
+            "headline_B": "What Are The Top 3 Ways To Die In Your Part Of The World?",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.515
+          },
+          {
+            "headline_A": "Talking Toys With Cool Accents Tell Us How To Save A Human Baby. It's Important.",
+            "headline_B": "41 Seconds Is All You Need To Learn How To Keep A Choking Baby From Dying",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.515
+          },
+          {
+            "headline_A": "They've Accomplished So Much In Their Teens, Imagining What They'll Do As Adults Is Hella Exciting",
+            "headline_B": "These Teens Don't Need Super Powers Or Capes. They're Kicking Butt With Their Imaginations.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.514
+          },
+          {
+            "headline_A": "I Thought They Were Good Guys. Then They Killed Many Teenage Boys And My Trust In Them Is Squashed.",
+            "headline_B": "I Once Trusted Them. I Found Out They Killed Several Teenage Boys And Now My Trust Is Gone.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.514
+          },
+          {
+            "headline_A": "They Work Long, Hard Hours. They Even Work For Free. So Why Do They Love It?",
+            "headline_B": "So Many People Don't Know What They Do Behind Closed Doors, But Their Children See Everything",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.514
+          },
+          {
+            "headline_A": "Dear Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "headline_B": "To The Men Who Think They Know More About What's Best For This Woman Than This Woman: No Thank You.",
+            "true": "0",
+            "predicted": "1",
+            "confidence": 0.513
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 5,
+          "prediction_disagreement": 0.4681,
+          "validation_accuracy_of_average": 0.7
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 5,
+    "algorithm": "tfidf_pair_difference",
+    "parameters": {
+      "analyzer": "word",
+      "max_ngram": 2,
+      "min_df": 2,
+      "C": 0.5
+    },
+    "validation_metrics": {
+      "accuracy": 0.7031914893617022,
+      "f1_macro": 0.7027309174127865,
+      "balanced_accuracy": 0.7026551438316144
+    },
+    "searched_parameters": {
+      "analyzer": "word+char",
+      "max_ngram": 3,
+      "min_df": 2,
+      "C": 0.2432465935949286
+    },
+    "rule": "highest validation accuracy (0.7032); one standard error on 940 validation rows = 0.0149"
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\20261118-171005-headlines-f55398\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.6998762376237624,
+    "f1_macro": 0.6998761226978829,
+    "balanced_accuracy": 0.7000820078085529
+  },
+  "llm_usage": {
+    "model": "DeepSeek-V4-Pro",
+    "calls": 21,
+    "input_tokens": 147423,
+    "output_tokens": 208892,
+    "cost_rmb": "6.865750321056",
+    "budget_rmb": "20",
+    "unresolved_calls": 0,
+    "calls_booked_at_upper_bound": 0,
+    "price_rmb_per_million_tokens": {
+      "input": "8.869344",
+      "output": "26.608032"
+    },
+    "listed_price_per_million_tokens": {
+      "currency": "USD",
+      "input": "1.32",
+      "output": "3.96"
+    },
+    "price_verified": true,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "research_notes": [
+    {
+      "before_experiment": 1,
+      "reviews": [
+        {
+          "analysis": "No experiments yet. The data is balanced (50.3% majority), so accuracy is meaningful and chance is ~50%; validation SE is 1.41%, so only differences above ~1.4% are meaningful. The two headline columns have similar length, ~8% duplicates, and some non-ASCII text. Start with a fast lexical baseline to establish whether n-gram surface features separate classes, then a pretrained transformer for sentence-pair semantics. Do not assume pair-swap antisymmetry for the transformer; test it separately with the pair-difference model only if needed.",
+          "bottleneck": "No evidence yet; the main initial bottleneck is whether the signal is lexical/surface or semantic/pairwise, while avoiding overfitting to small validation differences."
+        },
+        {
+          "analysis": "No experiments yet. The data is balanced (50.3% majority), so accuracy is meaningful and chance is ~50%; validation SE is 1.41%, so only differences above ~1.4% are meaningful. The two headline columns have similar length, ~8% duplicates, and some non-ASCII text. Start with a fast lexical baseline to establish whether n-gram surface features separate classes, then a pretrained transformer for sentence-pair semantics. Do not assume pair-swap antisymmetry for the transformer; test it separately with the pair-difference model only if needed.",
+          "bottleneck": "No evidence yet; the main initial bottleneck is whether the signal is lexical/surface or semantic/pairwise, while avoiding overfitting to small validation differences."
+        }
+      ],
+      "decision": "No experiments yet. A pretrained transformer fine-tuned on the headline pair is likely the strongest single model for this binary text task, and we have enough time/experiments to still run lexical baselines later. I set max_length=256 because the combined headline lengths exceed the 128 default; pair_swap_augmentation is false because we do not know that swapping the two headlines reverses the label."
+    },
+    {
+      "before_experiment": 2,
+      "reviews": [
+        {
+          "analysis": "Only one experiment: distilroberta-base 3 epochs reached 0.6883 accuracy. Training loss is still 0.653, train sample accuracy 0.659, and validation improved each epoch (0.512, 0.564, 0.688), so the model is underfit rather than overfit. Validation SE is 0.0151, so only differences above ~1.5 points are meaningful. No lexical baseline exists yet, which limits both diagnosis and ensemble diversity.",
+          "bottleneck": "Underfitting of the transformer and absence of a fast lexical baseline/diversity model."
+        },
+        {
+          "analysis": "Only one experiment: distilroberta-base 3 epochs reached 0.6883 accuracy. Training loss is still 0.653, train sample accuracy 0.659, and validation improved each epoch (0.512, 0.564, 0.688), so the model is underfit rather than overfit. Validation SE is 0.0151, so only differences above ~1.5 points are meaningful. No lexical baseline exists yet, which limits both diagnosis and ensemble diversity.",
+          "bottleneck": "Underfitting of the transformer and absence of a fast lexical baseline/diversity model."
+        }
+      ],
+      "decision": "The only model, distilroberta-base at 3 epochs, is clearly underfit: training loss is still 0.653, train sample accuracy is 0.659, and validation rose each epoch (0.512 -> 0.564 -> 0.688). Extending fine-tuning to 6 epochs directly addresses the main bottleneck with low risk and is more evidence-supported than switching to roberta-base before exhausting the current model. Validation SE is 0.0151, so a real gain needs to exceed ~1.5 points; longer training is the most plausible way to get that now."
+    },
+    {
+      "before_experiment": 3,
+      "reviews": [
+        {
+          "analysis": "Only one successful model: distilroberta-base 3 epochs at 0.6883. It is underfit (train loss 0.653, train sample acc 0.659, validation improved each epoch). The 6-epoch rerun failed with non-finite gradients, so longer training needs a lower learning rate. Class 0 recall is 0.612 vs class 1 0.761, so the model is biased toward class 1. No lexical baseline exists, so we lack a fast/diverse model and evidence about surface n-gram signal. Validation SE is 1.51%, so only differences above ~1.5 points are meaningful.",
+          "bottleneck": "Underfit transformer with unstable gradients at the current learning rate; missing lexical baseline/diversity."
+        },
+        {
+          "analysis": "Only one successful model: distilroberta-base 3 epochs at 0.6883. It is underfit (train loss 0.653, train sample acc 0.659, validation improved each epoch). The 6-epoch rerun failed with non-finite gradients, so longer training needs a lower learning rate. Class 0 recall is 0.612 vs class 1 0.761, so the model is biased toward class 1. No lexical baseline exists, so we lack a fast/diverse model and evidence about surface n-gram signal. Validation SE is 1.51%, so only differences above ~1.5 points are meaningful.",
+          "bottleneck": "Underfit transformer with unstable gradients at the current learning rate; missing lexical baseline/diversity."
+        }
+      ],
+      "decision": "The only successful model, distilroberta-base 3 epochs, is underfit: training loss 0.653, train sample accuracy 0.659, and validation rose each epoch to 0.6883. The 6-epoch rerun at learning_rate 2e-05 failed with non-finite gradients, so longer training needs a lower learning rate. A 5-epoch run at 1.5e-05 gives more total update than the successful 3-epoch run but less than the failed 6-epoch run, directly addressing underfitting while reducing instability. TF-IDF baselines are lower priority for the best validation score, though they may be useful later for ensemble diversity; pair-difference is riskier because antisymmetry is unproven."
+    },
+    {
+      "before_experiment": 4,
+      "reviews": [
+        {
+          "analysis": "Only one successful model: distilroberta-base 3 epochs at 0.6883. It was underfit (train loss 0.653, train sample acc 0.659, validation rose each epoch). Two longer runs failed with non-finite gradients, so longer training needs a lower/stabilized learning rate. Validation SE is 1.5%, so a real gain must exceed about 0.703. Class 0 recall is 0.612 vs class 1 0.761, so balanced weighting may help later. No lexical baseline exists, limiting ensemble diversity.",
+          "bottleneck": "Underfit transformer with exploding gradients on longer schedules; no diverse lexical model for ensemble."
+        },
+        {
+          "analysis": "Only one successful model: distilroberta-base 3 epochs at 0.6883. It was underfit (train loss 0.653, train sample acc 0.659, validation rose each epoch). Two longer runs failed with non-finite gradients, so longer training needs a lower/stabilized learning rate. Validation SE is 1.5%, so a real gain must exceed about 0.703. Class 0 recall is 0.612 vs class 1 0.761, so balanced weighting may help later. No lexical baseline exists, limiting ensemble diversity.",
+          "bottleneck": "Underfit transformer with exploding gradients on longer schedules; no diverse lexical model for ensemble."
+        }
+      ],
+      "decision": "The only successful model, distilroberta-base 3 epochs at lr 2e-05, is underfit (train loss 0.653, train sample accuracy 0.659, validation rose each epoch to 0.6883). Two longer runs failed with non-finite gradients because longer schedules kept the epoch-2 learning rate too high. Lowering the initial learning rate to 1e-05 with 6 epochs keeps per-step updates below the successful run's epoch-2 level while increasing total updates, directly addressing underfitting and avoiding the gradient explosion. A lexical baseline is lower expected value now, and roberta-base is riskier/slower before exhausting the current model."
+    },
+    {
+      "before_experiment": 5,
+      "reviews": [
+        {
+          "analysis": "Best is distilroberta-base 3 epochs at 0.6883 (SE 0.0151). It was underfit: train loss 0.653, train sample accuracy 0.659, and validation rose each epoch. Three longer runs failed with non-finite gradients even at lower learning rates, so longer transformer training needs stronger stabilization. No lexical baseline exists, and the two-text-column setup makes the antisymmetric pair-difference model a high-value test. Class 0 recall is 0.612 vs class 1 0.761, but the main issue is overall underfit and instability.",
+          "bottleneck": "Unstable transformer fine-tuning and absence of lexical/diversity models; need stable longer training plus a strong lexical model."
+        },
+        {
+          "analysis": "Best is distilroberta-base 3 epochs at 0.6883 (SE 0.0151). It was underfit: train loss 0.653, train sample accuracy 0.659, and validation rose each epoch. Three longer runs failed with non-finite gradients even at lower learning rates, so longer transformer training needs stronger stabilization. No lexical baseline exists, and the two-text-column setup makes the antisymmetric pair-difference model a high-value test. Class 0 recall is 0.612 vs class 1 0.761, but the main issue is overall underfit and instability.",
+          "bottleneck": "Unstable transformer fine-tuning and absence of lexical/diversity models; need stable longer training plus a strong lexical model."
+        }
+      ],
+      "decision": "Best is distilroberta-base 3 epochs at 0.6883 (SE 0.0151). Longer transformer runs failed with non-finite gradients even at lower learning rates, so another transformer attempt is risky. No lexical baseline exists, and the task has exactly two headline columns, making the antisymmetric TF-IDF pair-difference model a high-value test: if the label reverses when headlines swap, it should be strong and diverse. The search is fast and safe, and a weak result would still inform the remaining two experiments."
+    },
+    {
+      "before_experiment": 6,
+      "reviews": [
+        {
+          "analysis": "Best is pair-difference at 0.7032; transformer at 0.6883 is within 1 SE (0.0149), so not a real difference. Pair-difference's success and antisymmetric design imply the label likely reverses when headline order swaps. Its train acc 0.9045 vs val 0.7032 shows overfit, but CV best 0.7006 matches val, so the score is credible. Transformer exp1 was underfit and class-1 biased; longer runs exploded. The average of exp1+exp5 is 0.7138, only +0.0106 over best (<1 SE), so an ensemble of just these two is not yet justified. Highest-value untested hypothesis is to give the transformer the same antisymmetric inductive bias via pair_swap_augmentation. A safe diverse fallback is a standard TF-IDF linear SVM search.",
+          "bottleneck": "Underfit/unstable transformer and lack of a third diverse model; antisymmetry signal is not yet exploited by the transformer."
+        },
+        {
+          "analysis": "Best is pair-difference at 0.7032; transformer at 0.6883 is within 1 SE (0.0149), so not a real difference. Pair-difference's success and antisymmetric design imply the label likely reverses when headline order swaps. Its train acc 0.9045 vs val 0.7032 shows overfit, but CV best 0.7006 matches val, so the score is credible. Transformer exp1 was underfit and class-1 biased; longer runs exploded. The average of exp1+exp5 is 0.7138, only +0.0106 over best (<1 SE), so an ensemble of just these two is not yet justified. Highest-value untested hypothesis is to give the transformer the same antisymmetric inductive bias via pair_swap_augmentation. A safe diverse fallback is a standard TF-IDF linear SVM search.",
+          "bottleneck": "Underfit/unstable transformer and lack of a third diverse model; antisymmetry signal is not yet exploited by the transformer."
+        }
+      ],
+      "decision": "Best is pair-difference at 0.7032; transformer at 0.6883 is within 1 SE. Pair-difference's antisymmetric design and success imply the label likely reverses when headline order swaps, so giving the transformer the same inductive bias via pair_swap_augmentation is the highest-value untested hypothesis. The review candidate uses batch_size 32/max_length 256, which doubles optimizer steps and risks the non-finite gradients that killed longer runs; I use batch_size 64/max_length 128 to keep tokens per batch and total steps similar to the successful 3-epoch run while still training on both orders. A standard TF-IDF SVM search is safer but unlikely to beat 0.7032 or make a final ensemble clearly above one SE."
+    },
+    {
+      "before_experiment": 7,
+      "reviews": [
+        {
+          "analysis": "Best is tfidf_pair_difference at 0.7032 (SE 0.0149). Transformer exp1 is underfit (train acc 0.659, val 0.688) and exp6 with pair_swap collapsed to 0.634, so swap augmentation is refuted. Longer transformer runs failed with non-finite gradients. Pair-difference overfits (train 0.904) but CV 0.7006 matches val, so credible. The exp1+exp5 average is 0.7138, only +0.0106 (<1 SE), so an ensemble is not justified and would be delivered as exp5 anyway. Remaining one experiment should either safely add a diverse lexical model or attempt a stabilized transformer; no single model is clearly above 0.703.",
+          "bottleneck": "Transformer fine-tuning is unstable/underfit; lexical pair-difference is best but overfits. Need a stable model that can beat 0.703 or a diverse model for final single."
+        },
+        {
+          "analysis": "Best is tfidf_pair_difference at 0.7032 (SE 0.0149). Transformer exp1 is underfit (train acc 0.659, val 0.688) and exp6 with pair_swap collapsed to 0.634, so swap augmentation is refuted. Longer transformer runs failed with non-finite gradients. Pair-difference overfits (train 0.904) but CV 0.7006 matches val, so credible. The exp1+exp5 average is 0.7138, only +0.0106 (<1 SE), so an ensemble is not justified and would be delivered as exp5 anyway. Remaining one experiment should either safely add a diverse lexical model or attempt a stabilized transformer; no single model is clearly above 0.703.",
+          "bottleneck": "Transformer fine-tuning is unstable/underfit; lexical pair-difference is best but overfits. Need a stable model that can beat 0.703 or a diverse model for final single."
+        }
+      ],
+      "decision": "Best is tfidf_pair_difference at 0.7032 (SE 0.0149). Transformer exp1 was underfit at 0.6883, exp6 with pair_swap collapsed to 0.634, and longer transformer runs failed with non-finite gradients. With only one experiment left, the highest-value option is a stabilized transformer: it is the only candidate with plausible gain above 0.703, while a TF-IDF linear SVM search is safe but likely within one SE of the current best and cannot be ensembled afterward. I use the stable geometry from exp6 (batch_size 64, max_length 128) but disable pair_swap, lower the learning rate to 1e-05, freeze the encoder for the first epoch, and scale the encoder LR to 0.5 to avoid the non-finite gradients that killed longer runs."
+    }
+  ]
+}
