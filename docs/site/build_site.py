@@ -67,7 +67,9 @@ def main():
         }
     allruns = [{"v": VERSIONS[r["run"][:13]], "task": r["task"], "val": r["val"], "test": r["test"], "cost": round(r["cost"], 2),
                 "final": r["run"] in FINAL.values()} for r in data["runs"]]
-    payload = {"claims": claims, "runs": trajectories, "all": allruns}
+    refl = json.loads((ROOT / "docs/paper/data/reflection.json").read_text(encoding="utf-8"))
+    base = {t: [{"kind": r["kind"], "test": r["test"]} for r in rows] for t, rows in refl["ablations"].items()}
+    payload = {"claims": claims, "runs": trajectories, "all": allruns, "base": base}
     html = (HERE / "template.html").read_text(encoding="utf-8").replace(
         "__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     (HERE / "index.html").write_text(html, encoding="utf-8")
