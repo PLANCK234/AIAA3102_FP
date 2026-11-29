@@ -230,8 +230,41 @@ def cost():
     save(fig, "fig_cost")
 
 
+def baselines():
+    """Test accuracy of the agent, all other formal runs, and the two no-LLM baselines."""
+    path = Path(__file__).resolve().parent / "data/reflection.json"
+    if not path.exists():
+        return
+    ref = json.loads(path.read_text(encoding="utf-8"))
+    fig, axes = plt.subplots(1, 2, figsize=(TWO, 1.85), gridspec_kw={"wspace": 0.38})
+    rows = ["LLM agent, submitted", "LLM agent, earlier versions", "rule-based portfolio (no LLM)",
+            "random search (no LLM)"]
+    for ax, task in zip(axes, ("coupon", "headlines"), strict=True):
+        col = COL[task]
+        y = {name: len(rows) - 1 - i for i, name in enumerate(rows)}
+        final = RUNS[FINAL[task]]
+        lo, hi = wilson(final["test"], TEST[task])
+        ax.axvspan(lo, hi, color=col, alpha=0.12, lw=0)
+        ax.plot(final["test"], y[rows[0]], MARK[task], ms=6, color=col)
+        earlier = [r for r in DATA["runs"] if r["task"] == task and r["test"] is not None and r["run"] != FINAL[task]]
+        for r in earlier:
+            bug = r["run"].startswith("20261118-171005")
+            ax.plot(r["test"], y[rows[1]], MARK[task], ms=4, mfc="white", mec=MUTED if bug else col, mew=0.8)
+        for r in ref["ablations"][task]:
+            ax.plot(r["test"], y[rows[2] if r["kind"] == "rules" else rows[3]], "D" if r["kind"] == "rules" else "^",
+                    ms=4.5, mfc="white", mec=INK, mew=0.9)
+        ax.set_yticks(list(y.values()))
+        ax.set_yticklabels(rows if task == "coupon" else [""] * len(rows), fontsize=6.8)
+        ax.set_ylim(-0.6, len(rows) - 0.4)
+        ax.set_xlabel("test accuracy")
+        ax.grid(axis="x", color=GRID, lw=0.5)
+        ax.set_title(f"({'a' if task == 'coupon' else 'b'}) {'Coupon' if task == 'coupon' else 'Headlines'}", loc="left")
+    save(fig, "fig_baselines")
+
+
 if __name__ == "__main__":
     style()
+    baselines()
     trajectories()
     v1()
     val_test()

@@ -204,6 +204,38 @@ for folder, key in (("covtype", "pub_cov"), ("news", "pub_news"), ("cifar", "pub
     metric = "accuracy" if folder == "cifar" else "f1_macro"
     claim(key, s["test_metrics"][metric], f"public {folder}: test {metric} (rule-based planner)", "outputs/validation_runs", "{:.4f}")
 
+# ------------------------------------------------------------------ reflection (docs/paper/reflection.py)
+REFLECT = json.loads((HERE / "data/reflection.json").read_text(encoding="utf-8"))
+for key, k in (("coupon", "c"), ("headlines", "h"), ("coupon_v1plus", "c1"), ("headlines_v1plus", "h1")):
+    pw = REFLECT["pairwise"][key]
+    ev = "paired exact McNemar tests on test predictions, docs/paper/reflection.py"
+    claim(f"{k}_pw_runs", pw["runs"], f"{key}: completed runs compared pairwise", ev)
+    claim(f"{k}_pw_pairs", pw["pairs"], f"{key}: run pairs", ev)
+    claim(f"{k}_pw_sig", pw["p_below_05"], f"{key}: pairs with p<0.05 (uncorrected)", ev)
+    claim(f"{k}_pw_bonf", pw["p_below_bonf"], f"{key}: pairs significant after Bonferroni", ev)
+    claim(f"{k}_pw_min", pw["min_test"], f"{key}: lowest test accuracy", ev, "{:.4f}")
+    claim(f"{k}_pw_max", pw["max_test"], f"{key}: highest test accuracy", ev, "{:.4f}")
+    claim(f"{k}_pw_sd", pw["sd_test"], f"{key}: SD of test accuracy across runs", ev, "{:.4f}")
+    claim(f"{k}_pw_se", pw["se_test"], f"{key}: binomial SE of one test accuracy", ev, "{:.4f}")
+for task, k in (("coupon", "c"), ("headlines", "h")):
+    rows = REFLECT["ablations"][task]
+    rules = [r for r in rows if r["kind"] == "rules"]
+    rand = [r for r in rows if r["kind"] == "random"]
+    ev = "outputs/ablations (no LLM), docs/paper/ablations.py"
+    if rules:
+        claim(f"{k}_rules", rules[0]["test"], f"{task}: rule-based portfolio, test accuracy", ev, "{:.4f}")
+        claim(f"{k}_rules_p", rules[0]["p_vs_final"], f"{task}: McNemar p, submitted vs rules", ev, "{:.3f}")
+        claim(f"{k}_rules_n", rules[0]["experiments"], f"{task}: experiments of the rule-based run", ev)
+    if rand:
+        tests = [r["test"] for r in rand]
+        claim(f"{k}_rand_n", len(rand), f"{task}: random-search runs", ev)
+        claim(f"{k}_rand_mean", sum(tests) / len(tests), f"{task}: mean test accuracy of random search", ev, "{:.4f}")
+        claim(f"{k}_rand_min", min(tests), f"{task}: lowest random-search test accuracy", ev, "{:.4f}")
+        claim(f"{k}_rand_max", max(tests), f"{task}: highest random-search test accuracy", ev, "{:.4f}")
+        claim(f"{k}_rand_sig", sum(r["p_vs_final"] < 0.05 for r in rand), f"{task}: random runs differing from submitted at p<0.05", ev)
+claim("c_budget_used", RUNS[FINAL["coupon"]]["cost"] / 20 * 100, "coupon: share of the 20 RMB budget used (%)", "computed", "{:.0f}")
+claim("h_budget_used", RUNS[FINAL["headlines"]]["cost"] / 20 * 100, "headlines: share of the budget used (%)", "computed", "{:.0f}")
+
 # ------------------------------------------------------------------ write
 claim("n_claims", len(CLAIMS) + 1, "assertions in this registry", "assertions.py")
 (HERE / "claims.json").write_text(json.dumps(CLAIMS, indent=1, ensure_ascii=False), encoding="utf-8")

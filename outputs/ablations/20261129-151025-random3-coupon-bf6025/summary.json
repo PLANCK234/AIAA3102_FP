@@ -1,0 +1,2019 @@
+{
+  "run_id": "20261129-151025-random3-coupon-bf6025",
+  "mode": "development",
+  "planner": "rules",
+  "elapsed_minutes": 2.0,
+  "task": {
+    "modality": "tabular",
+    "task_type": "binary",
+    "metric": "accuracy"
+  },
+  "hardware": {
+    "cpu_cores": 16,
+    "gpu": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 7.9
+  },
+  "experiments": [
+    {
+      "id": 1,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.27904994695723406,
+        "max_iter": 283,
+        "max_leaf_nodes": 51,
+        "min_samples_leaf": 32,
+        "l2_regularization": 5.147437159263135,
+        "early_stopping": true,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7512315270935961,
+        "f1_macro": 0.7463009282047589,
+        "balanced_accuracy": 0.7461331639799624
+      },
+      "runtime_seconds": 0.5,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.89,
+          "validation_accuracy": 0.7512,
+          "generalization_gap": 0.1388
+        },
+        "recall_per_class": {
+          "0": 0.7089,
+          "1": 0.7834
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              621,
+              255
+            ],
+            [
+              250,
+              904
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7822,
+          "mean_when_wrong": 0.6861
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1338
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0593
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.04
+          },
+          {
+            "column": "time",
+            "score_drop": 0.038
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0318
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0283
+          },
+          {
+            "column": "income",
+            "score_drop": 0.027
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0148
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0143
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0118
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0098
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0095
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_opp",
+              "has_children"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6694,
+            "gap_to_overall": -0.0819
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6923,
+            "gap_to_overall": -0.0589
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.696,
+            "gap_to_overall": -0.0552
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6971,
+            "gap_to_overall": -0.0541
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.7011,
+            "gap_to_overall": -0.0501
+          },
+          {
+            "column": "age",
+            "value": "below21",
+            "rows": 87,
+            "accuracy": 0.7011,
+            "gap_to_overall": -0.0501
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 336,
+        "max_depth": 20,
+        "min_samples_leaf": 15,
+        "max_features": 0.6683800269535283,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7280788177339902,
+        "f1_macro": 0.7150546821599453,
+        "balanced_accuracy": 0.7121566439543221
+      },
+      "runtime_seconds": 5.4,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.8065,
+          "validation_accuracy": 0.7281,
+          "generalization_gap": 0.0784
+        },
+        "recall_per_class": {
+          "0": 0.5959,
+          "1": 0.8284
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              522,
+              354
+            ],
+            [
+              198,
+              956
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7383,
+          "mean_when_wrong": 0.6601
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1347
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.06
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0343
+          },
+          {
+            "column": "time",
+            "score_drop": 0.029
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0257
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0057
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0057
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.005
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0047
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0045
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0037
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0022
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "maritalStatus",
+              "has_children",
+              "age",
+              "occupation",
+              "RestaurantLessThan20"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6515,
+            "gap_to_overall": -0.0766
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0695
+          },
+          {
+            "column": "income",
+            "value": "$62500 - $74999",
+            "rows": 128,
+            "accuracy": 0.6797,
+            "gap_to_overall": -0.0484
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6808,
+            "gap_to_overall": -0.0473
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.6833,
+            "gap_to_overall": -0.0447
+          },
+          {
+            "column": "age",
+            "value": "21",
+            "rows": 451,
+            "accuracy": 0.6896,
+            "gap_to_overall": -0.0385
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1729,
+          "validation_accuracy_of_average": 0.7517
+        }
+      }
+    },
+    {
+      "id": 3,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 328,
+        "max_depth": 56,
+        "min_samples_leaf": 38,
+        "max_features": 0.8488130052314027,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.712807881773399,
+        "f1_macro": 0.7069503737869042,
+        "balanced_accuracy": 0.7067001416553896
+      },
+      "runtime_seconds": 3.3,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.7345,
+          "validation_accuracy": 0.7128,
+          "generalization_gap": 0.0217
+        },
+        "recall_per_class": {
+          "0": 0.6621,
+          "1": 0.7513
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              580,
+              296
+            ],
+            [
+              287,
+              867
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7224,
+          "mean_when_wrong": 0.6563
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1422
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0522
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0315
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0287
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.027
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0135
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0092
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0052
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0032
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.003
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0027
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0022
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "occupation",
+              "toCoupon_GEQ5min"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6183,
+            "gap_to_overall": -0.0946
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6371,
+            "gap_to_overall": -0.0757
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6441,
+            "gap_to_overall": -0.0687
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.656,
+            "gap_to_overall": -0.0568
+          },
+          {
+            "column": "income",
+            "value": "$62500 - $74999",
+            "rows": 128,
+            "accuracy": 0.6562,
+            "gap_to_overall": -0.0566
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.6633,
+            "gap_to_overall": -0.0495
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1961,
+          "validation_accuracy_of_average": 0.7433
+        }
+      }
+    },
+    {
+      "id": 4,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.2773631488980001,
+        "max_iter": 447,
+        "max_leaf_nodes": 48,
+        "min_samples_leaf": 151,
+        "l2_regularization": 14.3186309411218,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7536945812807881,
+        "f1_macro": 0.747174330647154,
+        "balanced_accuracy": 0.7456870286397126
+      },
+      "runtime_seconds": 1.8,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9885,
+          "validation_accuracy": 0.7537,
+          "generalization_gap": 0.2348
+        },
+        "recall_per_class": {
+          "0": 0.6872,
+          "1": 0.8042
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              602,
+              274
+            ],
+            [
+              226,
+              928
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.88,
+          "mean_when_wrong": 0.7791
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.139
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.053
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0395
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.039
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0302
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.021
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0207
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0182
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0087
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0075
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0072
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.006
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "Restaurant20To50",
+              "toCoupon_GEQ5min",
+              "gender",
+              "direction_opp"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0952
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6774,
+            "gap_to_overall": -0.0763
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6923,
+            "gap_to_overall": -0.0614
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.056
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.7,
+            "gap_to_overall": -0.0537
+          },
+          {
+            "column": "Bar",
+            "value": "4~8",
+            "rows": 166,
+            "accuracy": 0.7108,
+            "gap_to_overall": -0.0429
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 1,
+          "prediction_disagreement": 0.1433,
+          "validation_accuracy_of_average": 0.7645
+        }
+      }
+    },
+    {
+      "id": 5,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 487,
+        "max_depth": 64,
+        "min_samples_leaf": 37,
+        "max_features": 0.6045207254888594,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7123152709359606,
+        "f1_macro": 0.7067359307359307,
+        "balanced_accuracy": 0.7066793681694801
+      },
+      "runtime_seconds": 3.6,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.746,
+          "validation_accuracy": 0.7123,
+          "generalization_gap": 0.0337
+        },
+        "recall_per_class": {
+          "0": 0.6655,
+          "1": 0.7478
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              583,
+              293
+            ],
+            [
+              291,
+              863
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7101,
+          "mean_when_wrong": 0.6414
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.133
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.042
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0272
+          },
+          {
+            "column": "time",
+            "score_drop": 0.026
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0185
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.008
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0035
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0017
+          },
+          {
+            "column": "direction_same",
+            "score_drop": 0.0007
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0005
+          },
+          {
+            "column": "has_children",
+            "score_drop": 0.0005
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0002
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "toCoupon_GEQ15min",
+              "gender",
+              "direction_opp",
+              "RestaurantLessThan20",
+              "maritalStatus",
+              "education"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6432,
+            "gap_to_overall": -0.0692
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6441,
+            "gap_to_overall": -0.0682
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6462,
+            "gap_to_overall": -0.0662
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6522,
+            "gap_to_overall": -0.0601
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6532,
+            "gap_to_overall": -0.0591
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0538
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2345,
+          "validation_accuracy_of_average": 0.7631
+        }
+      }
+    },
+    {
+      "id": 6,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 836,
+        "max_depth": 29,
+        "min_samples_leaf": 16,
+        "max_features": 0.19301136187386214,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7216748768472906,
+        "f1_macro": 0.7160786449404964,
+        "balanced_accuracy": 0.7158741087185332
+      },
+      "runtime_seconds": 5.2,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.7915,
+          "validation_accuracy": 0.7217,
+          "generalization_gap": 0.0698
+        },
+        "recall_per_class": {
+          "0": 0.6735,
+          "1": 0.7582
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              590,
+              286
+            ],
+            [
+              279,
+              875
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.6902,
+          "mean_when_wrong": 0.6223
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.133
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0413
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0343
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0338
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0125
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0063
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0053
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.004
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0033
+          },
+          {
+            "column": "education",
+            "score_drop": 0.0025
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0008
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0005
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "RestaurantLessThan20",
+              "toCoupon_GEQ5min",
+              "direction_same",
+              "age",
+              "temperature",
+              "gender"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6452,
+            "gap_to_overall": -0.0765
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6467,
+            "gap_to_overall": -0.0749
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.6583,
+            "gap_to_overall": -0.0633
+          },
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6639,
+            "gap_to_overall": -0.0578
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6638,
+            "gap_to_overall": -0.0578
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.6767,
+            "gap_to_overall": -0.045
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2113,
+          "validation_accuracy_of_average": 0.7591
+        }
+      }
+    },
+    {
+      "id": 7,
+      "algorithm": "random_forest",
+      "parameters": {
+        "n_estimators": 136,
+        "max_depth": 37,
+        "min_samples_leaf": 30,
+        "max_features": 0.6167607150788353,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7261083743842365,
+        "f1_macro": 0.7134911093601501,
+        "balanced_accuracy": 0.7106985430861883
+      },
+      "runtime_seconds": 1.0,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.749,
+          "validation_accuracy": 0.7261,
+          "generalization_gap": 0.0229
+        },
+        "recall_per_class": {
+          "0": 0.5982,
+          "1": 0.8232
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              524,
+              352
+            ],
+            [
+              204,
+              950
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7085,
+          "mean_when_wrong": 0.6482
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1382
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0532
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0285
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0282
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0272
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0075
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0072
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0062
+          },
+          {
+            "column": "direction_same",
+            "score_drop": 0.0047
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.004
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0037
+          },
+          {
+            "column": "direction_opp",
+            "score_drop": 0.003
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "education",
+              "age",
+              "income"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6515,
+            "gap_to_overall": -0.0747
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6695,
+            "gap_to_overall": -0.0566
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6769,
+            "gap_to_overall": -0.0492
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6774,
+            "gap_to_overall": -0.0487
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6793,
+            "gap_to_overall": -0.0468
+          },
+          {
+            "column": "income",
+            "value": "$62500 - $74999",
+            "rows": 128,
+            "accuracy": 0.6797,
+            "gap_to_overall": -0.0464
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2217,
+          "validation_accuracy_of_average": 0.7621
+        }
+      }
+    },
+    {
+      "id": 8,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.03176080336833113,
+        "max_iter": 403,
+        "max_leaf_nodes": 25,
+        "min_samples_leaf": 81,
+        "l2_regularization": 12.67651430375356,
+        "early_stopping": false,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.732512315270936,
+        "f1_macro": 0.7281552392430696,
+        "balanced_accuracy": 0.7288436884214524
+      },
+      "runtime_seconds": 1.2,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.8445,
+          "validation_accuracy": 0.7325,
+          "generalization_gap": 0.112
+        },
+        "recall_per_class": {
+          "0": 0.7021,
+          "1": 0.7556
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              615,
+              261
+            ],
+            [
+              282,
+              872
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7475,
+          "mean_when_wrong": 0.6512
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1287
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0358
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0295
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0295
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0235
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0115
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.006
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0055
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.005
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0042
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0017
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0012
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_same",
+              "toCoupon_GEQ25min",
+              "direction_opp",
+              "gender",
+              "has_children",
+              "temperature"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6154,
+            "gap_to_overall": -0.1171
+          },
+          {
+            "column": "occupation",
+            "value": "Legal",
+            "rows": 44,
+            "accuracy": 0.6364,
+            "gap_to_overall": -0.0961
+          },
+          {
+            "column": "occupation",
+            "value": "Business & Financial",
+            "rows": 92,
+            "accuracy": 0.6413,
+            "gap_to_overall": -0.0912
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6532,
+            "gap_to_overall": -0.0793
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6829,
+            "gap_to_overall": -0.0496
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6864,
+            "gap_to_overall": -0.0461
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.1621,
+          "validation_accuracy_of_average": 0.7606
+        }
+      }
+    },
+    {
+      "id": 9,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.4534571038758299,
+        "max_iter": 1996,
+        "max_leaf_nodes": 94,
+        "min_samples_leaf": 37,
+        "l2_regularization": 11.888842763877756,
+        "early_stopping": false,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7497536945812808,
+        "f1_macro": 0.7440898767549711,
+        "balanced_accuracy": 0.743320829673243
+      },
+      "runtime_seconds": 17.5,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9925,
+          "validation_accuracy": 0.7498,
+          "generalization_gap": 0.2427
+        },
+        "recall_per_class": {
+          "0": 0.6963,
+          "1": 0.7903
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              610,
+              266
+            ],
+            [
+              242,
+              912
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.9446,
+          "mean_when_wrong": 0.8764
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1295
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0473
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0403
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0388
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.03
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0207
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.019
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0125
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0072
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.006
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.005
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0047
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "direction_same",
+              "CarryAway",
+              "direction_opp",
+              "gender"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6585,
+            "gap_to_overall": -0.0912
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6613,
+            "gap_to_overall": -0.0885
+          },
+          {
+            "column": "Restaurant20To50",
+            "value": "4~8",
+            "rows": 120,
+            "accuracy": 0.675,
+            "gap_to_overall": -0.0748
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.0521
+          },
+          {
+            "column": "Bar",
+            "value": "4~8",
+            "rows": 166,
+            "accuracy": 0.7108,
+            "gap_to_overall": -0.0389
+          },
+          {
+            "column": "occupation",
+            "value": "Student",
+            "rows": 250,
+            "accuracy": 0.712,
+            "gap_to_overall": -0.0378
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.0739,
+          "validation_accuracy_of_average": 0.7537
+        }
+      }
+    },
+    {
+      "id": 10,
+      "algorithm": "hist_gradient_boosting",
+      "parameters": {
+        "learning_rate": 0.22388532555889007,
+        "max_iter": 1804,
+        "max_leaf_nodes": 49,
+        "min_samples_leaf": 37,
+        "l2_regularization": 5.71208720870136,
+        "early_stopping": false,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7507389162561576,
+        "f1_macro": 0.7447084121607852,
+        "balanced_accuracy": 0.7436373780299612
+      },
+      "runtime_seconds": 8.8,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.9925,
+          "validation_accuracy": 0.7507,
+          "generalization_gap": 0.2418
+        },
+        "recall_per_class": {
+          "0": 0.6918,
+          "1": 0.7955
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              606,
+              270
+            ],
+            [
+              236,
+              918
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.9352,
+          "mean_when_wrong": 0.861
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.136
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0508
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0348
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.034
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.0237
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0205
+          },
+          {
+            "column": "income",
+            "score_drop": 0.019
+          },
+          {
+            "column": "age",
+            "score_drop": 0.0167
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.011
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0062
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0042
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0032
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "gender",
+              "CarryAway",
+              "direction_same"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6341,
+            "gap_to_overall": -0.1166
+          },
+          {
+            "column": "Bar",
+            "value": "4~8",
+            "rows": 166,
+            "accuracy": 0.6627,
+            "gap_to_overall": -0.0881
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6855,
+            "gap_to_overall": -0.0653
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "value": "never",
+            "rows": 43,
+            "accuracy": 0.6977,
+            "gap_to_overall": -0.0531
+          },
+          {
+            "column": "CarryAway",
+            "value": "less1",
+            "rows": 298,
+            "accuracy": 0.7047,
+            "gap_to_overall": -0.046
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.7133,
+            "gap_to_overall": -0.0374
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.068,
+          "validation_accuracy_of_average": 0.7547
+        }
+      }
+    },
+    {
+      "id": 11,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 439,
+        "max_depth": 28,
+        "min_samples_leaf": 14,
+        "max_features": 0.9141434430099272,
+        "class_weight": "none"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7123152709359606,
+        "f1_macro": 0.6997044462749795,
+        "balanced_accuracy": 0.6973293210829119
+      },
+      "runtime_seconds": 8.8,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.7975,
+          "validation_accuracy": 0.7123,
+          "generalization_gap": 0.0852
+        },
+        "recall_per_class": {
+          "0": 0.5879,
+          "1": 0.8068
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              515,
+              361
+            ],
+            [
+              223,
+              931
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7648,
+          "mean_when_wrong": 0.6869
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.1248
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.0515
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.034
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0325
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0228
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0088
+          },
+          {
+            "column": "toCoupon_GEQ15min",
+            "score_drop": 0.0088
+          },
+          {
+            "column": "age",
+            "score_drop": 0.008
+          },
+          {
+            "column": "RestaurantLessThan20",
+            "score_drop": 0.0073
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.0073
+          },
+          {
+            "column": "maritalStatus",
+            "score_drop": 0.0068
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0058
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "has_children",
+              "occupation"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6224,
+            "gap_to_overall": -0.0899
+          },
+          {
+            "column": "occupation",
+            "value": "Community & Social Services",
+            "rows": 41,
+            "accuracy": 0.6341,
+            "gap_to_overall": -0.0782
+          },
+          {
+            "column": "income",
+            "value": "$62500 - $74999",
+            "rows": 128,
+            "accuracy": 0.6484,
+            "gap_to_overall": -0.0639
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.6567,
+            "gap_to_overall": -0.0556
+          },
+          {
+            "column": "occupation",
+            "value": "Sales & Related",
+            "rows": 172,
+            "accuracy": 0.657,
+            "gap_to_overall": -0.0553
+          },
+          {
+            "column": "occupation",
+            "value": "Computer & Mathematical",
+            "rows": 251,
+            "accuracy": 0.6614,
+            "gap_to_overall": -0.051
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2236,
+          "validation_accuracy_of_average": 0.7567
+        }
+      }
+    },
+    {
+      "id": 12,
+      "algorithm": "extra_trees",
+      "parameters": {
+        "n_estimators": 337,
+        "max_depth": 63,
+        "min_samples_leaf": 41,
+        "max_features": 0.6697440432535955,
+        "class_weight": "balanced"
+      },
+      "feature_code": null,
+      "search": null,
+      "random_seed": 42,
+      "status": "success",
+      "validation_metrics": {
+        "accuracy": 0.7098522167487685,
+        "f1_macro": 0.7040182687963759,
+        "balanced_accuracy": 0.7038254868909413
+      },
+      "runtime_seconds": 2.6,
+      "notes": null,
+      "error": null,
+      "reason": "random search, seed 3",
+      "diagnostics": {
+        "fit": {
+          "train_accuracy_on_sample": 0.741,
+          "validation_accuracy": 0.7099,
+          "generalization_gap": 0.0311
+        },
+        "recall_per_class": {
+          "0": 0.6598,
+          "1": 0.7478
+        },
+        "confusion_matrix": {
+          "rows_true_columns_predicted": [
+            "0",
+            "1"
+          ],
+          "counts": [
+            [
+              578,
+              298
+            ],
+            [
+              291,
+              863
+            ]
+          ]
+        },
+        "confidence": {
+          "mean_when_correct": 0.7103,
+          "mean_when_wrong": 0.6411
+        },
+        "permutation_importance": [
+          {
+            "column": "coupon",
+            "score_drop": 0.133
+          },
+          {
+            "column": "CoffeeHouse",
+            "score_drop": 0.041
+          },
+          {
+            "column": "expiration",
+            "score_drop": 0.028
+          },
+          {
+            "column": "time",
+            "score_drop": 0.0262
+          },
+          {
+            "column": "Bar",
+            "score_drop": 0.0195
+          },
+          {
+            "column": "toCoupon_GEQ25min",
+            "score_drop": 0.008
+          },
+          {
+            "column": "CarryAway",
+            "score_drop": 0.0048
+          },
+          {
+            "column": "Restaurant20To50",
+            "score_drop": 0.0035
+          },
+          {
+            "column": "direction_same",
+            "score_drop": 0.0015
+          },
+          {
+            "column": "temperature",
+            "score_drop": 0.0013
+          },
+          {
+            "column": "income",
+            "score_drop": 0.0008
+          },
+          {
+            "column": "occupation",
+            "score_drop": 0.0005
+          },
+          {
+            "columns_with_no_measurable_effect": [
+              "toCoupon_GEQ5min",
+              "toCoupon_GEQ15min",
+              "maritalStatus",
+              "RestaurantLessThan20",
+              "direction_opp",
+              "gender",
+              "age",
+              "education"
+            ]
+          }
+        ],
+        "weakest_slices": [
+          {
+            "column": "coupon",
+            "value": "Restaurant(20-50)",
+            "rows": 241,
+            "accuracy": 0.6224,
+            "gap_to_overall": -0.0874
+          },
+          {
+            "column": "income",
+            "value": "$87500 - $99999",
+            "rows": 124,
+            "accuracy": 0.6371,
+            "gap_to_overall": -0.0728
+          },
+          {
+            "column": "age",
+            "value": "36",
+            "rows": 184,
+            "accuracy": 0.6413,
+            "gap_to_overall": -0.0685
+          },
+          {
+            "column": "occupation",
+            "value": "Retired",
+            "rows": 65,
+            "accuracy": 0.6462,
+            "gap_to_overall": -0.0637
+          },
+          {
+            "column": "maritalStatus",
+            "value": "Unmarried partner",
+            "rows": 354,
+            "accuracy": 0.6497,
+            "gap_to_overall": -0.0601
+          },
+          {
+            "column": "CoffeeHouse",
+            "value": "4~8",
+            "rows": 300,
+            "accuracy": 0.6567,
+            "gap_to_overall": -0.0532
+          }
+        ],
+        "versus_best": {
+          "best_experiment_id": 4,
+          "prediction_disagreement": 0.2369,
+          "validation_accuracy_of_average": 0.7631
+        }
+      }
+    }
+  ],
+  "stop": {
+    "action": "stop",
+    "reason": "Experiment limit reached",
+    "stop_condition": "max_experiments_reached"
+  },
+  "selected": {
+    "experiment_id": 4,
+    "algorithm": "hist_gradient_boosting",
+    "parameters": {
+      "learning_rate": 0.2773631488980001,
+      "max_iter": 447,
+      "max_leaf_nodes": 48,
+      "min_samples_leaf": 151,
+      "l2_regularization": 14.3186309411218,
+      "early_stopping": false,
+      "class_weight": "none"
+    },
+    "validation_metrics": {
+      "accuracy": 0.7536945812807881,
+      "f1_macro": 0.747174330647154,
+      "balanced_accuracy": 0.7456870286397126
+    },
+    "searched_parameters": null,
+    "rule": "highest validation accuracy (0.7537); one standard error on 2030 validation rows = 0.0096"
+  },
+  "final_model": "D:\\Desktop\\Course\\pywithai\\AIAA3102_FP\\final_project_tasks\\outputs\\ablations\\20261129-151025-random3-coupon-bf6025\\final_model.joblib",
+  "final_refit": true,
+  "test_metrics": {
+    "accuracy": 0.7745368545526212,
+    "f1_macro": 0.7708686491525467,
+    "balanced_accuracy": 0.7716670149905953
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_rmb": "0",
+    "unresolved_calls": 0
+  },
+  "research_notes": []
+}

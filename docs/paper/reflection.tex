@@ -1,0 +1,61 @@
+% Reflection section (included by main.tex). All numbers come from claims.tex.
+\section{Reflection: How Much Can Agent Design Matter Here?}
+\label{sec:reflection}
+Our development produced a result we did not expect: the first, least structured version, which explored freely
+for up to 50 experiments, remains the most accurate. This section examines a possible explanation. In this
+setting the LLM is capable, the budget is generous relative to the cost of a decision, and the strong methods for
+binary classification of this size are few. If so, the attainable test accuracy may lie on a plateau set mainly by
+the data, and design changes to the agent would move it little. We test this view with the runs we have and with
+two baselines that use no LLM at all. We offer it as a reflection on the setting, not as a judgement on the value of
+the project; the same experience taught us most of what this report contains.
+
+\paragraph{Versions are statistically hard to tell apart.} We compared every pair of completed formal runs with an
+exact McNemar test on the shared test rows (excluding the run affected by the mixed-precision bug). From version~1
+onwards, \claim{c1_pw_bonf} of \claim{c1_pw_pairs} coupon pairs and \claim{h1_pw_bonf} of \claim{h1_pw_pairs}
+headline pairs differ after a Bonferroni correction (\claim{c1_pw_sig} and \claim{h1_pw_sig} at an uncorrected
+$p<0.05$). Their test accuracies span \claim{c1_pw_min}--\claim{c1_pw_max} and
+\claim{h1_pw_min}--\claim{h1_pw_max}, with standard deviations of \claim{c1_pw_sd} and \claim{h1_pw_sd}, no
+larger than the sampling error of a single test score (\claim{c1_pw_se} and \claim{h1_pw_se}). The clear
+differences all involve the earliest version, whose headline run fine-tuned without \pairswap{}.
+
+\paragraph{The budget was rarely the constraint.} The submitted runs used \claim{c_budget_used}\% and
+\claim{h_budget_used}\% of the 20\rmb{} budget, and version~1 completed 50 experiments for 11.54\rmb{}. No completed
+run exhausted the budget except the version~3 coupon run, which spent it on two reviews per decision rather than on
+experiments. With roughly 0.4\rmb{} per decision, the budget buys more experiments than a small validation set can
+meaningfully distinguish.
+
+\paragraph{Baselines without an LLM.} After freezing the submitted version we ran the same pipeline (profile,
+catalogue, at most 12 experiments, validation-only selection, one test evaluation) with two planners that never
+call an LLM: the fixed portfolio of the rule-based planner, and uniform random search over the same catalogue
+\citep{bergstra2012random}. Figure~\ref{fig:baselines} places them beside all formal runs.
+On \emph{coupon}, the fixed portfolio reached \claim{c_rules} with \claim{c_rules_n} experiments
+($p=\claim{c_rules_p}$ against the agent), and \claim{c_rand_n} random-search runs reached
+\claim{c_rand_min}--\claim{c_rand_max} (mean \claim{c_rand_mean}); none differs from the agent's \claim{c_test}
+at $p<0.05$. This matches the observation that tuned tree ensembles are hard to beat on tabular data of this kind
+\citep{grinsztajn2022why}: once boosting or a forest is fitted, the remaining choices matter little.
+On \emph{headlines}, the picture is different. The fixed portfolio, which fine-tunes without \pairswap{}, reached
+only \claim{h_rules} ($p=\claim{h_rules_p}$ against the agent's \claim{h_test}). Random search samples \pairswap{}
+in about half of its draws, and both of its \claim{h_rand_n} runs delivered a RoBERTa model trained with it; their
+test accuracies nevertheless ranged from \claim{h_rand_min} to \claim{h_rand_max}, and
+\claim{h_rand_sig} of the two was significantly below the agent. Here the agent's reading of the data, that the
+label compares the two headlines, gave it reliably what a fixed recipe missed and what random search found only by
+chance and with high variance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_baselines.pdf}
+\caption{Test accuracy of the submitted agent (filled; band: 95\% Wilson interval), all earlier formal runs (open;
+grey: mixed-precision bug), and two pipelines without an LLM: the rule-based portfolio and uniform random search
+over the same catalogue. The baselines were run after the submitted version was frozen.}
+\label{fig:baselines}
+\end{figure*}
+
+\paragraph{Interpretation.} Taken together, the evidence is consistent with the view that, for tasks of this size
+and with a capable model and an ample budget, the design of the agent mostly changes \emph{how} the plateau is
+reached rather than \emph{where} it lies. The design decisions we made changed cost, auditability and robustness
+substantially, and they mattered where a task has structure that a fixed recipe misses or where a run can fail
+outright (collapses, budget stops, timeouts). They did not raise the best achievable score. We are cautious about
+the reverse inference: two tasks, one run per version and a single test set are a small sample, and harder tasks,
+tighter budgets, weaker models, larger search spaces or multi-stage pipelines may well reward agent design more.
+For assessing such agents, we would recommend repeated runs, paired tests on shared test rows, and simple
+non-LLM baselines as a matter of course; in our case these were the most informative experiments we ran.
