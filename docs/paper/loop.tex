@@ -1,0 +1,40 @@
+% Figure 2 (included by main.tex): the life of one experiment. Colour = who acts.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, text=black!85,
+  b/.style={draw,rounded corners=3pt,align=center,text width=2.0cm,minimum height=1.45cm,inner sep=2pt,line width=0.5pt},
+  llm/.style={b,draw=hdl!55,fill=hdl!7}, chk/.style={b,draw=black!35,fill=black!3},
+  eng/.style={b,draw=cpn!55,fill=cpn!7},
+  arr/.style={-{Stealth[length=3.5pt]},line width=0.55pt,draw=black!45},
+  lab/.style={font=\scriptsize\itshape,text=black!60,inner sep=1pt},
+  key/.style={draw,rounded corners=1.5pt,minimum width=0.42cm,minimum height=0.26cm,line width=0.5pt}]
+% legend
+\node[key,draw=hdl!55,fill=hdl!7] at (0.2,1.95) {}; \node[lab,anchor=west,font=\scriptsize] at (0.48,1.95) {LLM call};
+\node[key,draw=black!35,fill=black!3] at (2.0,1.95) {}; \node[lab,anchor=west,font=\scriptsize] at (2.28,1.95) {runner check};
+\node[key,draw=cpn!55,fill=cpn!7] at (4.2,1.95) {}; \node[lab,anchor=west,font=\scriptsize] at (4.48,1.95) {engine, no LLM};
+% the loop
+\node[llm] (rev) at (1.05,0) {\textbf{Review}\\[1pt]\scriptsize bottleneck and\\ \scriptsize $\le$3 candidates};
+\node[chk] (fc)  at (3.5,0)  {\textbf{Fact check}\\[1pt]\scriptsize quoted numbers\\ \scriptsize must match the log};
+\node[chk] (cc)  at (5.95,0) {\textbf{Code check}\\[1pt]\scriptsize sandbox,\\ \scriptsize row independence};
+\node[llm] (dec) at (8.4,0)  {\textbf{Decide}\\[1pt]\scriptsize exactly one\\ \scriptsize experiment, or stop};
+\node[chk] (ctl) at (10.85,0){\textbf{Controller}\\[1pt]\scriptsize catalogue, caps;\\ \scriptsize invalid $\to$ retry};
+\node[eng] (trn) at (13.3,0) {\textbf{Train / tune}\\[1pt]\scriptsize Optuna on\\ \scriptsize training folds};
+\node[eng] (dia) at (15.75,0){\textbf{Diagnose}\\[1pt]\scriptsize fit gap, slices,\\ \scriptsize collapse, noise};
+\foreach \a/\b in {rev/fc,fc/cc,cc/dec,dec/ctl,ctl/trn,trn/dia} \draw[arr] (\a) -- (\b);
+% feedback above the row
+\draw[arr] (dia.north) -- (15.75,1.2) -- node[lab,above]{evidence for the next review\enspace($\le$12 experiments, 240 minutes)} (1.05,1.2) -- (rev.north);
+% exit below the row
+\node[chk] (sel) at (8.4,-2.3)  {\textbf{Selection}\\[1pt]\scriptsize best validation;\\ \scriptsize 1-SE for ensembles};
+\node[chk] (del) at (10.85,-2.3){\textbf{Delivery}\\[1pt]\scriptsize refit trees on\\ \scriptsize $D_{\mathrm{tr}}\cup D_{\mathrm{val}}$};
+\node[chk] (tst) at (13.3,-2.3) {\textbf{Test evaluation}\\[1pt]\scriptsize predictions and\\ \scriptsize metric};
+\node[b,draw=red!45,fill=red!4] (dte) at (15.75,-2.3) {\textbf{Test split} $D_{\mathrm{te}}$\\[1pt]\scriptsize locked until here;\\ \scriptsize read once};
+\draw[arr] (dec.south) -- node[lab,left]{stop, or a cap is reached} (sel.north);
+\draw[arr] (sel) -- (del); \draw[arr] (del) -- (tst);
+\draw[arr,dashed,draw=red!45] (dte) -- (tst);
+\node[lab,anchor=west,font=\scriptsize\bfseries\itshape] at (0.05,-2.3) {After the loop};
+\end{tikzpicture}
+\caption{The life of one experiment. Every LLM output (orange) passes a runner check (grey) before the engine
+(blue) spends any compute; results return as evidence for the next review. The test split is read once, after the
+model is fixed.}
+\label{fig:loop}
+\end{figure*}

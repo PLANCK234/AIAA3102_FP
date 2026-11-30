@@ -137,15 +137,16 @@ agent never sees a task name.
 \section{System}
 \label{sec:system}
 \input{arch.tex}
+\input{loop.tex}
 
-\paragraph{Architecture.} Figure~\ref{fig:arch} shows the three parts. The \emph{planner} sees a JSON state with
+\paragraph{Architecture.} Figure~\ref{fig:arch} shows who may do what: the LLM proposes, the engine executes, and the runner checks and records everything in between. The \emph{planner} sees a JSON state with
 task metadata, a profile of the training rows (types, missing rates, cardinalities, text lengths, image sizes and
 four unlabeled example rows), the catalogue with parameter ranges, every previous experiment with its diagnostics,
 the validation noise level, and the remaining experiments, time and budget. The \emph{engine} trains, tunes and
 diagnoses models and never calls an LLM. The \emph{runner} is the only module that imports both. A new
 algorithm is added by registering its parameter ranges; the planner code does not change.
 
-\paragraph{Decision procedure.} Algorithm~\ref{alg:loop} gives one run. A research review analyses fit, weak
+\paragraph{Decision procedure.} Figure~\ref{fig:loop} follows one experiment through the system and Algorithm~\ref{alg:loop} gives one run. A research review analyses fit, weak
 classes and slices, and the value of averaging with the incumbent, and proposes up to three candidates across three
 categories of change (data representation, model, training). Each factual claim must cite an experiment or the data
 profile; the runner checks that the experiment exists and that every quoted number appears there, and marks the
