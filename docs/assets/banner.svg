@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="SuperAgent: an LLM-planned AutoML agent for classification">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffb547"/><stop offset=".45" stop-color="#ff5d73"/><stop offset="1" stop-color="#8b6cff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".55" r=".6">
+      <stop offset="0" stop-color="#ff5d73" stop-opacity=".22"/><stop offset=".55" stop-color="#8b6cff" stop-opacity=".07"/><stop offset="1" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="r"><rect width="1280" height="400" rx="22"/></clipPath>
+    <style>
+      .f{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:6 18;animation:flow 6s linear infinite}
+      .f.s{animation-duration:9s;stroke-dasharray:3 22}
+      .f.r{animation-direction:reverse}
+      @keyframes flow{to{stroke-dashoffset:-240}}
+      .t{font:400 92px "Segoe UI",Optima,Candara,"Helvetica Neue",Arial,sans-serif;letter-spacing:-2px}
+      .s1{font:400 26px "Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#d6d6cd}
+      .m{font:500 15px ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;fill:#8d8d86;letter-spacing:3px}
+      .dot{animation:pulse 2s ease-in-out infinite}
+      @keyframes pulse{50%{opacity:.25}}
+      .tick{font:13px ui-monospace,Consolas,Menlo,monospace;fill:#6d6d67}
+      .tick b{fill:#f2f2ee}
+      .run{animation:slide 60s linear infinite}
+      @keyframes slide{to{transform:translateX(-2040px)}}
+    </style>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="1280" height="400" fill="#09090b"/>
+    <rect width="1280" height="400" fill="url(#glow)"/>
+    <g opacity=".85">
+      <path class="f"   stroke="#ffb547" d="M-20 300 C 220 220, 380 360, 640 270 S 1060 160, 1300 230"/>
+      <path class="f s" stroke="#ff8a4c" d="M-20 330 C 260 260, 420 390, 700 300 S 1080 210, 1300 280"/>
+      <path class="f r" stroke="#ff5d73" d="M-20 90 C 240 160, 460 40, 700 120 S 1060 200, 1300 110"/>
+      <path class="f s r" stroke="#c46cff" d="M-20 60 C 300 120, 480 10, 760 90 S 1100 150, 1300 70"/>
+      <path class="f"   stroke="#8b6cff" d="M-20 360 C 300 310, 520 400, 820 340 S 1120 300, 1300 350"/>
+      <path class="f s" stroke="#6aa8ff" d="M-20 30 C 320 70, 560 0, 840 50 S 1140 90, 1300 40"/>
+    </g>
+    <circle class="dot" cx="92" cy="122" r="5" fill="#3ddc97"/>
+    <text class="m" x="108" y="127">AUTONOMOUS CLASSIFICATION AGENT</text>
+    <text class="t" x="84" y="228" fill="#f2f2ee">Super<tspan fill="url(#g)">Agent</tspan></text>
+    <text class="s1" x="88" y="278">An LLM plans the experiments. Nothing runs unchecked.</text>
+    <rect x="0" y="352" width="1280" height="48" fill="#09090b" opacity=".8"/>
+    <line x1="0" x2="1280" y1="352" y2="352" stroke="#ffffff" stroke-opacity=".08"/>
+    <g class="run">
+      <text class="tick" y="381">
+        <tspan x="40">PROFILE · 102 classes · 10 images / class</tspan>
+        <tspan x="380">EXP 02 · resnet-18 · 320 px · val 0.9343</tspan>
+        <tspan x="720">FACT CHECK · 5 / 5 claims verified</tspan>
+        <tspan x="1010">EXP 04 · average(2,3) · val 0.9520</tspan>
+        <tspan x="1320">STOP · no gain above noise</tspan>
+        <tspan x="1580">TEST · read once · 0.9351</tspan>
+        <tspan x="1830">SPEND · 6.24 / 20 RMB</tspan>
+        <tspan x="2080">PROFILE · 102 classes · 10 images / class</tspan>
+        <tspan x="2420">EXP 02 · resnet-18 · 320 px · val 0.9343</tspan>
+        <tspan x="2760">FACT CHECK · 5 / 5 claims verified</tspan>
+        <tspan x="3050">EXP 04 · average(2,3) · val 0.9520</tspan>
+        <tspan x="3360">STOP · no gain above noise</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
