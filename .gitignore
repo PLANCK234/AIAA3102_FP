@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+.vscode/
+
+# Keys and private notes are never committed
+API_KEYS.local.md
+*.local.md
+
+# Run outputs: new runs land in outputs/; only the curated example runs under examples/ are tracked
+outputs/*
+!outputs/.gitkeep
+*.joblib
+*.pkl
+*.safetensors
+**/checkpoint/
+!examples/coupon/run/final_model.joblib
+
+# Example data that is downloaded on demand
+examples/flowers102/data/

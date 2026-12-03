@@ -1,0 +1,10 @@
+# Image classification from class folders (data/<split>/<class>/<image>.jpg).
+# Create the folders first: python examples/flowers102/prepare_data.py examples/flowers102/data
+description: Oxford Flowers102, official splits (10 training images per class). Never shown to the agent.
+modality: image
+task_type: multiclass
+metric: accuracy
+target_column: label
+train_path: data/train
+validation_path: data/val
+test_path: data/test

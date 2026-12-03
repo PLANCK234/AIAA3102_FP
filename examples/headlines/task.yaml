@@ -1,0 +1,10 @@
+# Text-pair classification from CSV files. Paths are relative to this file.
+description: Which of two headlines had the higher click-through rate (1 = headline_A). Never shown to the agent.
+modality: text
+task_type: binary
+metric: accuracy
+target_column: label_pairwise
+train_path: data/train.csv
+validation_path: data/val.csv
+test_path: data/test.csv
+input_columns: [headline_A, headline_B]

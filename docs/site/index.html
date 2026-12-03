@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperAgent</title>
+<meta name="description" content="An LLM-planned AutoML agent for classification: it plans its own experiments under a hard budget and logs every decision.">
+<meta name="theme-color" content="#09090b">
+<style>
+:root{
+  --bg:#09090b; --bg2:#0f0f12; --text:#f2f2ee; --muted:#a3a39b; --faint:#6d6d67;
+  --line:rgb(255 255 255 / .09); --glass:rgb(255 255 255 / .035); --glass2:rgb(255 255 255 / .06);
+  --agent:#ff8a4c; --runner:#e8e2d0; --engine:#6aa8ff; --lock:#ff5d73;
+  --grad:linear-gradient(100deg,#ffb547 0%,#ff5d73 45%,#8b6cff 100%);
+  --display:Optima,Candara,"Gill Sans","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+::selection{background:#ff5d73;color:#fff}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgb(9 9 11 / .55);border-bottom:1px solid var(--line)}
+.brand{font:600 17px/1 var(--display);letter-spacing:.04em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:0 0 18px #ff5d7388;display:inline-block}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--text)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 45%,transparent 0%,rgb(9 9 11 / .55) 60%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:40px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font:400 clamp(44px,8.6vw,108px)/.98 var(--display);letter-spacing:-.02em;margin:22px 0 22px;max-width:12ch}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,21px);color:#cfcfc6;max-width:40ch;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-size:15px;text-decoration:none;
+  border:1px solid var(--line);background:var(--glass);transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--glass2);border-color:rgb(255 255 255 / .22);transform:translateY(-1px)}
+.btn.primary{background:var(--text);color:#0b0b0c;border-color:transparent}
+.btn.primary:hover{background:#fff}
+
+.ticker{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
+  background:rgb(9 9 11 / .6);font:12.5px/1 var(--mono);color:var(--muted);white-space:nowrap;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .track{display:inline-flex;gap:42px;padding:15px 0;animation:marquee 70s linear infinite}
+.ticker span b{color:var(--text);font-weight:500}
+.ticker span i{font-style:normal;color:#ffb547}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+section{padding:110px 0;position:relative}
+.label{font:500 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+h2{font:400 clamp(32px,5.4vw,58px)/1.04 var(--display);letter-spacing:-.015em;margin:0 0 18px;max-width:18ch}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 48px;font-size:17px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* architecture */
+.arch{position:relative;display:grid;grid-template-columns:1fr;gap:0;max-width:880px}
+.layer{position:relative;border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;background:var(--glass);
+  overflow:hidden;isolation:isolate}
+.layer::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--c,#fff3),transparent 60%)}
+.layer:hover::before{opacity:1}
+.layer.agent{--c:rgb(255 138 76 / .16)} .layer.runner{--c:rgb(232 226 208 / .12)} .layer.engine{--c:rgb(106 168 255 / .16)}
+.layer.agent{border-color:rgb(255 138 76 / .28)} .layer.engine{border-color:rgb(106 168 255 / .28)}
+.lhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lname{font:500 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.agent .lname{color:var(--agent)} .runner .lname{color:var(--runner)} .engine .lname{color:var(--engine)}
+.lname small{color:var(--faint);letter-spacing:.06em;text-transform:none;margin-left:8px}
+.lrule{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:14px/1 var(--body);color:var(--text);padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:rgb(255 255 255 / .03);
+  cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s,transform .2s}
+.chip:hover,.chip:focus-visible{outline:none;border-color:rgb(255 255 255 / .3);transform:translateY(-1px)}
+.chip.sel{background:rgb(255 255 255 / .09);border-color:rgb(255 255 255 / .45)}
+.agent .chip.on{border-color:var(--agent);box-shadow:0 0 0 1px var(--agent),0 0 22px rgb(255 138 76 / .35)}
+.runner .chip.on{border-color:var(--runner);box-shadow:0 0 0 1px var(--runner),0 0 22px rgb(232 226 208 / .25)}
+.engine .chip.on{border-color:var(--engine);box-shadow:0 0 0 1px var(--engine),0 0 22px rgb(106 168 255 / .35)}
+.side{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{font:12.5px/1 var(--mono);padding:8px 11px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);cursor:pointer;background:transparent}
+.pill.llm{border-color:rgb(255 138 76 / .5);color:#ffc29f}
+.pill.lock{border-color:rgb(255 93 115 / .55);color:#ff9aa8}
+.pill:hover{color:var(--text)}
+
+.wire{position:relative;height:92px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.lane{position:relative;display:flex;align-items:center}
+.lane::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--line),rgb(255 255 255 / .2),var(--line))}
+.lane .dot{position:absolute;left:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--dc);box-shadow:0 0 12px var(--dc),0 0 3px #fff}
+.lane.down .dot{animation:down 2.6s linear infinite}
+.lane.up .dot{animation:up 2.6s linear infinite}
+.lane .dot:nth-child(2){animation-delay:-.87s}.lane .dot:nth-child(3){animation-delay:-1.73s}
+@keyframes down{0%{top:-4px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+@keyframes up{0%{top:calc(100% - 3px);opacity:0}12%{opacity:1}88%{opacity:1}100%{top:-4px;opacity:0}}
+.lane span{position:relative;font:12px/1.3 var(--mono);color:var(--muted);background:var(--bg);padding:3px 6px;max-width:44%}
+.lane.down span{margin-left:auto;margin-right:calc(50% + 12px);text-align:right}
+.lane.up span{margin-left:calc(50% + 12px)}
+.w1 .down{--dc:var(--agent)} .w1 .up{--dc:var(--runner)} .w2 .down{--dc:var(--runner)} .w2 .up{--dc:var(--engine)}
+
+.info{margin-top:22px;min-height:96px;border-left:2px solid;border-image:var(--grad) 1;padding:4px 0 4px 18px;max-width:640px}
+.info h4{margin:0 0 6px;font:500 18px/1.3 var(--display)}
+.info p{margin:0;color:var(--muted);font-size:15.5px}
+.info code{font:13px var(--mono);color:#ffc29f}
+
+/* loop */
+.loop{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.loop::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.loop::after{content:"";position:absolute;top:24px;left:0;width:90px;height:7px;border-radius:7px;
+  background:linear-gradient(90deg,transparent,#ffb547,#ff5d73);filter:drop-shadow(0 0 8px #ff5d73);animation:comet 7s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes comet{0%{left:-90px;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.step{position:relative;z-index:1}
+.step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:500 14px var(--mono);background:var(--bg);border:1px solid var(--line);margin-bottom:14px}
+.step.a .n{border-color:rgb(255 138 76 / .6);color:var(--agent)}
+.step.r .n{border-color:rgb(232 226 208 / .45);color:var(--runner)}
+.step.e .n{border-color:rgb(106 168 255 / .6);color:var(--engine)}
+.step h5{margin:0 0 5px;font:500 16px/1.25 var(--display)}
+.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font:12.5px var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* guarantees */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;padding:24px 22px;background:var(--glass);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgb(255 93 115 / .14),transparent 65%)}
+.card:hover::before{opacity:1}
+.card .k{font:400 34px/1 var(--display);margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h4{margin:0 0 8px;font:500 17px/1.3 var(--display)}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* examples */
+.ex{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-bottom:22px;background:var(--glass)}
+.ex .l{padding:32px 30px;border-right:1px solid var(--line)}
+.ex .r{padding:32px 30px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(160deg,rgb(255 255 255 / .03),transparent)}
+.tag{display:inline-block;font:12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px;margin-bottom:16px}
+.ex h3{font:400 clamp(26px,3.6vw,36px)/1.08 var(--display);margin:0 0 14px}
+.ex .q{color:#d6d6cd;margin:0 0 22px}
+.ex ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.ex li{counter-increment:s;position:relative;padding:0 0 12px 34px;color:var(--muted);font-size:15px}
+.ex li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font:12px var(--mono);color:var(--faint)}
+.ex li b{color:var(--text);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat .v{font:400 clamp(30px,4.4vw,46px)/1 var(--display);letter-spacing:-.01em}
+.stat .v.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .t{font:12px/1.4 var(--mono);color:var(--faint);margin-top:8px;letter-spacing:.06em}
+.spark{width:100%;height:auto;display:block}
+.spark .axis{stroke:var(--line)}
+.spark .ln{fill:none;stroke:url(#sg);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.2s ease}
+.in .spark .ln{stroke-dashoffset:0}
+.spark circle{fill:var(--bg);stroke:#ff8a8a;stroke-width:1.5}
+.spark circle.best{fill:#ffb547;stroke:#ffb547;filter:drop-shadow(0 0 6px #ffb547)}
+.spark text{font:11px var(--mono);fill:var(--faint)}
+.cap{font:12px/1.5 var(--mono);color:var(--faint)}
+.ex a.more{font:13px var(--mono);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.ex a.more:hover{color:var(--text)}
+
+.close{text-align:center;padding:130px 0 110px}
+.close h2{margin:0 auto 26px;max-width:20ch}
+.close .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font:13px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .ex{grid-template-columns:1fr}
+  .ex .l{border-right:0;border-bottom:1px solid var(--line)}
+  .loop{grid-template-columns:1fr;gap:0;padding-left:0}
+  .loop::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .loop::after{left:24px;top:0;width:7px;height:80px;background:linear-gradient(180deg,transparent,#ffb547,#ff5d73);animation:cometv 7s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes cometv{0%{top:-80px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:18px}
+  .step .n{margin:0}
+}
+@media (max-width:560px){
+  nav .links a:not(.gh){display:none}
+  section{padding:80px 0}
+  .grid4{grid-template-columns:1fr}
+  .layer{padding:18px 16px}
+  .chip{font-size:13.5px;padding:9px 11px}
+  .ex .l,.ex .r{padding:24px 20px}
+  .lane span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top"><i></i>SuperAgent</a>
+  <div class="links">
+    <a href="#architecture">Architecture</a>
+    <a href="#loop">One experiment</a>
+    <a href="#examples">Examples</a>
+    <a class="gh" href="https://github.com/PLANCK234/AIAA3102_FP">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow"><b></b>Autonomous classification agent</div>
+    <h1>An agent that <em>plans its own</em> experiments.</h1>
+    <p class="lead">Give it a task file and data: tables, text or images. An LLM reasons about what to try next; a deterministic engine does the work; nothing runs unchecked, and every token is paid for before it is sent.</p>
+    <div class="cta">
+      <a class="btn primary" href="#architecture">See the architecture</a>
+      <a class="btn" href="https://github.com/PLANCK234/AIAA3102_FP">View on GitHub ↗</a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+</header>
+
+<section id="architecture">
+  <div class="wrap">
+    <div class="label rv">01 — Architecture</div>
+    <h2 class="rv">Reasoning and execution never touch.</h2>
+    <p class="sub rv">Three parts with hard boundaries. The LLM only proposes; the engine only executes; the runner between them checks, runs and records everything. Tap any part.</p>
+
+    <div class="arch rv" id="arch">
+      <div class="layer agent">
+        <div class="lhead"><div class="lname">Agent<small>agent/</small></div><div class="lrule">proposes · never trains, never reads a file</div></div>
+        <div class="chips" data-cycle>
+          <button class="chip" data-k="review">Review</button>
+          <button class="chip" data-k="fact">Fact check</button>
+          <button class="chip" data-k="code">Code check</button>
+          <button class="chip" data-k="decide">Decide</button>
+        </div>
+        <div class="side"><button class="pill llm" data-k="llm">⇄ LLM · metered</button></div>
+      </div>
+
+      <div class="wire w1">
+        <div class="lane down"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>one checked experiment</span></div>
+        <div class="lane up"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>state · evidence</span></div>
+      </div>
+
+      <div class="layer runner">
+        <div class="lhead"><div class="lname">Runner<small>runtime/</small></div><div class="lrule">the only module that sees both sides</div></div>
+        <div class="chips" data-cycle>
+          <button class="chip" data-k="validate">Validate</button>
+          <button class="chip" data-k="caps">Enforce caps</button>
+          <button class="chip" data-k="log">Log every event</button>
+          <button class="chip" data-k="select">Select · deliver</button>
+        </div>
+        <div class="side"><button class="pill lock" data-k="test">🔒 Test split · read once</button></div>
+      </div>
+
+      <div class="wire w2">
+        <div class="lane down"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>run</span></div>
+        <div class="lane up"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>results · diagnostics</span></div>
+      </div>
+
+      <div class="layer engine">
+        <div class="lhead"><div class="lname">Engine<small>tools/ · models/</small></div><div class="lrule">executes · never calls an LLM</div></div>
+        <div class="chips" data-cycle>
+          <button class="chip" data-k="profile">Profile</button>
+          <button class="chip" data-k="train">Train</button>
+          <button class="chip" data-k="tune">Tune</button>
+          <button class="chip" data-k="diagnose">Diagnose</button>
+          <button class="chip" data-k="predict">Predict</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info rv" id="info" aria-live="polite">
+      <h4>Tap any part of the diagram</h4>
+      <p>Each box explains what it does and what it is not allowed to do.</p>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="label rv">02 — One experiment</div>
+    <h2 class="rv">Every proposal survives a check before it costs compute.</h2>
+    <p class="sub rv">The same loop repeats until the agent decides to stop or a cap is reached: at most 12 experiments, 240 minutes and 20 RMB of LLM usage per task by default.</p>
+    <div class="loop rv">
+      <div class="step a"><div class="n">01</div><div><h5>Review</h5><p>Names the bottleneck, proposes up to three candidates.</p></div></div>
+      <div class="step r"><div class="n">02</div><div><h5>Fact check</h5><p>Every quoted number must appear in the logs.</p></div></div>
+      <div class="step r"><div class="n">03</div><div><h5>Code check</h5><p>Feature code runs sandboxed and row-independent.</p></div></div>
+      <div class="step a"><div class="n">04</div><div><h5>Decide</h5><p>Exactly one experiment as JSON, or stop.</p></div></div>
+      <div class="step r"><div class="n">05</div><div><h5>Validate</h5><p>Catalogue, ranges, caps; invalid → retry with the error.</p></div></div>
+      <div class="step e"><div class="n">06</div><div><h5>Train · tune</h5><p>Optuna on training folds only.</p></div></div>
+      <div class="step e"><div class="n">07</div><div><h5>Diagnose</h5><p>Fit gap, weak classes, collapse, value of averaging.</p></div></div>
+    </div>
+    <div class="legend rv"><span><i style="background:var(--agent)"></i>LLM call</span><span><i style="background:var(--runner)"></i>runner check</span><span><i style="background:var(--engine)"></i>engine, no LLM</span></div>
+  </div>
+</section>
+
+<section id="guarantees">
+  <div class="wrap">
+    <div class="label rv">03 — Guarantees</div>
+    <h2 class="rv">Built to be trusted unattended.</h2>
+    <div class="grid4">
+      <div class="card rv"><div class="k">¥</div><h4>Paid before it is sent</h4><p>The worst-case cost of every call is reserved first; a call that would break the budget is never made.</p></div>
+      <div class="card rv"><div class="k">✓</div><h4>No unverified claims</h4><p>Numbers the LLM quotes are checked against the experiment log and the data profile.</p></div>
+      <div class="card rv"><div class="k">⌘</div><h4>Sandboxed feature code</h4><p>Static checks, an isolated process, a time limit, and a row-independence test that rules out leakage.</p></div>
+      <div class="card rv"><div class="k">🔒</div><h4>Test split read once</h4><p>Selection uses validation only; the test split is opened after the model is fixed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <div class="label rv">04 — Examples</div>
+    <h2 class="rv">Three tasks, no human in the loop.</h2>
+    <p class="sub rv">Each run used DeepSeek-V4-Pro as the planner. Validation accuracy per experiment is plotted; the filled dot is the delivered model.</p>
+    <div id="exlist"></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2 class="rv">Bring your own task.</h2>
+    <p class="sub rv" style="margin:0 auto 30px">One YAML file with the modality, the metric and the paths. The agent never sees the dataset's name.</p>
+    <div class="cta rv"><a class="btn primary" href="https://github.com/PLANCK234/AIAA3102_FP">Get the code ↗</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>SuperAgent</span><span>Python · PyTorch · scikit-learn · Optuna</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- hero flow field ---------- */
+var cv = document.getElementById("field"), cx = cv.getContext("2d"), W, H, DPR, P = [], mouse = {x:-1e4, y:-1e4};
+var pal = ["#ffb547","#ff8a4c","#ff5d73","#c46cff","#8b6cff","#6aa8ff"];
+function size(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+  var n = Math.min(900, Math.round(W * H / 2600));
+  P = []; for (var i = 0; i < n; i++) P.push(spawn());
+  cx.fillStyle = "#09090b"; cx.fillRect(0,0,W,H);
+}
+function spawn(){ return {x:Math.random()*W, y:Math.random()*H, a:Math.random()*200, c:pal[(Math.random()*pal.length)|0]}; }
+function ang(x,y,t){ return Math.sin(x*.0021 + t*.00011)*1.7 + Math.cos(y*.0027 - t*.00008)*1.7 + Math.sin((x+y)*.0011)*1.2; }
+function frame(t){
+  cx.fillStyle = "rgba(9,9,11,0.085)"; cx.fillRect(0,0,W,H);
+  for (var i = 0; i < P.length; i++){
+    var p = P[i], a = ang(p.x,p.y,t), vx = Math.cos(a)*1.15, vy = Math.sin(a)*1.15;
+    var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+    if (d2 < 22000){ var f = (22000 - d2)/22000*2.4, d = Math.sqrt(d2)||1; vx += dx/d*f; vy += dy/d*f; }
+    var nx = p.x + vx, ny = p.y + vy;
+    cx.strokeStyle = p.c; cx.globalAlpha = .55; cx.lineWidth = 1.1;
+    cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(nx,ny); cx.stroke();
+    p.x = nx; p.y = ny; p.a++;
+    if (p.x < -5 || p.x > W+5 || p.y < -5 || p.y > H+5 || p.a > 420) P[i] = spawn();
+  }
+  cx.globalAlpha = 1;
+  if (!reduce && visible) requestAnimationFrame(frame);
+}
+var visible = true;
+size();
+window.addEventListener("resize", function(){ clearTimeout(size.t); size.t = setTimeout(size, 150); });
+cv.parentElement.addEventListener("pointermove", function(e){ var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+cv.parentElement.addEventListener("pointerleave", function(){ mouse.x = mouse.y = -1e4; });
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ var was = visible; visible = es[0].isIntersecting; if (visible && !was && !reduce) requestAnimationFrame(frame); }).observe(cv);
+}
+if (reduce){ for (var k = 0; k < 160; k++) frame(k*16); } else requestAnimationFrame(frame);
+
+/* ---------- ticker: real events from the Flowers102 run ---------- */
+var tick = [
+  ["profile","1,020 train · 102 classes · <i>10 images / class</i>"],
+  ["exp 01","resnet-18 · 224 px · val <b>0.9088</b>"],
+  ["review","median image 667×500 → <i>224 px discards detail</i>"],
+  ["fact check","5 / 5 claims verified"],
+  ["exp 02","resnet-18 · 320 px · val <b>0.9343</b> · <i>+3.3 SE</i>"],
+  ["exp 03","resnet-50 · 320 px · val <b>0.9441</b>"],
+  ["exp 04","average(2,3) · disagree 7.35% · val <b>0.9520</b>"],
+  ["exp 05","lr 5e-5 · 20 epochs · val 0.9324 · <i>no gain</i>"],
+  ["stop","catalogue exhausted, no gain above noise"],
+  ["test","read once · accuracy <b>0.9351</b>"],
+  ["spend","<b>6.24</b> / 20 RMB · 63 min"]
+];
+var html = tick.map(function(e){ return "<span>" + e[0].toUpperCase() + " · " + e[1] + "</span>"; }).join("");
+document.getElementById("ticker").innerHTML = html + html;
+
+/* ---------- architecture: explanations + gentle cycling ---------- */
+var INFO = {
+  review:["Review","The LLM reads a JSON state: task metadata, a profile of the training data, the model catalogue with parameter ranges, every past experiment with its diagnostics, the validation noise level and what is left of the budget. It names the bottleneck and proposes up to three candidates."],
+  fact:["Fact check","Every claim must cite an experiment or the data profile. The runner checks that each quoted number actually appears there; anything else is marked unverified before the decision is made."],
+  code:["Code check","Optional feature code <code>transform(df)</code> must pass a static check, run in an isolated subprocess under a time limit, and be row-independent: transforming two halves must equal transforming the whole."],
+  decide:["Decide","Exactly one experiment, as JSON, with its reasoning; or stop. The LLM never trains anything itself."],
+  llm:["Metered LLM","Any OpenAI-compatible endpoint. Before each call the client reserves the worst-case cost against the remaining budget and refuses the call if it does not fit; real token counts are booked afterwards."],
+  validate:["Validate","Unknown algorithms, out-of-range parameters, duplicates and unsafe code are sent back with the error for a retry. If replies stay invalid, a rule-based planner takes over that step."],
+  caps:["Enforce caps","Experiments, wall-clock time and LLM spend are hard limits. Above a soft budget the agent is told to wrap up."],
+  log:["Log every event","An append-only audit log records every LLM call with its tokens and cost, every review, fact check, decision, experiment and result."],
+  select:["Select · deliver","Highest validation score wins; a single model within one standard error is preferred over an ensemble. Tree models are refit on train + validation; preprocessing and feature code ship with the model."],
+  test:["Test split","Locked until the model is fixed, then read exactly once for the final evaluation. The LLM never sees it."],
+  profile:["Profile","Column types, missing rates, cardinalities, text lengths, image sizes and a few unlabeled rows, computed on training data only."],
+  train:["Train","Gradient boosting, random forest, extra trees; fine-tuned RoBERTa-family transformers; ImageNet-pretrained ResNets; soft-voting ensembles."],
+  tune:["Tune","Optuna search (TPE with median pruning) scored by cross-validation on the training split only."],
+  diagnose:["Diagnose","Generalization gap, per-class recall, weak slices, collapse detection and how much averaging with the current best would help. This is the evidence for the next review."],
+  predict:["Predict","A saved model reproduces its predictions exactly, with its preprocessing and feature code."]
+};
+var info = document.getElementById("info");
+document.querySelectorAll("#arch [data-k]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#arch .sel").forEach(function(x){ x.classList.remove("sel"); });
+    b.classList.add("sel");
+    var d = INFO[b.dataset.k];
+    info.style.opacity = 0;
+    setTimeout(function(){ info.innerHTML = "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>"; info.style.transition = "opacity .35s"; info.style.opacity = 1; }, 120);
+  });
+});
+var groups = Array.prototype.slice.call(document.querySelectorAll("#arch [data-cycle]"));
+var gi = 0, ci = 0;
+function cycle(){
+  document.querySelectorAll("#arch .chip.on").forEach(function(x){ x.classList.remove("on"); });
+  var chips = groups[gi].querySelectorAll(".chip");
+  chips[ci].classList.add("on");
+  ci++; if (ci >= chips.length){ ci = 0; gi = (gi + 1) % groups.length; }
+}
+if (!reduce){ cycle(); setInterval(cycle, 1100); }
+
+/* cursor spotlight */
+document.querySelectorAll(".layer,.card").forEach(function(el){
+  el.addEventListener("pointermove", function(e){ var r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+});
+
+/* ---------- examples (numbers from each example's run/summary.json) ---------- */
+var EX = [
+  {tag:"Image · 102 classes", title:"Flowers102",
+   q:"Recognise 102 flower species from photographs, with only ten training images per class.",
+   steps:["Starts with <b>ResNet-18 at 224 px</b> as a baseline: 0.909.",
+          "Reads the data profile: images are about 667×500, so 224 px throws detail away. Moves to <b>320 px</b>: 0.934, about three standard errors better.",
+          "Resolution is at the catalogue maximum, so it tries the deeper <b>ResNet-50</b>: 0.944.",
+          "The two models disagree on 7% of images, so it <b>averages them</b>: 0.952. A lower-learning-rate retry fails, and the agent <b>stops on its own</b>."],
+   val:[.9088,.9343,.9441,.952,.9324], best:3,
+   stats:[["0.935","test accuracy",1],["6.24","RMB of LLM usage"],["63","minutes · 5 experiments"]], link:"examples/flowers102"},
+  {tag:"Text pairs · binary", title:"Headline click-through",
+   q:"Two headlines were A/B-tested for the same story. Which one got the higher click-through rate?",
+   steps:["Its first fine-tune scores <b>0.522</b>, a coin flip.",
+          "Reading its most confident mistakes, it notes the label compares two headlines, so swapping them must flip the label.",
+          "<b>RoBERTa with pair-swap augmentation</b> reaches 0.767 in one step.",
+          "Adds text features through sandboxed feature code; the best model reaches 0.777."],
+   val:[.5223,.767,.7085,.766,.767,.7553,.7766,.7426,.7606,.5,.7606,.7628], best:6,
+   stats:[["0.752","test accuracy",1],["8.56","RMB of LLM usage"],["136","minutes · 12 experiments"]], link:"examples/headlines"},
+  {tag:"Tabular · binary", title:"Coupon acceptance",
+   q:"Will a driver accept a coupon offered while driving? 21 categorical features about the coupon, the driver and the trip.",
+   steps:["Tuned <b>gradient boosting</b> as a baseline: 0.750.",
+          "Writes feature code that combines the coupon's venue type with how often the driver visits such venues: 0.763.",
+          "Random forest and extra trees do not beat it.",
+          "After 9 of 12 allowed experiments it <b>stops by itself</b>: nothing left can beat the noise."],
+   val:[.7498,.7483,.7631,.7547,.7552,.7635,.7611,.7458,.765], best:8,
+   stats:[["0.772","test accuracy",1],["8.98","RMB of LLM usage"],["86","minutes · 9 experiments"]], link:"examples/coupon",
+   note:"An easy task: tuned trees are hard to beat on small tables, and a run without any LLM gets close. It is here as a reliability check."}
+];
+function spark(v, best){
+  var w = 320, h = 120, px = 18, py = 16, lo = Math.min.apply(0,v), hi = Math.max.apply(0,v);
+  var pad = (hi - lo) * .12 || .01; lo -= pad; hi += pad;
+  var X = function(i){ return px + i * (w - 2*px) / Math.max(1, v.length - 1); };
+  var Y = function(a){ return h - py - (a - lo) / (hi - lo) * (h - 2*py); };
+  var pts = v.map(function(a,i){ return X(i).toFixed(1) + "," + Y(a).toFixed(1); }).join(" ");
+  var dots = v.map(function(a,i){ return '<circle class="' + (i === best ? "best" : "") + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(a).toFixed(1) + '" r="' + (i === best ? 5 : 3.2) + '"><title>experiment ' + (i+1) + ": " + a.toFixed(4) + "</title></circle>"; }).join("");
+  return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="validation accuracy per experiment">' +
+    '<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset=".5" stop-color="#ff5d73"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs>' +
+    '<line class="axis" x1="' + px + '" x2="' + (w-px) + '" y1="' + (h-4) + '" y2="' + (h-4) + '"/>' +
+    '<polyline class="ln" points="' + pts + '"/>' + dots +
+    '<text x="' + (w - px) + '" y="11" text-anchor="end">max ' + (hi - pad).toFixed(3) + '</text><text x="' + (w - px) + '" y="' + (h - 10) + '" text-anchor="end">min ' + (lo + pad).toFixed(3) + "</text></svg>";
+}
+document.getElementById("exlist").innerHTML = EX.map(function(e){
+  return '<article class="ex rv"><div class="l"><span class="tag">' + e.tag + '</span><h3>' + e.title + '</h3><p class="q">' + e.q + '</p><ol>' +
+    e.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + '</ol></div><div class="r">' +
+    '<div class="stats">' + e.stats.map(function(s){ return '<div class="stat"><div class="v' + (s[2] ? " g" : "") + '">' + s[0] + '</div><div class="t">' + s[1] + "</div></div>"; }).join("") + "</div>" +
+    spark(e.val, e.best) + '<div class="cap">validation accuracy · experiment 1 → ' + e.val.length + "</div>" +
+    (e.note ? '<div class="cap" style="color:var(--muted)">' + e.note + "</div>" : "") +
+    '<a class="more" href="https://github.com/PLANCK234/AIAA3102_FP/tree/main/' + e.link + '">Full log and README ↗</a></div></article>';
+}).join("");
+
+/* ---------- scroll reveal ---------- */
+var rv = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window && !reduce){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  rv.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+} else rv.forEach(function(el){ el.classList.add("in"); });
+})();
+</script>
+</body>
+</html>

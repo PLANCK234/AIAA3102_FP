@@ -1,0 +1,17 @@
+# Tabular binary classification from paired NPY arrays (features + labels).
+# Paths are relative to this file. The test files are read only by the final evaluation step.
+description: In-vehicle coupon acceptance (1 = accept). Free text for humans; never shown to the agent.
+modality: tabular
+task_type: binary
+metric: accuracy
+target_column: label
+train_path: data/C_train.npy
+train_labels_path: data/y_train.npy
+validation_path: data/C_val.npy
+validation_labels_path: data/y_val.npy
+test_path: data/C_test.npy
+test_labels_path: data/y_test.npy
+feature_names: [temperature, time, coupon, expiration, gender, age, maritalStatus, has_children,
+                education, occupation, income, Bar, CoffeeHouse, CarryAway, RestaurantLessThan20,
+                Restaurant20To50, toCoupon_GEQ5min, toCoupon_GEQ15min, toCoupon_GEQ25min,
+                direction_same, direction_opp]

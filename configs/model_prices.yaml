@@ -1,0 +1,38 @@
+# Official standard token prices per 1,000,000 tokens, without cache discounts.
+# Checked by the team on 2026-11-16 against the official price pages (verified: true).
+#
+# Conservative choices so the recorded cost is never below the real standard cost:
+#   * DeepSeek charges a higher price during peak hours (Beijing time Mon-Fri 09:00-12:00
+#     and 14:00-18:00); the PEAK price is used for every call.
+#   * Qwen3.8-27B: the Singapore (international) price is used, which is higher than Beijing.
+#
+# USD prices are converted to RMB with the PBOC central parity rate of 2026-10-21
+# (1 USD = 6.7192 RMB, China Foreign Exchange Trade System). All logged costs are in RMB.
+rmb_per_unit:
+  USD: 6.7192
+
+models:
+  DeepSeek-V4-Pro:
+    aliases: [DSP, deepseek-v4-pro]
+    release_date: "2026-08-13"
+    currency: USD
+    input_per_million_tokens: 1.32    # peak; off-peak 0.66
+    output_per_million_tokens: 3.96   # peak; off-peak 1.98
+    verified: true
+    source: "https://api-docs.deepseek.com/quick_start/pricing/"
+  DeepSeek-V4.1-Flash:
+    aliases: [DSF, deepseek-v4.1-flash, deepseek-v4.1-flash-1017]
+    release_date: "2026-09-10"
+    currency: USD
+    input_per_million_tokens: 0.30    # peak; off-peak 0.15
+    output_per_million_tokens: 1.20   # peak; off-peak 0.60
+    verified: true
+    source: "https://api-docs.deepseek.com/quick_start/pricing/"
+  Qwen3.8-27B:
+    aliases: [Qwen, qwen3.8-27b, qwen3.8-27b-w8a8]
+    release_date: "2026-08-17"
+    currency: USD
+    input_per_million_tokens: 0.50    # Singapore; Beijing 0.424
+    output_per_million_tokens: 3.00   # Singapore; Beijing 1.696
+    verified: true
+    source: "https://www.alibabacloud.com/help/en/model-studio/model-pricing"

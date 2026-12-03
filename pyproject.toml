@@ -1,0 +1,18 @@
+[project]
+name = "superagent"
+version = "1.0.0"
+description = "LLM-planned, budgeted and auditable AutoML agent for tabular, text and image classification"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+extend-exclude = ["docs/report", "docs/paper", "docs/site"]  # report, page and figure scripts, not agent code
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
