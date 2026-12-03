@@ -4,7 +4,7 @@
 multiclass — and it profiles the data, plans its own experiments, trains and tunes models, picks one and evaluates it
 once on the test split. No human in the loop, a hard cap on LLM spend, and a complete audit log of every decision.
 
-- **Project page:** <https://planck234.github.io/AIAA3102_FP/site/>
+- **Project page:** <https://planck234.github.io/superagent-automl/site/>
 
 ```text
             ┌─────────────────────────────────────────────────┐
